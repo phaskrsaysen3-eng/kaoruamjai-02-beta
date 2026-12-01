@@ -962,7 +962,9 @@ button.vital-box:active{transform:scale(.98)}
   background:#DCE4CE;
 }
 .chart .b.t{
-  background:repeating-linear-gradient(-45deg,#B5D27E 0 6px,#DFEBC8 6px 12px);
+  background:linear-gradient(180deg,#E4F0CC 0%,#CBE0A3 100%);
+  border:2px dashed var(--go);
+  box-sizing:border-box;
 }
 .chart .d-txt{
   position:static;
