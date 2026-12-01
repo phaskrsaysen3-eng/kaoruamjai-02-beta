@@ -44,6 +44,7 @@ const P = {
   scale: '<path d="M12 4v16M6 20h12M5 8h14"/><path d="M5 8l-2.5 6a2.5 2.5 0 0 0 5 0zM19 8l-2.5 6a2.5 2.5 0 0 0 5 0z"/>',
   tree: '<path d="M12 21v-5"/><path d="M12 3c3.5 0 6 2.8 6 6.3 0 3-2.4 5.7-6 5.7s-6-2.7-6-5.7C6 5.8 8.5 3 12 3Z"/>',
   more: '<circle cx="6" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="18" cy="12" r="1.2"/>',
+  copy: '<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
 };
 export function ic(name, size = 26, color = 'currentColor', w = 2.4) {
   return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;display:block">${P[name] || ''}</svg>`;
@@ -89,7 +90,11 @@ let toastTimer;
 export function toast(text) {
   const t = document.getElementById('toast');
   if (!t) return;
-  t.textContent = text; t.classList.add('on');
+  t.innerHTML = `<span class="toast-txt">${esc(text)}</span><span class="toast-prog" aria-hidden="true"><i></i></span>`;
+  t.classList.remove('on');
+  try { void t.offsetWidth; } catch { /* noop in tests */ }
+  t.classList.add('on');
+  t.onclick = () => { clearTimeout(toastTimer); t.classList.remove('on'); };
   clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('on'), 2800);
 }
 
