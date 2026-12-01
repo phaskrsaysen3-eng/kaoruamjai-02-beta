@@ -39,6 +39,10 @@ let lastRoute = '';
 let installEvt = null;
 let selectedDayIdx = 6;
 let welcomeStep = 0;
+let char3dModPromise = null;
+let active3d = null;
+let savedHeroYaw = 0.22;
+let char3dMountSeq = 0;
 
 const SCALE = { 1: 0.74, 2: 0.84, 3: 0.92, 4: 1, 5: 1.06 };
 const CELEB = [['happy', 'm-hop'], ['main', 'm-pop'], ['cute', 'm-squash'], ['run', 'm-run']];
@@ -162,17 +166,55 @@ const sampleBar = () => {
   </div>`;
 };
 
+function liveWalkPower(elSec, steps, together = false) {
+  const a = currentAssessment();
+  const lv = level();
+  const st = a?.stats || {};
+  const strLv = st.STR?.level ?? 5;
+  const staLv = st.STA?.level ?? 5;
+  const agiLv = st.AGI?.level ?? 5;
+  const balLv = st.BAL?.level ?? 5;
+  const goalSec = Math.max(1, S.user.dailyGoal) * 60;
+  const pct = Math.min(100, Math.round((elSec / goalSec) * 100));
+
+  const staBase = staLv * 24 + lv * 8;
+  const staGain = Math.round(steps * 0.09 + elSec * 0.12);
+  const pwrBase = (strLv + staLv + agiLv + balLv) * 18 + lv * 10;
+  const pwrGain = Math.round(steps * 0.14 + elSec * 0.2 + (together ? 40 : 0));
+
+  return {
+    sta: staBase + staGain,
+    staGain,
+    staPct: Math.min(100, Math.round(28 + pct * 0.72)),
+    pwr: pwrBase + pwrGain,
+    pwrGain,
+    pwrPct: Math.min(100, Math.round(35 + pct * 0.55 + (together ? 10 : 0))),
+  };
+}
+
 function heroCard(pose, motion, lv, st, into, bubble = '', poke = false) {
   const h = 230 * SCALE[st.stage];
-  return `<div class="hero st${st.stage}" id="hero">
+  return `<div class="hero hero-3d st${st.stage}" id="hero">
     <div class="sunb"></div><div class="cloud"></div><div class="cloud b"></div><div class="hill"></div><div class="hill b"></div>
     <div class="hud">
-      <span class="pill">${ic('star', 18, '#FF9F1C')} เลเวล ${lv}</span>
-      <span class="pill" style="color:var(--god)">${ic('sprout', 16, 'currentColor', 2.4)} ${st.name}</span>
+      <div class="hud-left">
+        <span class="pill">${ic('star', 18, '#FF9F1C')} เลเวล ${lv}</span>
+        <span class="pill" style="color:var(--god)">${ic('sprout', 16, 'currentColor', 2.4)} ${st.name}</span>
+      </div>
+      <div class="hud-right">
+        <button class="c3d-pill" type="button" data-c3d="spin" aria-pressed="false" aria-label="หมุนดูรอบตัว 360 องศาอัตโนมัติ">${ic('refresh', 16, 'currentColor', 2.4)} 360°</button>
+      </div>
     </div>
     ${bubble ? `<div class="bubble">${esc(bubble)}</div>` : ''}
-    <div class="ped"></div>
-    ${poke ? `<button class="char ${motion}" data-act="poke" aria-label="แตะตัวละครเพื่อทักทาย">${sprite(pose, h)}</button>` : `<div class="char ${motion}">${sprite(pose, h)}</div>`}
+    <div class="c3d-stage" data-char3d="showcase" data-c3d-pose="${esc(pose)}" data-stage="${st.stage}" data-poke="${poke ? '1' : '0'}" aria-label="ตัวละคร 3 มิติ ลากเพื่อหมุนดูรอบตัว 360 องศา">
+      <div class="c3d-fallback">
+        <div class="ped"></div>
+        ${poke ? `<button class="char ${motion}" data-act="poke" aria-label="แตะตัวละครเพื่อทักทาย">${sprite(pose, h)}</button>` : `<div class="char ${motion}">${sprite(pose, h)}</div>`}
+      </div>
+    </div>
+    <button class="c3d-edge left" type="button" data-c3d="left" aria-label="หมุนตัวละครไปทางซ้าย">${ic('back', 18, 'currentColor', 2.6)}</button>
+    <button class="c3d-edge right" type="button" data-c3d="right" aria-label="หมุนตัวละครไปทางขวา">${ic('chev', 18, 'currentColor', 2.6)}</button>
+    <div class="c3d-hint" aria-hidden="true">ลากหรือกด ◀ ▶ หมุนดู 360°</div>
     <div class="xp">
       <span class="xp-lbl">แต้มสะสม</span>
       <div class="bar" style="flex:1"><i style="width:${into}%;background:linear-gradient(90deg,#73A617,#9E7B1E)"></i></div>
@@ -427,24 +469,53 @@ V.walk = () => {
   if (!walk) { location.hash = '#/step'; return ''; }
   const goal = Math.max(1, S.user.dailyGoal) * 60, el = walkElapsed(), reached = el >= goal;
   const recWalk = !!walk.relaxed;
-  speech = `กำลังเดิน ${Math.floor(el / 60)} นาที ${nf(walkSteps(el, recWalk))} ก้าว ${recWalk ? 'โหมดเดินฟื้นตัว ไม่ต้องรีบ' : 'โหมดจำลอง'}`;
+  const steps = walkSteps(el, recWalk);
+  const lp = liveWalkPower(el, steps, !!walk.together);
+  const lv = level(), st = stage();
+  speech = `กำลังเดิน ${Math.floor(el / 60)} นาที ${nf(steps)} ก้าว พลังตัวละคร ${nf(lp.pwr)} ความอึด ${nf(lp.sta)} ${recWalk ? 'โหมดเดินฟื้นตัว ไม่ต้องรีบ' : 'โหมดจำลอง'}`;
   return `<section class="view walk" style="gap:14px">
     <div class="top"><span class="pill" style="background:rgba(255,255,255,.2);color:#fff"><i class="dot"></i> ${walk.paused ? 'พักอยู่' : recWalk ? 'โหมดพักฟื้น · ผ่อนปรน Talk Test' : 'โหมดจำลอง · ก้าวสร้างจากเวลา'}</span>
       <span class="row" style="gap:6px;font-size:.95rem">${ic('clip', 20, '#fff', 2)} ${S.settings.speed > 1 ? `เร่งเวลา ×${S.settings.speed}` : 'เวลาจริง'}</span></div>
-    <div style="text-align:center;margin-top:4px"><div class="timer" id="w-time">${mmss(el)}</div><div style="opacity:.92;font-size:1.05rem">นาที : วินาที · เป้าวันนี้ ${S.user.dailyGoal} นาที</div></div>
+    <div style="text-align:center;margin-top:2px"><div class="timer" id="w-time">${mmss(el)}</div><div style="opacity:.92;font-size:1.05rem">นาที : วินาที · เป้าวันนี้ ${S.user.dailyGoal} นาที</div></div>
     <div class="wbar" aria-hidden="true"><i id="w-bar" style="width:${Math.min(100, (el / goal) * 100)}%"></i></div>
-    <div style="position:relative;height:210px">
-      <div style="position:absolute;left:40px;right:40px;bottom:6px;height:56px;border-radius:50%;background:rgba(255,255,255,.14)"></div>
-      <div class="char ${walk.paused ? 'm-breathe' : 'm-run'}" style="bottom:18px">${sprite(walk.paused ? 'greet' : 'run', 195)}</div>
+    <div class="walk-stage-3d" id="walk-stage">
+      <div class="ws-top">
+        <span class="ws-tag">${ic('refresh', 15, 'currentColor', 2.4)} 3D · ลากหมุนดูได้</span>
+        <span class="ws-lv tnum" aria-label="เลเวล ${lv}">Lv.${lv}</span>
+      </div>
+      <div class="c3d-stage" data-char3d="walk" data-c3d-pose="walk" data-stage="${st.stage}" aria-label="ตัวละคร 3 มิติกำลังเดิน">
+        <div class="c3d-fallback">
+          <div style="position:absolute;left:40px;right:40px;bottom:18px;height:56px;border-radius:50%;background:rgba(255,255,255,.14)"></div>
+          <div class="char ${walk.paused ? 'm-breathe' : 'm-run'}" style="bottom:30px">${sprite(walk.paused ? 'greet' : 'run', 195)}</div>
+        </div>
+      </div>
+      <button class="c3d-edge left dark" type="button" data-c3d="left" aria-label="หมุนมุมมองซ้าย">${ic('back', 18, 'currentColor', 2.6)}</button>
+      <button class="c3d-edge right dark" type="button" data-c3d="right" aria-label="หมุนมุมมองขวา">${ic('chev', 18, 'currentColor', 2.6)}</button>
+      <div class="walk-stat-card left" aria-live="polite">
+        <div class="wsc-head">
+          <div class="wsc-num-wrap"><b class="wsc-num tnum" id="w-sta-val">${nf(lp.sta)}</b><span class="wsc-gain tnum" id="w-sta-gain">+${nf(lp.staGain)}</span></div>
+          <span class="wsc-ic">${ic('pulse', 18, '#55840A', 2.5)}</span>
+        </div>
+        <div class="wsc-lbl">ความอึด (STA)</div>
+        <div class="wsc-bar" aria-hidden="true"><i id="w-sta-bar" style="width:${lp.staPct}%"></i></div>
+      </div>
+      <div class="walk-stat-card right" aria-live="polite">
+        <div class="wsc-head">
+          <div class="wsc-num-wrap"><b class="wsc-num tnum" id="w-pwr-val">${nf(lp.pwr)}</b><span class="wsc-gain tnum" id="w-pwr-gain">+${nf(lp.pwrGain)}</span></div>
+          <span class="wsc-ic teal">${ic('shield', 18, '#205249', 2.4)}</span>
+        </div>
+        <div class="wsc-lbl">พลังตัวละคร</div>
+        <div class="wsc-bar teal" aria-hidden="true"><i id="w-pwr-bar" style="width:${lp.pwrPct}%"></i></div>
+      </div>
     </div>
-    <div class="grid2"><div class="glass"><div class="h tnum" id="w-steps" style="font-size:2.1rem;line-height:1.1">${nf(walkSteps(el, recWalk))}</div><div>ก้าว (จำลอง)</div></div>
-      <div class="glass"><div class="h tnum" style="font-size:2.1rem;line-height:1.1">${walk.paused ? '0' : recWalk ? '1.15' : '1.8'}</div><div>${recWalk ? 'เดินช้าสบายๆ' : 'ก้าวต่อวินาที'}</div></div></div>
+    <div class="grid2"><div class="glass"><div class="h tnum" id="w-steps" style="font-size:2.1rem;line-height:1.1">${nf(steps)}</div><div>ก้าว (จำลอง)</div></div>
+      <div class="glass"><div class="h tnum" id="w-cadence" style="font-size:2.1rem;line-height:1.1">${walk.paused ? '0' : recWalk ? '1.15' : '1.8'}</div><div>${recWalk ? 'เดินช้าสบายๆ' : 'ก้าวต่อวินาที'}</div></div></div>
     <div class="chip">${ic('shield', 26, '#55840A')}<span id="w-state">${reached ? '<b>ครบภารกิจแล้ว</b> · กดจบการเดินได้เลย' : recWalk ? '<b>Talk Test:</b> เดินแล้วพูดเป็นประโยคได้แต่ร้องเพลงไม่ได้ (ไม่ต้องเร่งความเร็ว)' : '<b>ระบบจะตรวจเดินจริงตอนจบ</b> · จังหวะ ความสม่ำเสมอ และลายเซ็น'}</span></div>
     ${recWalk ? `<button class="chip" data-act="toggleTalk" style="text-align:left">${ic('smile', 28, walk.talkOk ? '#55840A' : '#8C5A2B')}<span>${walk.talkOk ? '<b>ตอนนี้พูดเป็นประโยคได้สบายๆ</b> (แตะเพื่อสลับถ้ารู้สึกหอบ)' : '<b>รู้สึกหอบ พูดไม่เป็นประโยค</b> · ควรชะลอหรือพักก่อนนะคะ'}</span></button>` : ''}
-    <button class="chip" data-act="together" style="text-align:left">${head('head_main', 38)}<span>${walk.together ? '<b>จำลอง: เดินอยู่กับลุงชัย</b> · ได้โบนัสเดินด้วยกัน' : 'แตะเพื่อจำลอง: ตัวหนีบของเพื่อนอยู่ใกล้กัน'}</span></button>
+    <button class="chip" data-act="together" style="text-align:left">${head('head_main', 38)}<span>${walk.together ? '<b>จำลอง: เดินอยู่กับลุงชัย</b> · ได้โบนัสพลัง +40' : 'แตะเพื่อจำลอง: ตัวหนีบของเพื่อนอยู่ใกล้กัน'}</span></button>
     <div class="grid2" style="grid-template-columns:1fr 1.6fr;margin-top:auto">
       <button class="btn" data-act="pause" style="color:#fff;box-shadow:0 0 0 2.5px rgba(255,255,255,.8) inset">${ic(walk.paused ? 'feet' : 'pause', 24, '#fff')} ${walk.paused ? 'เดินต่อ' : 'พัก'}</button>
-      <button class="btn" data-act="finish" style="background:#fff;color:var(--god);box-shadow:0 5px 0 rgba(0,0,0,.18)">จบการเดิน</button>
+      <button class="btn" data-act="finish" style="background:#fff;color:var(--god);box-shadow:0 8px 20px -6px rgba(24,42,4,.35),0 2px 6px rgba(24,42,4,.18)">จบการเดิน</button>
     </div>
   </section>`;
 };
@@ -747,10 +818,28 @@ document.addEventListener('visibilitychange', () => {
 function updateWalkUi() {
   if (!walk?.segStart) return;
   const el = walkElapsed(), $ = (id) => document.getElementById(id);
+  const steps = walkSteps(el, !!walk.relaxed);
+  const goalSec = Math.max(1, S.user.dailyGoal * 60);
+  const reached = el >= goalSec;
+  const lp = liveWalkPower(el, steps, !!walk.together);
   if ($('w-time')) $('w-time').textContent = mmss(el);
-  if ($('w-steps')) $('w-steps').textContent = nf(walkSteps(el, !!walk.relaxed));
-  if ($('w-bar')) $('w-bar').style.width = `${Math.min(100, (el / Math.max(1, S.user.dailyGoal * 60)) * 100)}%`;
-  if ($('w-state') && el >= S.user.dailyGoal * 60 && !walk.notified) {
+  if ($('w-steps')) $('w-steps').textContent = nf(steps);
+  if ($('w-bar')) $('w-bar').style.width = `${Math.min(100, (el / goalSec) * 100)}%`;
+  if ($('w-sta-val')) $('w-sta-val').textContent = nf(lp.sta);
+  if ($('w-sta-gain')) $('w-sta-gain').textContent = `+${nf(lp.staGain)}`;
+  if ($('w-sta-bar')) $('w-sta-bar').style.width = `${lp.staPct}%`;
+  if ($('w-pwr-val')) $('w-pwr-val').textContent = nf(lp.pwr);
+  if ($('w-pwr-gain')) $('w-pwr-gain').textContent = `+${nf(lp.pwrGain)}`;
+  if ($('w-pwr-bar')) $('w-pwr-bar').style.width = `${lp.pwrPct}%`;
+  if (active3d) {
+    active3d.updateWalk({
+      paused: !!walk.paused,
+      relaxed: !!walk.relaxed,
+      reached,
+      cadence: walk.paused ? 0 : (walk.relaxed ? 1.15 : 1.8),
+    });
+  }
+  if ($('w-state') && reached && !walk.notified) {
     walk.notified = true; $('w-state').innerHTML = '<b>ครบภารกิจแล้ว</b> · กดจบการเดินได้เลย';
     try { navigator.vibrate?.([120, 80, 120]); } catch { /* ignore */ }
   }
@@ -961,7 +1050,17 @@ const ACT = {
   share: () => toast('(ต้นแบบ) ระบบจริงจะส่งผลให้เพื่อนในก๊วนเห็น'),
   poke: () => {
     const opts = POSES.filter((x) => x.level <= level() && x.id !== 'sleep' && x.id !== 'angry');
-    posePreview = opts[Math.floor(Math.random() * opts.length)].id;
+    const pick = opts[Math.floor(Math.random() * opts.length)];
+    posePreview = pick.id;
+    if (active3d && document.getElementById('hero')) {
+      active3d.setPose(pick.id);
+      active3d.triggerPoke();
+      document.querySelectorAll('.poses [data-pose]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.pose === pick.id)));
+      const bub = document.querySelector('#hero .bubble');
+      if (bub) bub.textContent = POKE[Math.floor(Math.random() * POKE.length)];
+      confetti(document.getElementById('hero'), 14);
+      return;
+    }
     render();
     const bub = document.querySelector('#hero .bubble');
     if (bub) bub.textContent = POKE[Math.floor(Math.random() * POKE.length)];
@@ -1047,7 +1146,64 @@ const ACT = {
   },
 };
 
+function teardown3D() {
+  char3dMountSeq += 1;
+  if (active3d) {
+    try {
+      if (lastRoute === 'me') savedHeroYaw = active3d.getYaw();
+      active3d.dispose();
+    } catch { /* ignore */ }
+    active3d = null;
+  }
+}
+
+function mountActive3D() {
+  teardown3D();
+  if (typeof window === 'undefined' || typeof document?.createElement !== 'function' || !window.WebGLRenderingContext) return;
+  const host = app.querySelector?.('[data-char3d]');
+  if (!host) return;
+  const seq = char3dMountSeq;
+  const mode = host.dataset.char3d;
+  const pose = host.dataset.c3dPose || (mode === 'walk' ? 'walk' : 'main');
+  const stNum = Number(host.dataset.stage) || 3;
+  const reduced = !S.settings.motion || (typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  char3dModPromise ??= import('./character3d.js').catch(() => null);
+  char3dModPromise.then((mod) => {
+    if (!mod || seq !== char3dMountSeq || !host.isConnected) return;
+    active3d = mod.mountChar3D(host, {
+      mode,
+      pose,
+      stage: stNum,
+      reducedMotion: reduced,
+      paused: mode === 'walk' ? !!walk?.paused : false,
+      relaxed: mode === 'walk' ? !!walk?.relaxed : false,
+      reached: mode === 'walk' ? walkElapsed() >= Math.max(1, S.user.dailyGoal) * 60 : false,
+      cadence: mode === 'walk' ? (walk?.relaxed ? 1.15 : 1.8) : 1.8,
+      initialYaw: mode === 'showcase' ? savedHeroYaw : 0.44,
+      onYawChange: (y) => { if (mode === 'showcase') savedHeroYaw = y; },
+      onAutoSpinChange: (on) => {
+        const btn = host.closest('.hero, .walk-stage-3d')?.querySelector('[data-c3d="spin"]');
+        if (btn) btn.setAttribute('aria-pressed', String(on));
+      },
+      onTap: mode === 'showcase' && host.dataset.poke === '1' ? () => ACT.poke() : undefined,
+    });
+  });
+}
+
 function onClick(e) {
+  const c3d = e.target.closest('[data-c3d]');
+  if (c3d) {
+    const act = c3d.dataset.c3d;
+    if (active3d) {
+      if (act === 'left') active3d.rotateBy(-Math.PI / 4);
+      else if (act === 'right') active3d.rotateBy(Math.PI / 4);
+      else if (act === 'spin') active3d.toggleAutoSpin();
+      else if (act === 'reset') active3d.resetView();
+    }
+    const hint = c3d.closest('.hero')?.querySelector('.c3d-hint');
+    if (hint) hint.classList.add('fade');
+    return;
+  }
   const dayStep = e.target.closest('[data-day-step]');
   if (dayStep) { selectedDayIdx = Math.max(0, Math.min(6, selectedDayIdx + Number(dayStep.dataset.dayStep))); render(); return; }
   const dayBar = e.target.closest('[data-day-idx]');
@@ -1063,7 +1219,16 @@ function onClick(e) {
     const p = POSES.find((x) => x.id === ps.dataset.pose);
     if (!p) return;
     if (p.level > level()) { toast(`ท่า${p.name} ปลดล็อกที่เลเวล ${p.level}`); return; }
-    posePreview = p.id; render(); document.getElementById('hero')?.scrollIntoView({ behavior: 'smooth', block: 'center' }); return;
+    posePreview = p.id;
+    if (active3d && document.getElementById('hero')) {
+      active3d.setPose(p.id);
+      document.querySelectorAll('.poses [data-pose]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.pose === p.id)));
+      const bub = document.querySelector('#hero .bubble');
+      if (bub) bub.textContent = `ท่า${p.name}`;
+      document.getElementById('hero')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+    render(); document.getElementById('hero')?.scrollIntoView({ behavior: 'smooth', block: 'center' }); return;
   }
   const f = e.target.closest('[data-feel]');
   if (f && S.lastResult) {
@@ -1196,8 +1361,10 @@ function render() {
   const html = V[route]();
   if (!html) return;
   const tabbed = !['walk', 'done', 'settings', 'welcome', 'check', 'return'].includes(route);
+  teardown3D();
   app.dataset.part = part;
   app.innerHTML = html + (tabbed ? nav(part) : '');
+  mountActive3D();
   if (route !== lastRoute) { app.querySelector('.view')?.classList.add('reveal'); window.scrollTo(0, 0); app.scrollTop = 0; }
   if (route !== 'me') posePreview = null;
   if (lastRoute === 'walk' && route !== 'walk') {
