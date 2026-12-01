@@ -421,7 +421,7 @@ h1,h2,h3,h4{text-wrap:balance}
   color:var(--butter-ink);
 }
 .promo-half.teal{
-  background:linear-gradient(140deg,#1F7584 0%,#14505B 100%);
+  background:#195E6A;
   color:#fff;
 }
 .promo-copy{max-width:300px;position:relative;z-index:2;min-width:0}
@@ -699,14 +699,13 @@ h1,h2,h3,h4{text-wrap:balance}
 .site-foot{padding:62px 0 42px;background:var(--bg);border-top:1px solid var(--line)}
 .foot-grid{display:grid;grid-template-columns:280px minmax(0,1fr);gap:42px;align-items:start}
 .dark-brand-card{
-  background:
-    radial-gradient(circle at 80% 10%, rgba(110,200,163,.16) 0%, transparent 55%),
-    linear-gradient(155deg,#1D2924 0%,#121815 100%);
+  background:#1A231F;
   color:#fff;
   border-radius:26px;
+  border:1px solid rgba(255,255,255,.1);
   padding:32px 24px;
   text-align:center;
-  box-shadow:0 20px 38px -18px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.12);
+  box-shadow:0 20px 38px -18px rgba(0,0,0,.45);
 }
 .dark-brand-card img{width:42px;height:42px;margin:0 auto 10px}
 .dark-brand-card .script{font-size:1.75rem;margin:0 0 10px;color:#fff}
@@ -724,6 +723,7 @@ h1,h2,h3,h4{text-wrap:balance}
   font-size:.9rem;
   padding:0 4px;
 }
+.sub-bar input::placeholder{color:var(--sub);opacity:1}
 .sub-bar input:focus{border-bottom-color:var(--mint);outline:none}
 .sub-bar button{
   height:40px;
