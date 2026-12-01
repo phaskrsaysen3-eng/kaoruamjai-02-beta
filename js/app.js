@@ -236,6 +236,142 @@ function face(f, size = 44) {
   return `<svg width="${size}" height="${size}" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20" fill="${col}"/><circle cx="15.5" cy="18" r="2.6" fill="#152019"/><circle cx="28.5" cy="18" r="2.6" fill="#152019"/><path d="${mouth}" stroke="#152019" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>`;
 }
 
+const DAILY_TIPS = [
+  { tag: 'ก่อนออกเดิน', title: 'หมุนข้อเท้าและยืดน่อง 2 นาทีก่อนก้าวแรก', body: 'ช่วยกระตุ้นเลือดไหลเวียน ลดโอกาสตะคริวและข้อเท้าพลิก โดยเฉพาะช่วงตื่นนอนตอนเช้าค่ะ' },
+  { tag: 'วัดความหนัก', title: 'ใช้ Talk Test คุยเป็นประโยคได้ไม่หอบ', body: 'ความเร็วเดินที่พอดีสำหรับผู้สูงอายุ คือเดินไปคุยกับเพื่อนเป็นประโยคได้ แต่ร้องเพลงไม่ไหวค่ะ' },
+  { tag: 'ดื่มน้ำพอดี', title: 'จิบน้ำครึ่งแก้วก่อนเดิน และหลังเดินเสร็จ', body: 'ผู้สูงอายุมักไม่ค่อยรู้สึกกระหายน้ำ การจิบน้ำเป็นระยะช่วยให้ความดันคงที่และไม่หน้ามืดค่ะ' },
+  { tag: 'รับแดดอ่อน', title: 'เดินรับแสงแดดอ่อนช่วง 07:00–08:30 น.', body: 'แดดอ่อนตอนเช้า 15 นาทีช่วยสร้างวิตามินดีบำรุงกระดูก และช่วยให้นอนหลับตอนกลางคืนง่ายขึ้นค่ะ' },
+  { tag: 'รองเท้าปลอดภัย', title: 'เลือกรองเท้าหุ้มส้น พื้นนุ่มดอกยางไม่ลื่น', body: 'หลีกเลี่ยงรองเท้าแตะหูคีบเวลาเดินออกกำลังกาย เพื่อลดแรงกระแทกเข่าและป้องกันการสะดุดหกล้มค่ะ' },
+  { tag: 'ฟังร่างกาย', title: 'ถ้าเวียนหัว เจ็บอก หรือใจสั่น ให้หยุดพักทันที', body: 'นั่งพักในที่ร่ม จิบน้ำช้าๆ และหากอาการไม่ดีขึ้นภายใน 10 นาที ควรรีบแจ้งคนใกล้ชิดหรือโทร 1669 ค่ะ' },
+];
+let tipIdx = new Date().getDate() % DAILY_TIPS.length;
+let breathOverlay = null;
+let breathTimer = null;
+
+function waterToday() {
+  const ql = S.quickLog || {};
+  if (ql.waterDate === todayKey() && typeof ql.water === 'number') return Math.max(0, Math.min(8, ql.water));
+  return isSample() ? 4 : 0;
+}
+
+function closeBreathModal() {
+  clearInterval(breathTimer);
+  breathTimer = null;
+  if (breathOverlay) { breathOverlay.remove(); breathOverlay = null; }
+}
+
+function openBreathModal() {
+  if (typeof document === 'undefined') return;
+  closeBreathModal();
+  const host = document.querySelector('.device') || document.body;
+  const el = document.createElement('div');
+  el.className = 'exg-overlay breath-overlay';
+  const PHASES = [
+    { key: 'in', label: 'หายใจเข้าลึกๆ ทางจมูก', sec: 4 },
+    { key: 'hold', label: 'กลั้นลมหายใจเบาๆ', sec: 4 },
+    { key: 'out', label: 'ค่อยๆ ผ่อนลมหายใจออกทางปาก', sec: 4 },
+  ];
+  let phaseIdx = 0;
+  let secLeft = 4;
+  let round = 1;
+  const totalRounds = 3;
+
+  el.innerHTML = `<div class="exg-dialog breath-dialog" role="dialog" aria-modal="true" aria-labelledby="br-title">
+    <div class="exg-head">
+      <div>
+        <div class="exg-kicker"><span class="exg-cat-tag">ฝึกหายใจ 4-4-4</span><span class="exg-dose-tag tnum" id="br-round">รอบที่ 1/${totalRounds}</span></div>
+        <h2 class="h exg-title" id="br-title">หายใจผ่อนคลาย 1 นาที</h2>
+      </div>
+      <button type="button" class="round plain exg-close" data-br-close aria-label="ปิดหน้าต่างฝึกหายใจ">${ic('x', 22, 'currentColor', 2.5)}</button>
+    </div>
+    <div class="breath-body">
+      <div class="breath-orb is-in" id="br-orb">
+        <span class="breath-sec tnum" id="br-sec">4</span>
+        <span class="breath-unit">วินาที</span>
+      </div>
+      <b class="breath-cue" id="br-cue">${PHASES[0].label}</b>
+      <p class="sub" style="margin:0;text-align:center;font-size:.95rem">นั่งหลังตรง ผ่อนคลายไหล่ หายใจช้าๆ ตามจังหวะวงกลมได้เลยค่ะ</p>
+      <button type="button" class="btn ghost sm" data-br-close style="margin-top:8px">เสร็จแล้ว ปิดหน้าต่าง</button>
+    </div>
+  </div>`;
+
+  el.addEventListener('click', (ev) => {
+    if (ev.target === el || ev.target.closest('[data-br-close]')) closeBreathModal();
+  });
+  host.appendChild(el);
+  breathOverlay = el;
+
+  const syncBreath = () => {
+    const ph = PHASES[phaseIdx];
+    const orb = el.querySelector('#br-orb');
+    const secEl = el.querySelector('#br-sec');
+    const cueEl = el.querySelector('#br-cue');
+    const rdEl = el.querySelector('#br-round');
+    if (orb) orb.className = `breath-orb is-${ph.key}`;
+    if (secEl) secEl.textContent = String(secLeft);
+    if (cueEl) cueEl.textContent = ph.label;
+    if (rdEl) rdEl.textContent = `รอบที่ ${round}/${totalRounds}`;
+  };
+
+  breathTimer = setInterval(() => {
+    secLeft -= 1;
+    if (secLeft <= 0) {
+      phaseIdx += 1;
+      if (phaseIdx >= PHASES.length) {
+        phaseIdx = 0;
+        round += 1;
+        if (round > totalRounds) {
+          closeBreathModal();
+          toast('ฝึกหายใจครบ 3 รอบแล้ว รู้สึกผ่อนคลายขึ้นนะคะ');
+          return;
+        }
+      }
+      secLeft = PHASES[phaseIdx].sec;
+    }
+    syncBreath();
+  }, 1000);
+}
+
+function dailyToolsCard() {
+  const w = waterToday();
+  const tip = DAILY_TIPS[tipIdx % DAILY_TIPS.length];
+  return `
+    <div class="card daily-tools-card">
+      <div class="dt-water">
+        <div class="dt-head">
+          <div>
+            <h2 class="sec-title" style="margin:0">ดื่มน้ำประจำวัน</h2>
+            <p class="sub" style="margin:2px 0 0;font-size:.92rem">${w >= 8 ? 'ครบ 8 แก้วแล้ว สดชื่นแข็งแรงค่ะ!' : `แตะเติมน้ำได้ทีละแก้ว · เหลืออีก ${8 - w} แก้ว`}</p>
+          </div>
+          <span class="dt-count tnum"><b>${w}</b>/8 แก้ว</span>
+        </div>
+        <div class="water-cups" role="group" aria-label="จำนวนแก้วน้ำที่ดื่มวันนี้">
+          ${Array.from({ length: 8 }, (_, i) => {
+            const n = i + 1;
+            const filled = n <= w;
+            return `<button type="button" class="wcup ${filled ? 'on' : ''}" data-water-set="${n === w ? n - 1 : n}" aria-pressed="${filled}" aria-label="ดื่มน้ำ ${n} แก้ว"><span class="wcup-fill"></span><span class="wcup-num tnum">${n}</span></button>`;
+          }).join('')}
+        </div>
+        <div class="dt-water-actions">
+          <button type="button" class="dt-btn primary" data-act="waterAdd">+1 แก้วน้ำ</button>
+          <button type="button" class="dt-btn" data-act="breathGuide">${ic('heart', 17, '#1B463C', 2.3)} ฝึกหายใจผ่อนคลาย 1 นาที</button>
+        </div>
+      </div>
+
+      <div class="dt-tip">
+        <div class="dt-tip-top">
+          <span class="dt-tip-tag">${ic('sparkle', 14, '#574006', 2.3)} เกร็ดวันนี้ · ${esc(tip.tag)}</span>
+          <div class="dt-tip-btns">
+            <button type="button" class="dt-mini-btn" data-act="speakTip" aria-label="ฟังเสียงอ่านเกร็ดสุขภาพ">${ic('speaker', 15, 'currentColor', 2.3)} ฟัง</button>
+            <button type="button" class="dt-mini-btn" data-act="nextTip" aria-label="ดูเกร็ดสุขภาพถัดไป">${ic('refresh', 14, 'currentColor', 2.4)} เกร็ดถัดไป</button>
+          </div>
+        </div>
+        <b class="dt-tip-title">${esc(tip.title)}</b>
+        <p class="dt-tip-body">${esc(tip.body)}</p>
+      </div>
+    </div>`;
+}
+
 function sessRow(s) {
   const title = s.counted
     ? `${s.relaxed ? 'เดินฟื้นตัว' : 'เดินต่อเนื่อง'} ${s.minutes} นาที`
@@ -457,6 +593,7 @@ V.step = () => {
     </button>`}
 
     ${planCard()}
+    ${dailyToolsCard()}
     <button class="card guides-banner" type="button" data-go="guides">
       <span class="gb-ic">${ic('play', 22, '#fff', 2.5)}</span>
       <span class="gb-txt"><b>คลังท่าออกกำลังกาย 32 ท่า</b><span>ดูคลิปแอนิเมชัน 3D ทำตาม และรูปภาพพร้อมคำบรรยายครบทุกท่า</span></span>
@@ -1152,6 +1289,19 @@ const ACT = {
     toast(`สลับกลับโหมดใช้งานจริงของ${S.user.name}แล้ว`);
   },
   welcomeBack: () => { welcomeStep = 0; render(); },
+  waterAdd: () => {
+    const cur = waterToday();
+    const next = Math.min(8, cur + 1);
+    S.quickLog = { ...(S.quickLog || {}), water: next, waterDate: todayKey(), updatedAt: todayKey() };
+    commit(); render();
+    toast(next >= 8 ? 'เยี่ยมมาก! ดื่มน้ำครบ 8 แก้ววันนี้แล้วค่ะ' : `บันทึกดื่มน้ำ ${next}/8 แก้วแล้ว`);
+  },
+  breathGuide: () => openBreathModal(),
+  nextTip: () => { tipIdx = (tipIdx + 1) % DAILY_TIPS.length; render(); },
+  speakTip: () => {
+    const t = DAILY_TIPS[tipIdx % DAILY_TIPS.length];
+    speak(`เกร็ดสุขภาพวันนี้ ${t.title} ${t.body}`, S.settings.voice);
+  },
   useSample: () => {
     if (S.mode === 'mine') commit(); // บันทึกข้อมูลจริงเก็บไว้ก่อนสลับไปดูตัวอย่าง
     clearInterval(tick); unlockScreen(); walk = null;
@@ -1229,6 +1379,14 @@ function onClick(e) {
     }
     const hint = c3d.closest('.hero')?.querySelector('.c3d-hint');
     if (hint) hint.classList.add('fade');
+    return;
+  }
+  const wset = e.target.closest('[data-water-set]');
+  if (wset) {
+    const next = Math.max(0, Math.min(8, Number(wset.dataset.waterSet) || 0));
+    S.quickLog = { ...(S.quickLog || {}), water: next, waterDate: todayKey(), updatedAt: todayKey() };
+    commit(); render();
+    toast(next >= 8 ? 'เยี่ยมมาก! ดื่มน้ำครบ 8 แก้ววันนี้แล้วค่ะ' : `อัปเดตดื่มน้ำ ${next}/8 แก้วแล้ว`);
     return;
   }
   const dayStep = e.target.closest('[data-day-step]');
