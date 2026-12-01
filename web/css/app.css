@@ -675,10 +675,10 @@ button.vital-box:active{transform:scale(.98)}
   display:flex;
   align-items:center;
   gap:10px;
-  background:rgba(255,253,247,.94);
-  padding:12px;
-  border-radius:16px;
-  border:1.5px solid rgba(85,132,10,.16);
+  background:transparent;
+  padding:6px 4px;
+  border-radius:0;
+  border:0;
   min-width:0;
 }
 .vb-ic{
