@@ -249,7 +249,7 @@ function sessRow(s) {
         <span>${dayLabel(s.day)} ${esc(s.time)} น.</span>
         ${s.relaxed ? '<span class="meta-pill social">Talk Test</span>' : ''}
         ${s.together ? `<span class="meta-pill social">${ic('team', 14, 'currentColor', 2.4)} เดินด้วยกัน</span>` : ''}
-        ${s.feeling ? `<span class="meta-pill feel">รู้สึก${FEEL_SHORT[s.feeling]}</span>` : ''}
+        ${s.feeling ? `<span class="meta-pill mood">รู้สึก${FEEL_SHORT[s.feeling]}</span>` : ''}
         ${s.sample ? '<span>ตัวอย่าง</span>' : s.sim ? '<span>จำลอง</span>' : ''}
       </div>
     </div>
