@@ -37,14 +37,41 @@ describe('Asset, Icon & UI Flow Integrity Tests', () => {
     }
   });
 
-  it('ทุกชื่อไอคอน ic("...") ใน app.js, health.js, extras.js มีอยู่จริงใน ui.js', async () => {
-    for (const f of ['js/app.js', 'js/health.js', 'js/extras.js']) {
+  it('ทุกชื่อไอคอน ic("...") ใน app.js, health.js, extras.js, exercise-guide-ui.js มีอยู่จริงใน ui.js', async () => {
+    for (const f of ['js/app.js', 'js/health.js', 'js/extras.js', 'js/exercise-guide-ui.js']) {
       const code = await fs.readFile(path.join(WEB_DIR, f), 'utf8');
       for (const m of code.matchAll(/ic\('([a-z0-9_]+)'/g)) {
         const svg = ic(m[1]);
         assert.ok(svg.includes('<path') || svg.includes('<circle') || svg.includes('<rect'), `ไม่พบไอคอน "${m[1]}" ใน ui.js (ใช้ใน ${f})`);
       }
     }
+  });
+
+  it('คลังคู่มือท่าออกกำลังกายครบทุกท่าใน EXERCISES, WARMUP และ PLAN[0].all (ครบ 32 ท่า + ภาพ SVG ทุกขั้น)', async () => {
+    const { EXERCISES, WARMUP } = await import('../web/js/core/exercises.js');
+    const { PLAN } = await import('../web/js/core/assess.js');
+    const { EXERCISE_GUIDES, GUIDE_LIST, getExerciseGuide } = await import('../web/js/core/exercise-guides.js');
+    const { renderExerciseStepSvg, renderExerciseThumbSvg } = await import('../web/js/exercise-illustrations.js');
+
+    const expectedIds = [
+      ...EXERCISES.map((e) => e.id),
+      ...WARMUP.map((_, i) => `wu_${i}`),
+      ...Object.keys(PLAN[0].all).map((k) => `seat_${k}`),
+    ];
+    assert.equal(expectedIds.length, 32);
+    assert.equal(GUIDE_LIST.length, 32);
+    for (const id of expectedIds) {
+      const g = getExerciseGuide(id);
+      assert.ok(g, `ไม่พบคู่มือสำหรับท่า ${id}`);
+      assert.ok(g.steps.length >= 3, `ท่า ${id} ต้องมีอย่างน้อย 3 ขั้นตอน`);
+      assert.ok(g.breath.length > 5 && g.safety.length > 5, `ท่า ${id} ต้องมีคำแนะนำลมหายใจและความปลอดภัย`);
+      assert.ok(renderExerciseThumbSvg(g).includes('<svg'), `ท่า ${id} ต้องสร้างภาพย่อ SVG ได้`);
+      for (let i = 0; i < g.steps.length; i++) {
+        const svg = renderExerciseStepSvg(g, i);
+        assert.ok(svg.includes('<svg') && svg.includes('</svg>'), `ท่า ${id} ขั้นที่ ${i + 1} ต้องสร้างภาพ SVG สมบูรณ์`);
+      }
+    }
+    assert.equal(Object.keys(EXERCISE_GUIDES).length, 32);
   });
 
   it('เรนเดอร์ทุกหน้าจอใน health.js + extras.js ผ่านครบทุกสถานะ (ACTIVE, FROZEN, WAITING_CLEARANCE, RECOVERING, ABSENCE)', async () => {
@@ -165,7 +192,7 @@ describe('Asset, Icon & UI Flow Integrity Tests', () => {
       await import('../web/js/app.js');
       assert.equal(globalThis.window.__krjOk, true);
 
-      const routes = ['step', 'plan', 'check', 'device', 'history', 'me', 'hobby', 'brain', 'twoq', 'team', 'league', 'invite', 'family', 'settings', 'welcome'];
+      const routes = ['step', 'plan', 'guides', 'check', 'device', 'history', 'me', 'hobby', 'brain', 'twoq', 'team', 'league', 'invite', 'family', 'settings', 'welcome'];
       for (const r of routes) {
         globalThis.location.hash = `#/${r}`;
         for (const fn of listeners.hashchange || []) fn();
