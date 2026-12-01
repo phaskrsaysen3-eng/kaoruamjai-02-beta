@@ -39,11 +39,11 @@ a{color:var(--god)}
 .trail i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--go) 0%,var(--leaf) 100%);border-radius:0 99px 99px 0}
 
 .btn-cta{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:66px;padding:0 36px;border-radius:20px;text-decoration:none;font-family:var(--font-display);font-weight:700;font-size:1.35rem;color:#fff;
-  background:linear-gradient(180deg,#5D8E0D 0%,var(--go) 100%);
-  border:1px solid rgba(45,74,3,.26);
-  box-shadow:0 10px 22px -6px rgba(45,74,3,.42),0 2px 6px rgba(45,74,3,.22),inset 0 1px 0 rgba(255,255,255,.2);
-  transition:transform .16s cubic-bezier(.22,1,.36,1),box-shadow .16s cubic-bezier(.22,1,.36,1),background .16s ease}
-.btn-cta:hover{background:linear-gradient(180deg,#517E0A 0%,#466E07 100%);transform:translateY(-1px);box-shadow:0 14px 26px -6px rgba(45,74,3,.46),0 4px 10px rgba(45,74,3,.22),inset 0 1px 0 rgba(255,255,255,.22)}
+  background:linear-gradient(180deg,#4E7A09 0%,#3D6206 100%);
+  border:1px solid rgba(45,74,3,.28);
+  box-shadow:0 10px 22px -6px rgba(45,74,3,.42),0 2px 6px rgba(45,74,3,.22),inset 0 1px 0 rgba(255,255,255,.18);
+  transition:transform .16s cubic-bezier(.16,1,.3,1),box-shadow .16s cubic-bezier(.16,1,.3,1),background .16s ease}
+.btn-cta:hover{background:linear-gradient(180deg,#446B07 0%,#335404 100%);transform:translateY(-1px);box-shadow:0 14px 26px -6px rgba(45,74,3,.46),0 4px 10px rgba(45,74,3,.22),inset 0 1px 0 rgba(255,255,255,.2)}
 .btn-cta:active{transform:translateY(1px);box-shadow:0 4px 10px -3px rgba(45,74,3,.38),0 1px 3px rgba(45,74,3,.2),inset 0 1px 0 rgba(255,255,255,.14)}
 .btn-cta::after{content:"→";font-family:var(--font);transition:transform .2s}
 .btn-cta:hover::after{transform:translateX(5px)}
@@ -215,6 +215,7 @@ a{color:var(--god)}
   font-size:clamp(2.1rem,1.6rem + 1.4vw,2.8rem);
   line-height:1.3;
   color:var(--god);
+  font-variant-numeric:tabular-nums;
 }
 .numbers span{font-size:1.2rem;line-height:1.65;color:var(--ink-body)}
 .numbers .srcl{
@@ -319,7 +320,7 @@ a{color:var(--god)}
 /* ---------- หน้าเครดิต (โปร่ง อ่านง่าย มีเส้นคั่นชัดเจน ไม่เป็นกำแพงตัวหนังสือ) ---------- */
 .doc{padding:52px 0 48px}
 .doc h1{font-size:clamp(2.1rem,1.5rem + 2vw,2.9rem);margin:0 0 12px;line-height:1.35}
-.doc .lede{font-size:1.25rem;line-height:1.7;color:var(--sub-readable);margin:0}
+.doc .lede{font-size:1.25rem;line-height:1.7;color:var(--sub-readable);margin:0;max-width:64ch;text-wrap:pretty}
 .doc section{margin-top:48px}
 .doc h2{font-size:1.6rem;line-height:1.4;margin:0 0 18px;padding-bottom:10px;border-bottom:2px solid var(--line)}
 
@@ -328,12 +329,12 @@ a{color:var(--god)}
 .tbl th{background:#E7F0D6;font-family:var(--font-display);font-weight:700;color:var(--ink);font-size:1.15rem}
 .tbl tbody tr:nth-child(even){background:#F4F8EA}
 .tbl tr:last-child td{border-bottom:0}
-.tbl td.num{white-space:nowrap;font-weight:700;font-size:1.25rem;color:var(--god)}
+.tbl td.num{white-space:nowrap;font-weight:700;font-size:1.25rem;color:var(--god);font-variant-numeric:tabular-nums}
 .tbl tr:target td{background:#F3EED0}
 .tbl a,.note-box a{font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;word-break:break-word}
 
-.note-box{background:#fff;border-radius:20px;padding:8px 24px;border:2px solid #D2DFB9;line-height:1.8;font-size:1.15rem;color:var(--ink-body)}
-.note-box p{margin:0;padding:16px 0;border-bottom:1px solid var(--line)}
+.note-box{background:#fff;border-radius:20px;padding:8px 26px;border:2px solid #D2DFB9;line-height:1.8;font-size:1.15rem;color:var(--ink-body);max-width:74ch}
+.note-box p{margin:0;padding:16px 0;border-bottom:1px solid var(--line);max-width:66ch;text-wrap:pretty}
 .note-box p:last-child{border-bottom:0}
 .note-box b{color:var(--ink);font-weight:700}
 
@@ -342,11 +343,13 @@ a{color:var(--god)}
   font-size:1.05rem;
   line-height:1.75;
   color:var(--ink-body);
-  background:#ECF3DE;
-  border-left:4px solid var(--go);
-  border-radius:0 14px 14px 0;
-  padding:14px 18px;
+  background:#F4F8EA;
+  border:1.5px solid #C6D9A5;
+  border-radius:16px;
+  padding:15px 20px;
   margin-top:16px;
+  max-width:68ch;
+  text-wrap:pretty;
 }
 
 .doc-actions{
