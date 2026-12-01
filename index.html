@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#55840A">
-<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#1F7354">
+<meta name="color-scheme" content="light dark">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="ก้าวรวมใจ">
@@ -14,7 +14,7 @@
 <meta property="og:site_name" content="ก้าวรวมใจ">
 <meta property="og:url" content="https://phaskrsaysen3-eng.github.io/kaoruamjai-02-beta/">
 <meta property="og:title" content="ก้าวรวมใจ — เดินจริง ตัวละครโต ชวนเพื่อนเดินเป็นก๊วน">
-<meta property="og:description" content="ตัวหนีบนับก้าวสำหรับผู้สูงอายุ เดินจริงแล้วตัวละครโต และชวนเพื่อนมาเดินเป็นก๊วน ไม่ต้องใช้มือถือ">
+<meta property="og:description" content="ตัวหนีบนับก้าวและแอปดูแลสุขภาพผู้สูงอายุ เดินจริงแล้วตัวละครโต พร้อมคลัง 32 ท่าบริหาร 3D และชวนเพื่อนบ้านเดินเป็นก๊วน">
 <meta property="og:image" content="https://phaskrsaysen3-eng.github.io/kaoruamjai-02-beta/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -24,108 +24,1793 @@
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/icons/apple-touch-icon.png">
 <title>ก้าวรวมใจ — เดินจริง ตัวละครโต ชวนเพื่อนเดินเป็นก๊วน</title>
-<meta name="description" content="ตัวหนีบนับก้าวสำหรับผู้สูงอายุ เดินจริงแล้วตัวละครโต และชวนเพื่อนมาเดินเป็นก๊วน ไม่ต้องใช้มือถือ">
+<meta name="description" content="ตัวหนีบนับก้าวและแอปดูแลสุขภาพสำหรับผู้สูงอายุ เดินจริงแล้วตัวละครโต พร้อมคลัง 32 ท่าบริหาร 3D และชวนเพื่อนเดินเป็นก๊วน">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;600;700&family=Noto+Sans+Thai+Looped:wght@400;500;600;700&display=swap" media="print" data-font>
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;600;700&family=Noto+Sans+Thai+Looped:wght@400;500;600;700&display=swap"></noscript>
-<link rel="stylesheet" href="css/app.css?v=18">
-<link rel="stylesheet" href="css/site.css?v=11">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai+Looped:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@500;600;700&family=Open+Sans:wght@400;600;700&family=Prompt:wght@500;600;700&family=Urbanist:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FAFBF9;
+  --surface:#FFFFFF;
+  --surface-2:#F1F6F3;
+  --mint:#1D6F51;
+  --mint-d:#15563E;
+  --mint-soft:#E2F3EB;
+  --butter:#F3D062;
+  --butter-ink:#241C07;
+  --teal:#1A6572;
+  --peach:#F4C891;
+  --peach-ink:#2A1906;
+  --ink:#1B2220;
+  --sub:#4A5651;
+  --line:#DCE5E0;
+  --header-bg:rgba(250,251,249,.92);
+  --shadow:0 18px 40px -20px rgba(17,38,29,.22);
+  --shadow-lg:0 26px 56px -22px rgba(17,38,29,.28);
+  --ease-out:cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in:cubic-bezier(0.4, 0, 1, 1);
+  --scale:1;
+  --font-head:'Prompt','Urbanist',system-ui,sans-serif;
+  --font-ui:'IBM Plex Sans Thai','Open Sans',system-ui,sans-serif;
+  --font-num:'Urbanist','IBM Plex Sans Thai',system-ui,sans-serif;
+  --font-body:'IBM Plex Sans Thai Looped','Open Sans',system-ui,sans-serif;
+}
+:root[data-theme="dark"]{
+  --bg:#101614;
+  --surface:#18211E;
+  --surface-2:#202C27;
+  --mint:#227E5C;
+  --mint-d:#7FE0BA;
+  --mint-soft:#1B372C;
+  --butter:#E0BB4C;
+  --butter-ink:#161004;
+  --teal:#1D6B78;
+  --peach:#D69B5D;
+  --peach-ink:#1D1004;
+  --ink:#F1F6F4;
+  --sub:#B6C4BE;
+  --line:#2B3933;
+  --header-bg:rgba(16,22,20,.92);
+  --shadow:0 20px 42px -18px rgba(0,0,0,.55);
+  --shadow-lg:0 28px 60px -20px rgba(0,0,0,.68);
+}
+:root[data-size="l"]{--scale:1.12}
+:root[data-size="xl"]{--scale:1.22}
+
+*,*::before,*::after{box-sizing:border-box}
+html{
+  scroll-behavior:smooth;
+  font-size:calc(16px * var(--scale));
+  overflow-x:clip;
+  max-width:100%;
+  scrollbar-color:#74A992 transparent;
+  scrollbar-width:thin;
+}
+body{
+  margin:0;
+  font-family:var(--font-body);
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.72;
+  overflow-x:clip;
+  max-width:100%;
+  transition:background .25s var(--ease-out),color .25s var(--ease-out);
+}
+::selection{background:#CBEFE0;color:#12241C}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+button:focus-visible,a:focus-visible,input:focus-visible{
+  outline:3px solid var(--mint);
+  outline-offset:2px;
+}
+img{max-width:100%;height:auto;display:block}
+p{text-wrap:pretty}
+h1,h2,h3,h4{text-wrap:balance}
+.script{font-family:var(--font-head);font-weight:700;letter-spacing:-.015em}
+.tnum{font-variant-numeric:tabular-nums}
+.wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 22px}
+.skip{position:absolute;left:12px;top:-80px;z-index:99;background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-weight:700}
+.skip:focus{top:12px}
+
+/* ---------- Header + Scroll Progress ---------- */
+.site-header{
+  position:sticky;
+  top:0;
+  z-index:40;
+  background:var(--header-bg);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+  transition:box-shadow .24s var(--ease-out),background .24s var(--ease-out);
+}
+.site-header.scrolled{box-shadow:0 10px 28px -16px rgba(16,32,24,.24)}
+.scroll-prog{position:absolute;left:0;right:0;bottom:-1px;height:3px;pointer-events:none}
+.scroll-prog i{display:block;height:100%;width:100%;background:var(--mint);transform-origin:0 50%;transform:scaleX(0);transition:transform .08s linear}
+.head-inner{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:66px}
+.brand{
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  font-size:1.34rem;
+  color:var(--ink);
+  line-height:1;
+  white-space:nowrap;
+  flex-shrink:0;
+}
+.brand img{width:32px;height:32px;flex-shrink:0;transition:transform .28s var(--ease-out)}
+.brand:hover img{transform:rotate(-8deg) scale(1.06)}
+.main-nav{display:flex;align-items:center;gap:18px;font-family:var(--font-ui);font-size:.86rem;font-weight:600;color:var(--sub)}
+.main-nav a{padding:6px 0;white-space:nowrap;transition:color .14s var(--ease-out)}
+.main-nav a:hover{color:var(--mint-d)}
+.head-right{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.ctrl-btn{
+  height:36px;
+  padding:0 11px;
+  border-radius:999px;
+  border:1px solid var(--line);
+  background:var(--surface);
+  font-family:var(--font-ui);
+  font-size:.8rem;
+  font-weight:600;
+  color:var(--ink);
+  white-space:nowrap;
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  transition:background .14s var(--ease-out),border-color .14s var(--ease-out),transform .12s var(--ease-out);
+}
+.ctrl-btn:hover,.ctrl-btn.on{background:var(--mint-soft);border-color:var(--mint);color:var(--mint-d)}
+.ctrl-btn:active{transform:scale(.96)}
+.head-cta{
+  height:38px;
+  padding:0 16px;
+  border-radius:999px;
+  background:var(--mint);
+  color:#fff;
+  font-family:var(--font-ui);
+  font-size:.82rem;
+  font-weight:700;
+  white-space:nowrap;
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  box-shadow:0 8px 18px -8px rgba(29,111,81,.55);
+  transition:background .14s var(--ease-out),transform .12s var(--ease-out);
+}
+.head-cta:hover{background:#15563E}
+.head-cta:active{transform:scale(.97)}
+
+.a11y-strip{background:var(--surface-2);border-bottom:1px solid var(--line)}
+.a11y-inner{display:flex;align-items:center;justify-content:flex-end;gap:8px;padding:7px 22px;max-width:1120px;margin:0 auto;flex-wrap:wrap}
+.a11y-group{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.a11y-lbl{font-family:var(--font-ui);font-size:.76rem;font-weight:700;color:var(--sub);margin-right:2px}
+
+/* ---------- Section 1: Atmospheric Living Meadow Hero ---------- */
+.hero{
+  position:relative;
+  min-height:520px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  color:#fff;
+  overflow:hidden;
+  background:#2E5141;
+}
+.hero-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero-scrim{
+  position:absolute;
+  inset:0;
+  background:linear-gradient(180deg,rgba(14,32,26,.34) 0%,rgba(14,32,24,.46) 55%,rgba(10,28,18,.72) 100%);
+}
+:root[data-theme="dark"] .hero-scrim{
+  background:linear-gradient(180deg,rgba(10,18,16,.52) 0%,rgba(10,20,16,.66) 60%,rgba(14,22,18,.86) 100%);
+}
+.hero-body{position:relative;z-index:2;width:100%;max-width:780px;padding:58px 20px 54px}
+.hero-script{font-size:clamp(1.02rem,2.2vw,1.26rem);color:#EBF8F1;margin:0 0 8px;text-shadow:0 2px 10px rgba(0,0,0,.3)}
+.hero h1{
+  margin:0;
+  font-family:var(--font-head);
+  font-size:clamp(1.75rem,3.4vw,2.6rem);
+  font-weight:700;
+  letter-spacing:.01em;
+  line-height:1.26;
+  text-shadow:0 4px 20px rgba(0,0,0,.32);
+}
+.hero-rule{display:flex;align-items:center;justify-content:center;gap:14px;margin:16px auto 12px;max-width:300px}
+.hero-rule::before,.hero-rule::after{content:"";flex:1;height:1px;background:rgba(255,255,255,.55)}
+.hero-sub{margin:0 auto 26px;max-width:520px;font-size:.98rem;color:#F5FAF7;text-shadow:0 2px 8px rgba(0,0,0,.28)}
+.hero-ctas{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-bottom:32px}
+.hero-btn{
+  height:48px;
+  padding:0 24px;
+  border-radius:999px;
+  font-family:var(--font-ui);
+  font-size:.94rem;
+  font-weight:700;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  transition:transform .16s var(--ease-out),background .16s;
+}
+.hero-btn:active{transform:scale(.97)}
+.hero-btn.primary{background:#fff;color:#144935;box-shadow:0 14px 28px -10px rgba(0,0,0,.38)}
+.hero-btn.primary:hover{background:#ECF8F2;transform:translateY(-2px)}
+.hero-btn.ghost{background:rgba(14,32,24,.48);color:#fff;border:1.5px solid rgba(255,255,255,.68);backdrop-filter:blur(8px)}
+.hero-btn.ghost:hover{background:rgba(29,111,81,.78);transform:translateY(-2px)}
+
+.hero-icons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;max-width:540px;margin:0 auto}
+.hi-item{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:6px;
+  font-family:var(--font-ui);
+  font-size:.82rem;
+  font-weight:600;
+  color:#fff;
+  text-shadow:0 2px 8px rgba(0,0,0,.34);
+  cursor:pointer;
+}
+.hi-ic{
+  width:46px;
+  height:46px;
+  border-radius:16px;
+  border:1.5px solid rgba(255,255,255,.65);
+  background:rgba(16,36,28,.38);
+  backdrop-filter:blur(8px);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  transition:transform .22s var(--ease-out),background .18s var(--ease-out);
+}
+.hi-item:hover .hi-ic{transform:translateY(-3px);background:rgba(29,111,81,.78)}
+
+/* ---------- Section 2: Sculpted Botanical Center Arch + 01–04 ---------- */
+.story-sec{padding:76px 0 80px;background:var(--bg)}
+.sec-script{text-align:center;font-size:clamp(1.7rem,3vw,2.4rem);color:var(--ink);margin:0 0 8px;line-height:1.25}
+.sec-lead{text-align:center;color:var(--sub);font-size:.98rem;max-width:540px;margin:0 auto 40px}
+
+.center-visual{
+  position:relative;
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+  gap:12px;
+  margin-bottom:-34px;
+  z-index:3;
+  max-width:100%;
+  overflow:hidden;
+  padding:10px 0 0;
+}
+.cv-mascot{
+  height:152px;
+  width:auto;
+  max-width:30%;
+  object-fit:contain;
+  filter:drop-shadow(0 16px 20px rgba(20,32,26,.18));
+  transition:transform .28s var(--ease-out);
+}
+.cv-mascot:hover{transform:translateY(-5px)}
+.cv-phone{
+  width:118px;
+  height:178px;
+  object-fit:cover;
+  object-position:top;
+  border-radius:22px;
+  border:5px solid var(--surface);
+  box-shadow:0 20px 36px -14px rgba(18,28,24,.34);
+  flex-shrink:0;
+}
+.stamp-circle{
+  position:absolute;
+  right:max(12px, calc(50% - 210px));
+  top:6px;
+  width:72px;
+  height:72px;
+  border-radius:50%;
+  background:#1B2220;
+  color:#fff;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  font-family:var(--font-ui);
+  line-height:1.15;
+  box-shadow:0 12px 24px -8px rgba(0,0,0,.38);
+  transform:rotate(8deg);
+}
+.stamp-circle b{font-size:1.02rem}
+.stamp-circle span{font-size:.64rem;opacity:.92}
+
+.story-grid{display:grid;grid-template-columns:minmax(0,1fr) 316px minmax(0,1fr);gap:30px;align-items:start}
+.story-col{display:flex;flex-direction:column;gap:34px;padding-top:46px;min-width:0}
+.story-col.left{text-align:right}
+.story-col.right{text-align:left}
+.feat-num{
+  display:inline-flex;
+  align-items:center;
+  font-family:var(--font-num);
+  font-size:2.2rem;
+  font-weight:800;
+  line-height:1;
+  margin-bottom:6px;
+  letter-spacing:-.02em;
+}
+.feat-num.n1{color:#1B6B4D}
+.feat-num.n2{color:#A84323}
+.feat-num.n3{color:#8C5C06}
+.feat-num.n4{color:#186375}
+:root[data-theme="dark"] .feat-num.n1{color:#7EE0B9}
+:root[data-theme="dark"] .feat-num.n2{color:#F29E82}
+:root[data-theme="dark"] .feat-num.n3{color:#F2C96B}
+:root[data-theme="dark"] .feat-num.n4{color:#7FD3E6}
+.feat-item h3{margin:0 0 6px;font-family:var(--font-ui);font-size:1.04rem;font-weight:700;color:var(--ink)}
+.feat-item p{margin:0;font-size:.9rem;color:var(--sub);line-height:1.68}
+
+/* Sculpted Botanical Arch Card (replaces raw flat rectangle!) */
+.story-emblem{
+  position:relative;
+  background:
+    radial-gradient(ellipse 90% 45% at 50% 0%, rgba(255,255,255,.16) 0%, transparent 72%),
+    linear-gradient(170deg, #1F7756 0%, #14533C 100%);
+  color:#fff;
+  border-radius:36px 36px 28px 28px;
+  padding:52px 26px 32px;
+  text-align:center;
+  box-shadow:0 24px 48px -20px rgba(17,74,53,.48), inset 0 1px 0 rgba(255,255,255,.22);
+  overflow:hidden;
+}
+.story-emblem::before{
+  content:"";
+  position:absolute;
+  width:210px;
+  height:210px;
+  border-radius:50%;
+  background:radial-gradient(circle, rgba(255,255,255,.12), transparent 70%);
+  right:-60px;
+  bottom:-70px;
+  pointer-events:none;
+}
+.emblem-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:5px 14px;
+  border-radius:999px;
+  background:rgba(0,0,0,.22);
+  font-family:var(--font-ui);
+  font-size:.78rem;
+  font-weight:700;
+  letter-spacing:.03em;
+  color:#EBF9F2;
+  margin-bottom:14px;
+}
+.story-emblem p{margin:0 0 14px;font-size:.9rem;line-height:1.74;color:#F3FBF7;position:relative;z-index:1}
+.ribbon-art{width:84px;margin:14px auto 0;position:relative;z-index:1;filter:drop-shadow(0 12px 16px rgba(0,0,0,.24))}
+
+/* ---------- Section 3: Sculpted Dual Organic Promo Cards (No Raw Slabs!) ---------- */
+.dual-sec{padding:12px 0 36px;background:var(--bg)}
+.dual-banners{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.promo-half{
+  position:relative;
+  min-height:224px;
+  padding:32px 32px;
+  border-radius:30px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  overflow:hidden;
+  box-shadow:var(--shadow);
+}
+.promo-half::before{
+  content:"";
+  position:absolute;
+  width:220px;
+  height:220px;
+  border-radius:50%;
+  right:-48px;
+  bottom:-68px;
+  background:rgba(255,255,255,.18);
+  pointer-events:none;
+}
+.promo-half.yellow{
+  background:linear-gradient(140deg,#F7DB7A 0%,#EEBE47 100%);
+  color:var(--butter-ink);
+}
+.promo-half.teal{
+  background:linear-gradient(140deg,#1F7584 0%,#14505B 100%);
+  color:#fff;
+}
+.promo-copy{max-width:300px;position:relative;z-index:2;min-width:0}
+.promo-half.yellow .script{font-size:1.75rem;line-height:1.2;margin:0 0 8px}
+.promo-half.teal .kicker{font-family:var(--font-ui);font-size:.82rem;letter-spacing:.02em;color:#E0F5F9;font-weight:600}
+.promo-half.teal h3{font-family:var(--font-head);font-size:1.75rem;margin:2px 0 8px;color:#fff}
+.promo-copy p{margin:0 0 18px;font-size:.9rem;line-height:1.58}
+.promo-pill-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  height:40px;
+  padding:0 18px;
+  border-radius:999px;
+  font-family:var(--font-ui);
+  font-size:.84rem;
+  font-weight:700;
+  transition:transform .16s var(--ease-out),background .16s;
+}
+.promo-half.yellow .promo-pill-btn{background:#241C07;color:#fff}
+.promo-half.yellow .promo-pill-btn:hover{background:#0F0C03;transform:translateY(-1px)}
+.promo-half.teal .promo-pill-btn{background:#fff;color:#14505B}
+.promo-half.teal .promo-pill-btn:hover{background:#E8F7FA;transform:translateY(-1px)}
+.promo-char{
+  position:relative;
+  z-index:2;
+  height:152px;
+  width:auto;
+  max-width:36%;
+  object-fit:contain;
+  filter:drop-shadow(0 14px 18px rgba(0,0,0,.2));
+  flex:none;
+  transition:transform .3s var(--ease-out);
+}
+.promo-half:hover .promo-char{transform:translateY(-4px) scale(1.03)}
+
+/* ---------- Section 4: Sculpted 4-Column Showcase Cards ---------- */
+.products-sec{padding:64px 0 76px;background:var(--bg)}
+.cat-tabs-wrap{display:flex;justify-content:center}
+.cat-tabs{
+  display:inline-flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:6px;
+  margin:0 auto 36px;
+  padding:5px;
+  border-radius:999px;
+  background:var(--surface-2);
+  border:1px solid var(--line);
+}
+.cat-tab{
+  font-family:var(--font-ui);
+  font-size:.84rem;
+  font-weight:600;
+  color:var(--sub);
+  padding:7px 16px;
+  border-radius:999px;
+  transition:color .2s var(--ease-out),background .2s var(--ease-out);
+}
+.cat-tab:hover{color:var(--ink)}
+.cat-tab.active{background:var(--mint);color:#fff}
+
+.prod-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.prod-card{position:relative;border-radius:26px;cursor:pointer}
+.prod-inner{
+  height:100%;
+  background:var(--surface);
+  border:1.5px solid var(--line);
+  border-radius:26px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+  padding:20px 18px 18px;
+  box-shadow:0 8px 24px -16px rgba(18,36,28,.16);
+  transition:transform .24s var(--ease-out),border-color .2s var(--ease-out),box-shadow .24s var(--ease-out);
+}
+.prod-card:hover .prod-inner{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#8DC4AD}
+.prod-card.active .prod-inner{border-color:var(--mint);box-shadow:0 20px 38px -18px rgba(29,111,81,.36)}
+.prod-card.is-hidden{display:none}
+.prod-badge{
+  position:absolute;
+  top:14px;
+  left:14px;
+  padding:4px 10px;
+  border-radius:999px;
+  background:var(--butter);
+  color:var(--butter-ink);
+  font-family:var(--font-ui);
+  font-size:.72rem;
+  font-weight:700;
+}
+/* Soft organic radial spotlight behind character/phone (zero inner square box!) */
+.prod-art{
+  width:100%;
+  height:164px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin-bottom:12px;
+  background:radial-gradient(circle at 50% 62%, var(--mint-soft) 0%, transparent 70%);
+}
+.prod-art img{max-height:148px;width:auto;object-fit:contain;transition:transform .28s var(--ease-out)}
+.prod-card:hover .prod-art img{transform:scale(1.05)}
+.prod-art img.phone-mini{
+  height:148px;
+  width:92px;
+  object-fit:cover;
+  object-position:top;
+  border-radius:16px;
+  box-shadow:0 12px 24px -10px rgba(17,36,28,.28);
+}
+.prod-stars{color:#A86C06;font-size:.78rem;letter-spacing:2px;margin-bottom:6px}
+:root[data-theme="dark"] .prod-stars{color:#F2C45A}
+.prod-card h3{margin:0 0 4px;font-family:var(--font-ui);font-size:.98rem;font-weight:700;color:var(--ink)}
+.prod-meta{font-size:.82rem;color:var(--mint-d);font-weight:700;margin-bottom:18px}
+/* Inset Pill CTA Button instead of raw rectangular edge bar */
+.prod-foot{
+  margin-top:auto;
+  width:100%;
+  height:42px;
+  border-radius:999px;
+  font-family:var(--font-ui);
+  font-size:.82rem;
+  font-weight:700;
+  background:var(--surface-2);
+  color:var(--ink);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  transition:background .18s var(--ease-out),color .18s var(--ease-out);
+}
+.prod-card.active .prod-foot,.prod-card:hover .prod-foot{background:var(--mint);color:#fff}
+
+/* ---------- Section 5: Sculpted 3-Step Botanical Showcase ---------- */
+.box-sec{padding:24px 0 78px;background:var(--bg)}
+.box-wrap{position:relative;display:grid;grid-template-columns:340px minmax(0,1fr);align-items:center}
+.box-left{position:relative;z-index:3;display:flex;align-items:flex-end;justify-content:center;margin-right:-42px}
+.box-left .phone-big{
+  width:188px;
+  height:306px;
+  object-fit:cover;
+  object-position:top;
+  border-radius:28px;
+  border:6px solid var(--surface);
+  box-shadow:0 24px 44px -16px rgba(18,28,24,.38);
+}
+.box-left .char-side{height:168px;margin-left:-26px;filter:drop-shadow(0 14px 18px rgba(18,28,24,.24))}
+.price-seal{
+  position:absolute;
+  left:10px;
+  top:14px;
+  width:78px;
+  height:78px;
+  border-radius:50%;
+  background:#1B2220;
+  color:#fff;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  font-family:var(--font-ui);
+  box-shadow:0 12px 24px -8px rgba(0,0,0,.38);
+}
+.price-seal small{font-size:.64rem;opacity:.88}
+.price-seal b{font-size:.98rem;line-height:1.15}
+
+.box-panel{
+  position:relative;
+  background:
+    radial-gradient(circle at 90% 15%, rgba(255,255,255,.15) 0%, transparent 52%),
+    linear-gradient(148deg, #1E7756 0%, #13513A 100%);
+  color:#fff;
+  border-radius:34px;
+  padding:46px 46px 46px 86px;
+  min-height:300px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  box-shadow:var(--shadow-lg), inset 0 1px 0 rgba(255,255,255,.2);
+  overflow:hidden;
+}
+.box-kicker{font-family:var(--font-ui);font-size:.9rem;letter-spacing:.02em;font-weight:600;color:#DDF5E9}
+.box-panel .script{font-size:clamp(2rem,3.5vw,2.6rem);line-height:1.15;margin:4px 0 18px;color:#fff}
+.box-steps{list-style:none;margin:0 0 24px;padding:0;display:flex;flex-direction:column;gap:10px;font-size:.94rem;color:#F4FBF8}
+.box-steps li{display:flex;align-items:flex-start;gap:12px}
+.box-steps b{
+  width:28px;
+  height:28px;
+  border-radius:50%;
+  background:rgba(0,0,0,.24);
+  color:#fff;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  font-family:var(--font-num);
+  font-size:.86rem;
+  font-weight:800;
+  flex:none;
+}
+.box-actions{display:flex;flex-wrap:wrap;gap:10px}
+.box-cta{
+  height:46px;
+  padding:0 24px;
+  border-radius:999px;
+  background:#1B2220;
+  color:#fff;
+  font-family:var(--font-ui);
+  font-size:.88rem;
+  font-weight:700;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  transition:transform .14s var(--ease-out),background .16s;
+}
+.box-cta:hover{background:#0D1110;transform:translateY(-1px)}
+.box-cta.ghost{background:rgba(0,0,0,.22);border:1.5px solid rgba(255,255,255,.72)}
+.box-cta.ghost:hover{background:rgba(0,0,0,.34)}
+
+/* ---------- Section 6: Team ---------- */
+.team-sec{padding:36px 0 74px;background:var(--bg);text-align:center}
+.team-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:36px}
+.member-card{display:flex;flex-direction:column;align-items:center;cursor:pointer}
+.member-av{
+  width:130px;
+  height:130px;
+  border-radius:50%;
+  overflow:hidden;
+  background:var(--surface-2);
+  border:4px solid var(--surface);
+  box-shadow:0 14px 28px -12px rgba(17,38,29,.24);
+  margin-bottom:14px;
+  transition:transform .26s var(--ease-out),border-color .2s;
+}
+.member-card:hover .member-av{transform:translateY(-4px);border-color:var(--mint)}
+.member-av img{width:100%;height:100%;object-fit:cover}
+.member-card h3{margin:0 0 3px;font-family:var(--font-ui);font-size:1.04rem;font-weight:700}
+.member-role{font-size:.82rem;font-weight:700;color:var(--mint-d);margin-bottom:6px}
+.member-card p{margin:0;font-size:.88rem;color:var(--sub);max-width:260px}
+
+/* ---------- Section 7: Warm Apricot Testimonial Band ---------- */
+.quote-band{
+  background:linear-gradient(155deg,#F6CE9A 0%,#EEBB7D 100%);
+  color:var(--peach-ink);
+  padding:60px 20px;
+  text-align:center;
+}
+:root[data-theme="dark"] .quote-band{
+  background:linear-gradient(155deg,#DCA163 0%,#C78849 100%);
+}
+.quote-inner{max-width:640px;margin:0 auto}
+.quote-stage{transition:opacity .22s var(--ease-out),transform .22s var(--ease-out)}
+.quote-stage.swapping{opacity:0;transform:translateY(6px)}
+.quote-av{
+  width:72px;
+  height:72px;
+  border-radius:50%;
+  overflow:hidden;
+  border:3px solid #fff;
+  background:#fff;
+  margin:0 auto 12px;
+  box-shadow:0 10px 20px -6px rgba(0,0,0,.22);
+}
+.quote-av img{width:100%;height:100%;object-fit:cover}
+.quote-band .script{font-size:1.48rem;margin:0 0 4px;color:var(--peach-ink)}
+.quote-role{font-size:.84rem;font-weight:600;color:#472B0E;margin-bottom:14px}
+.quote-txt{margin:0 auto 22px;font-size:1.02rem;line-height:1.76;color:var(--peach-ink);max-width:540px}
+.quote-dots{display:flex;justify-content:center;gap:8px}
+.qdot{width:10px;height:10px;border-radius:50%;background:rgba(42,25,6,.28);transition:background .18s,transform .18s var(--ease-out)}
+.qdot.active{background:var(--peach-ink);transform:scale(1.25)}
+
+/* ---------- Section 8: Refined Editorial Footer ---------- */
+.site-foot{padding:62px 0 42px;background:var(--bg);border-top:1px solid var(--line)}
+.foot-grid{display:grid;grid-template-columns:280px minmax(0,1fr);gap:42px;align-items:start}
+.dark-brand-card{
+  background:
+    radial-gradient(circle at 80% 10%, rgba(110,200,163,.16) 0%, transparent 55%),
+    linear-gradient(155deg,#1D2924 0%,#121815 100%);
+  color:#fff;
+  border-radius:26px;
+  padding:32px 24px;
+  text-align:center;
+  box-shadow:0 20px 38px -18px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.12);
+}
+.dark-brand-card img{width:42px;height:42px;margin:0 auto 10px}
+.dark-brand-card .script{font-size:1.75rem;margin:0 0 10px;color:#fff}
+.dark-brand-card p{margin:0;font-size:.84rem;line-height:1.7;color:rgba(255,255,255,.86)}
+.sub-bar{display:flex;align-items:center;gap:10px;padding-bottom:24px;margin-bottom:24px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.sub-bar input{
+  flex:1;
+  min-width:180px;
+  height:42px;
+  border:0;
+  border-bottom:1.5px solid var(--line);
+  background:transparent;
+  color:var(--ink);
+  font:inherit;
+  font-size:.9rem;
+  padding:0 4px;
+}
+.sub-bar input:focus{border-bottom-color:var(--mint);outline:none}
+.sub-bar button{
+  height:40px;
+  padding:0 20px;
+  border-radius:999px;
+  background:var(--mint);
+  color:#fff;
+  font-family:var(--font-ui);
+  font-size:.84rem;
+  font-weight:700;
+}
+.foot-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) 116px;gap:20px}
+.foot-cols h4{margin:0 0 10px;font-family:var(--font-ui);font-size:.84rem;color:var(--ink)}
+.foot-cols a{display:block;font-size:.84rem;color:var(--sub);padding:3px 0}
+.foot-cols a:hover{color:var(--mint-d)}
+.mini-gal{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.mini-gal img{width:54px;height:54px;object-fit:cover;border-radius:12px;background:var(--surface-2)}
+.copy-line{
+  margin-top:32px;
+  padding-top:16px;
+  border-top:1px solid var(--line);
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:8px;
+  font-size:.8rem;
+  color:var(--sub);
+}
+
+/* ---------- Focal Motion: Interactive Popup Modal ---------- */
+.modal-backdrop{
+  position:fixed;
+  inset:0;
+  z-index:80;
+  background:rgba(12,20,17,.52);
+  backdrop-filter:blur(7px);
+  -webkit-backdrop-filter:blur(7px);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:16px;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .2s var(--ease-in);
+}
+.modal-backdrop.open{opacity:1;pointer-events:auto;transition:opacity .28s var(--ease-out)}
+.modal-box{
+  width:min(480px,100%);
+  max-height:90dvh;
+  overflow-y:auto;
+  background:var(--surface);
+  color:var(--ink);
+  border-radius:28px;
+  border:1px solid var(--line);
+  box-shadow:0 28px 64px -18px rgba(0,0,0,.48);
+  padding:22px 22px 24px;
+  transform:translateY(18px) scale(.95);
+  opacity:0;
+  transition:transform .2s var(--ease-in),opacity .18s var(--ease-in);
+}
+.modal-backdrop.open .modal-box{
+  transform:translateY(0) scale(1);
+  opacity:1;
+  transition:transform .34s var(--ease-out),opacity .26s var(--ease-out);
+}
+.modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px}
+.modal-tag{
+  display:inline-flex;
+  align-items:center;
+  padding:3px 11px;
+  border-radius:999px;
+  background:var(--mint-soft);
+  color:var(--mint-d);
+  font-family:var(--font-ui);
+  font-size:.76rem;
+  font-weight:700;
+  margin-bottom:6px;
+}
+.modal-title{margin:0;font-family:var(--font-head);font-size:1.35rem;line-height:1.25}
+.modal-close{
+  width:38px;
+  height:38px;
+  border-radius:50%;
+  background:var(--surface-2);
+  color:var(--ink);
+  font-size:1.1rem;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex:none;
+  transition:background .14s;
+}
+.modal-close:hover{background:var(--mint-soft);color:var(--mint-d)}
+.modal-stage{
+  background:var(--surface-2);
+  border-radius:22px;
+  padding:20px 16px;
+  text-align:center;
+  margin-bottom:16px;
+}
+.modal-char{height:142px;width:auto;margin:0 auto 10px;transition:transform .32s var(--ease-out)}
+.modal-char.pulse-step{animation:gentleStep .42s var(--ease-out) 4 alternate}
+@keyframes gentleStep{from{transform:translateY(0)}to{transform:translateY(-7px)}}
+.modal-timer{font-family:var(--font-num);font-size:2.5rem;font-weight:800;line-height:1.1;margin:4px 0;letter-spacing:-.02em}
+.modal-sub{margin:0 0 14px;font-size:.92rem;color:var(--sub);line-height:1.6}
+.modal-actions{display:flex;flex-wrap:wrap;gap:10px}
+.m-btn{
+  flex:1;
+  min-width:140px;
+  height:46px;
+  padding:0 18px;
+  border-radius:999px;
+  font-family:var(--font-ui);
+  font-size:.88rem;
+  font-weight:700;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  transition:transform .12s var(--ease-out),background .16s;
+}
+.m-btn:active{transform:scale(.97)}
+.m-btn.primary{background:var(--mint);color:#fff}
+.m-btn.primary:hover{background:#15563E}
+.m-btn.secondary{background:var(--surface-2);color:var(--ink);border:1px solid var(--line)}
+
+/* ---------- Floating Controls + Toast ---------- */
+.fab-stack{position:fixed;right:16px;bottom:18px;z-index:45;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.fab-walk{
+  height:48px;
+  padding:0 18px;
+  border-radius:999px;
+  background:#1B2220;
+  color:#fff;
+  font-family:var(--font-ui);
+  font-size:.86rem;
+  font-weight:700;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  box-shadow:0 14px 28px -8px rgba(0,0,0,.4);
+  transition:transform .2s var(--ease-out),background .16s;
+}
+.fab-walk:hover{transform:translateY(-2px);background:var(--mint)}
+.back-top{
+  width:44px;
+  height:44px;
+  border-radius:50%;
+  background:var(--mint);
+  color:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 10px 24px -8px rgba(0,0,0,.35);
+  opacity:0;
+  pointer-events:none;
+  transform:translateY(12px);
+  transition:opacity .2s var(--ease-out),transform .2s var(--ease-out);
+}
+.back-top.on{opacity:1;pointer-events:auto;transform:none}
+
+.toast{
+  position:fixed;
+  left:50%;
+  bottom:22px;
+  z-index:90;
+  transform:translateX(-50%) translateY(14px);
+  background:#1B2220;
+  color:#fff;
+  font-family:var(--font-ui);
+  font-size:.84rem;
+  font-weight:600;
+  padding:10px 18px;
+  border-radius:999px;
+  box-shadow:0 14px 30px -10px rgba(0,0,0,.45);
+  opacity:0;
+  pointer-events:none;
+  white-space:nowrap;
+  max-width:calc(100vw - 32px);
+  overflow:hidden;
+  text-overflow:ellipsis;
+  transition:opacity .16s var(--ease-in),transform .16s var(--ease-in);
+}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0);transition:opacity .22s var(--ease-out),transform .22s var(--ease-out)}
+
+/* ---------- Reduced Motion ---------- */
+:root[data-motion="reduced"] *,
+:root[data-motion="reduced"] *::before,
+:root[data-motion="reduced"] *::after{
+  animation-duration:0.01ms !important;
+  animation-iteration-count:1 !important;
+  scroll-behavior:auto !important;
+}
+:root[data-motion="reduced"] .modal-box,
+:root[data-motion="reduced"] .toast,
+:root[data-motion="reduced"] .prod-inner,
+:root[data-motion="reduced"] .quote-stage{
+  transform:none !important;
+  transition:opacity .15s linear,background .15s linear,border-color .15s linear !important;
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:0.01ms !important;
+    animation-iteration-count:1 !important;
+    scroll-behavior:auto !important;
+  }
+  .modal-box,.toast,.prod-inner,.quote-stage{
+    transform:none !important;
+    transition:opacity .15s linear,background .15s linear,border-color .15s linear !important;
+  }
+}
+
+/* ---------- Mobile Zero-Overflow Breakpoints ---------- */
+@media (max-width:960px){
+  .main-nav{display:none}
+  .story-grid{grid-template-columns:1fr;gap:24px}
+  .story-col{padding-top:0;gap:20px}
+  .story-col.left,.story-col.right{text-align:center}
+  .center-visual{margin-bottom:18px}
+  .dual-banners{grid-template-columns:1fr}
+  .prod-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .box-wrap{grid-template-columns:1fr}
+  .box-left{margin:0 0 -22px}
+  .box-panel{padding:44px 24px 34px}
+  .team-grid{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr}
+  .foot-cols{grid-template-columns:1fr 1fr}
+}
+@media (max-width:560px){
+  .wrap{padding:0 16px}
+  .a11y-inner{padding:8px 14px;justify-content:center}
+  .a11y-lbl{display:none}
+  .hero{min-height:460px}
+  .hero-icons{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .cv-mascot{height:112px}
+  .cv-phone{width:96px;height:146px}
+  .stamp-circle{width:58px;height:58px;right:8px;top:4px}
+  .promo-half{padding:24px 20px;border-radius:24px}
+  .promo-char{height:110px}
+  .prod-grid{grid-template-columns:1fr}
+  .box-left .phone-big{width:148px;height:240px}
+  .box-left .char-side{height:126px;margin-left:-18px}
+  .price-seal{width:64px;height:64px;left:4px;top:6px}
+  .foot-cols{grid-template-columns:1fr}
+  .mini-gal{grid-template-columns:repeat(4,54px)}
+}
+</style>
 <script src="js/boot.js"></script>
 </head>
-<body class="page">
+<body>
 <a class="skip" href="#main">ข้ามไปเนื้อหา</a>
 
-<header class="site-head" id="head">
-  <div class="wrap">
-    <a class="brand" href="./"><img src="assets/logo.svg" alt="" width="38" height="38"><span>ก้าวรวมใจ</span></a>
-    <nav class="site-nav" aria-label="เมนูเว็บไซต์">
-      <a href="./" aria-current="page">หน้าแรก</a>
-      <a href="app.html">แอป</a>
-      <a href="credits.html">เครดิต</a>
+<header class="site-header" id="siteHeader">
+  <div class="wrap head-inner">
+    <a class="brand script" href="./"><img src="assets/logo.svg" alt="" width="32" height="32"><span data-i18n="brand">ก้าวรวมใจ</span></a>
+    <nav class="main-nav" aria-label="เมนูหลัก">
+      <a href="#main" data-i18n="nav_home">หน้าแรก</a>
+      <a href="#story" data-i18n="nav_why">ทำไมต้องเดิน</a>
+      <a href="#features" data-i18n="nav_parts">3 ส่วนหลัก</a>
+      <a href="#steps" data-i18n="nav_steps">วิธีใช้ 3 ขั้น</a>
+      <a href="credits.html" data-i18n="nav_credits">เครดิต</a>
     </nav>
+    <div class="head-right">
+      <button type="button" class="ctrl-btn" id="themeBtn" aria-label="สลับโหมดมืดและสว่าง">🌙 <span data-i18n="theme_dark">โหมดมืด</span></button>
+      <button type="button" class="ctrl-btn" id="langBtn" aria-label="สลับภาษา">EN</button>
+      <a class="head-cta" href="app.html#/step" data-i18n="try_app">เข้าใช้งานแอป →</a>
+    </div>
   </div>
-  <div class="trail" aria-hidden="true"><i id="trail"></i></div>
+
+  <div class="a11y-strip">
+    <div class="a11y-inner">
+      <div class="a11y-group">
+        <span class="a11y-lbl" data-i18n="a11y_tools">เครื่องมือช่วยอ่าน:</span>
+        <button type="button" class="ctrl-btn" id="sizeBtn" aria-label="ปรับขนาดตัวอักษร">ก <span id="sizeVal">ปกติ</span></button>
+        <button type="button" class="ctrl-btn" id="motionBtn" aria-label="เปิดหรือลดการเคลื่อนไหว">✨ <span id="motionVal">โมชั่นปกติ</span></button>
+        <button type="button" class="ctrl-btn" id="speakBtn" aria-label="ฟังเสียงอ่านหน้านี้">🔊 <span data-i18n="speak">ฟังเสียงอ่าน</span></button>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-prog" aria-hidden="true"><i id="scrollBar"></i></div>
 </header>
 
 <main id="main">
-  <section class="lhero">
-    <div class="wrap lhero-grid">
-      <div class="lhero-text">
-        <h1><span class="ln">เดินจริง</span><span class="ln"><em>ตัวละครโต</em></span><span class="ln"><span class="nb">ชวนเพื่อน</span> <span class="nb">เดินเป็นก๊วน</span></span></h1>
-        <p class="ln">แอปชวนผู้สูงอายุเดินและดูแลสุขภาพ<br>อ่านง่าย ปุ่มใหญ่ สบายตา</p>
-        <a class="btn-cta ln" href="app.html#/step">ลองใช้แอป</a>
+  <!-- Section 1: Hero -->
+  <section class="hero" id="heroSec">
+    <canvas class="hero-canvas" id="heroCanvas"></canvas>
+    <div class="hero-scrim" aria-hidden="true"></div>
+    <div class="hero-body">
+      <p class="hero-script script" data-i18n="hero_kicker">เดินจริง · ตัวละครโต · ชวนเพื่อนเดินเป็นก๊วน</p>
+      <h1 data-i18n="hero_h1">ก้าวรวมใจ เพื่อสุขภาพผู้สูงอายุทุกวัน</h1>
+      <div class="hero-rule" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21V9M12 13c-3.5-4.5-7-3-7 0s3.5 4 7 0zm0-2c3.5-4.5 7-3 7 0s-3.5 4-7 0z"/></svg>
       </div>
-      <div class="scene-art" id="scene">
-        <span class="sun" aria-hidden="true"></span>
-        <div class="buddy-box">
-          <div class="say-wrap">
-            <span class="say" id="say" role="status"></span>
+      <p class="hero-sub" data-i18n="hero_sub">ตัวหนีบนับก้าวและแอปดูแลสุขภาพเพื่อผู้สูงอายุ อ่านง่าย ปุ่มใหญ่</p>
+      <div class="hero-ctas">
+        <a class="hero-btn primary" href="app.html#/step" data-i18n="hero_cta_app">ลองใช้แอปเลย →</a>
+        <button type="button" class="hero-btn ghost" id="quickDemoBtn" data-i18n="hero_cta_demo">▶ ดูตัวอย่างป๊อปอัพ</button>
+      </div>
+      <div class="hero-icons">
+        <button type="button" class="hi-item" data-modal="walk">
+          <span class="hi-ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="13" cy="5" r="2"/><path d="M9 20l2-6 3 2v4M7 13l3-4 4 1 3 3"/></svg></span>
+          <span data-i18n="hi_1">ลองจับเวลาเดิน</span>
+        </button>
+        <button type="button" class="hi-item" data-modal="buddy">
+          <span class="hi-ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3l2.4 5 5.6.8-4 3.9 1 5.6-5-2.7-5 2.7 1-5.6-4-3.9 5.6-.8z"/></svg></span>
+          <span data-i18n="hi_2">ตัวละคร 3D โตได้</span>
+        </button>
+        <button type="button" class="hi-item" data-modal="guides">
+          <span class="hi-ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><polygon points="6 4 20 12 6 20 6 4"/></svg></span>
+          <span data-i18n="hi_3">คลัง 32 ท่า 3D</span>
+        </button>
+        <button type="button" class="hi-item" data-modal="club">
+          <span class="hi-ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 19c1-3 3-4.5 6-4.5s5 1.5 6 4.5M15 19c.6-2 2-3.2 4-3.5"/></svg></span>
+          <span data-i18n="hi_4">ก๊วนเพื่อนบ้าน</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: Sculpted Botanical Arch + 01–04 -->
+  <section class="story-sec" id="story">
+    <div class="wrap">
+      <h2 class="sec-script script" data-i18n="story_h2">ทำไมต้องเดินด้วยกันทุกวัน</h2>
+      <p class="sec-lead" data-i18n="story_lead">ออกแบบจากข้อมูลจริงของผู้สูงอายุไทย เชื่อมสุขภาพกาย ใจ และสังคมอย่างปลอดภัย</p>
+
+      <div class="center-visual">
+        <img class="cv-mascot" src="assets/character/greet.png" alt="ตัวละครก้าวรวมใจทักทาย">
+        <img class="cv-phone" src="img/app-step.webp" alt="หน้าแอปภารกิจเดิน 15 นาที">
+        <img class="cv-mascot" src="assets/character/happy.png" alt="ตัวละครก้าวรวมใจดีใจ">
+        <div class="stamp-circle" aria-hidden="true"><b data-i18n="stamp_top">32 ท่า</b><span data-i18n="stamp_sub">คลิป 3D + ภาพ</span></div>
+      </div>
+
+      <div class="story-grid">
+        <div class="story-col left">
+          <article class="feat-item">
+            <div class="feat-num n1 tnum">01</div>
+            <h3 data-i18n="f1_h">เพียง 37.9% ที่เดินสม่ำเสมอ</h3>
+            <p data-i18n="f1_p">ผู้สูงอายุไทยเพียง 37.9% ออกกำลังกายประจำ (สนง.สถิติฯ 2567) เป้าหมายวันละ 15 นาทีช่วยให้เริ่มได้จริง</p>
+          </article>
+          <article class="feat-item">
+            <div class="feat-num n2 tnum">02</div>
+            <h3 data-i18n="f2_h">สูงสุด 1 ใน 3 โดดเดี่ยวทางสังคม</h3>
+            <p data-i18n="f2_p">องค์การอนามัยโลก (WHO 2568) ชี้ว่าการเดินกับเพื่อนบ้านช่วยลดความเหงาและเพิ่มความสม่ำเสมอได้ดีขึ้น</p>
+          </article>
+        </div>
+
+        <aside class="story-emblem">
+          <span class="emblem-pill" data-i18n="rib_h">ก้าวรวมใจ · KAORUAMJAI</span>
+          <p data-i18n="rib_p1">ระบบดูแลสุขภาพผู้สูงอายุ 3 มิติ กาย · ใจ · สังคม ที่เปลี่ยนการเดินธรรมดาในหมู่บ้านให้สนุกและอบอุ่น</p>
+          <p data-i18n="rib_p2">คัดกรองความพร้อมด้วย PAR-Q+ และ CDC STEADI ปรับท่าตามสภาพร่างกายจริง พร้อมระบบพักฟื้นอัตโนมัติ</p>
+          <img class="ribbon-art" src="assets/character/main.png" alt="ตัวละครก้าวรวมใจ">
+        </aside>
+
+        <div class="story-col right">
+          <article class="feat-item">
+            <div class="feat-num n3 tnum">03</div>
+            <h3 data-i18n="f3_h">ก๊วนปิด ปลอดภัยจากมิจฉาชีพ</h3>
+            <p data-i18n="f3_p">จากคดีหลอกลวงออนไลน์ 121,921 คดีใน 4 เดือน ก้าวรวมใจจึงเป็นก๊วนปิดเฉพาะเพื่อนบ้านที่รู้จักกันเท่านั้น</p>
+          </article>
+          <article class="feat-item">
+            <div class="feat-num n4 tnum">04</div>
+            <h3 data-i18n="f4_h">คลัง 32 ท่าบริหาร 2 โหมด</h3>
+            <p data-i18n="f4_p">มีครบทั้งคลิป 3 มิติหมุนได้ 360° และรูปภาพพร้อมคำบรรยายทีละขั้น ปรับช้าลง 0.5× เพื่อทำตามอย่างมั่นใจ</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Sculpted Dual Organic Promo Cards -->
+  <section class="dual-sec">
+    <div class="wrap">
+      <div class="dual-banners">
+        <div class="promo-half yellow">
+          <div class="promo-copy">
+            <h3 class="script" data-i18n="b1_h">ตัวละคร 3D โตได้</h3>
+            <p data-i18n="b1_p">เดินครบ 15 นาที ตัวละครโตขึ้นทีละขั้น หมุนดูรอบตัว 360° และสลับโหมด 2D/3D ได้ทันที</p>
+            <button type="button" class="promo-pill-btn" data-modal="buddy" data-i18n="b1_cta">เปิดป๊อปอัพตัวละคร →</button>
           </div>
-          <button class="buddy" id="buddy" type="button" aria-label="แตะตัวละครเพื่อทักทาย">
-            <img src="assets/character/greet.png" alt="ตัวละครก้าวรวมใจโบกมือทักทาย">
-          </button>
-          <span class="hint" aria-hidden="true">แตะตัวละครสิ</span>
+          <img class="promo-char" src="assets/character/happy.png" alt="ตัวละคร 3D">
         </div>
-        <div class="phone-wrap">
-          <img class="phone-shot" src="img/app-step.webp" width="600" height="1298" alt="หน้าแรกของแอป: ภารกิจเดิน 15 นาที และปุ่มเริ่มเดิน">
+        <div class="promo-half teal">
+          <div class="promo-copy">
+            <span class="kicker" data-i18n="b2_k">คลังคู่มือครบทุกหมวด</span>
+            <h3 data-i18n="b2_h">32 ท่าบริหาร</h3>
+            <p data-i18n="b2_p">อบอุ่นร่างกาย เสริมแรง ทรงตัว และท่านั่งพักฟื้น ดูได้ทั้งคลิป 3D และรูปภาพพร้อมเสียงอ่าน</p>
+            <button type="button" class="promo-pill-btn" data-modal="guides" data-i18n="b2_cta">ดูตัวอย่างคลัง 32 ท่า →</button>
+          </div>
+          <img class="promo-char" src="assets/character/run.png" alt="ออกกำลังกาย 32 ท่า">
         </div>
       </div>
     </div>
   </section>
 
-  <section class="block" aria-labelledby="h-why">
+  <!-- Section 4: Sculpted 4-Column Showcase Cards -->
+  <section class="products-sec" id="features">
     <div class="wrap">
-      <h2 id="h-why" data-anim>ทำไมต้องเดินด้วยกัน</h2>
-      <ul class="numbers">
-        <li data-anim><b data-count="37.9" data-dec="1" data-suffix="%">37.9%</b><span>ของผู้สูงอายุไทยเท่านั้น ที่ออกกำลังกายเป็นประจำ</span><a class="srcl" href="credits.html#src-nso">สำนักงานสถิติแห่งชาติ 2567</a></li>
-        <li data-anim style="--d:.12s"><b>สูงสุด 1 ใน 3</b><span class="people" aria-hidden="true"><i class="on"></i><i></i><i></i></span><span>ของผู้สูงอายุทั่วโลก โดดเดี่ยวทางสังคม</span><a class="srcl" href="credits.html#src-who">องค์การอนามัยโลก 2568</a></li>
-        <li data-anim style="--d:.24s"><b data-count="121921">121,921</b><span>คดีหลอกลวงออนไลน์ แค่ 4 เดือนแรกของปี 2569</span><a class="srcl" href="credits.html#src-acsc">ศูนย์ต่อต้านการฉ้อโกงออนไลน์ ตร.</a></li>
-      </ul>
+      <h2 class="sec-script script" data-i18n="p_h2">3 ส่วนหลัก + คลังท่าออกกำลังกาย</h2>
+      <p class="sec-lead" data-i18n="p_lead">แตะที่แต่ละการ์ดเพื่อเปิดป๊อปอัพทดลองเล่น หรือกดเข้าใช้งานแอปจริงได้ทันที</p>
+
+      <div class="cat-tabs-wrap">
+        <div class="cat-tabs" role="tablist">
+          <button type="button" class="cat-tab active" data-cat="all" data-i18n="cat_all">ทั้งหมด (4)</button>
+          <button type="button" class="cat-tab" data-cat="body" data-i18n="cat_body">กาย · ก้าว</button>
+          <button type="button" class="cat-tab" data-cat="mind" data-i18n="cat_mind">ใจ · ตัวละคร</button>
+          <button type="button" class="cat-tab" data-cat="social" data-i18n="cat_social">สังคม · ก๊วน</button>
+        </div>
+      </div>
+
+      <div class="prod-grid">
+        <article class="prod-card" data-c="body" data-modal="walk">
+          <div class="prod-inner">
+            <div class="prod-art"><img class="phone-mini" src="img/app-step.webp" alt="ภารกิจเดินวันนี้"></div>
+            <div class="prod-stars">★★★★★</div>
+            <h3 data-i18n="c1_h">ภารกิจเดินและสุขภาพ</h3>
+            <div class="prod-meta" data-i18n="c1_m">กาย · เป้า 15 นาที/วัน</div>
+            <span class="prod-foot" data-i18n="c1_b">ลองจับเวลาเดิน →</span>
+          </div>
+        </article>
+
+        <article class="prod-card active" data-c="mind" data-modal="buddy">
+          <div class="prod-inner">
+            <span class="prod-badge" data-i18n="badge_rec">แนะนำ</span>
+            <div class="prod-art"><img src="assets/character/happy.png" alt="ตัวละครโตได้"></div>
+            <div class="prod-stars">★★★★★</div>
+            <h3 data-i18n="c2_h">ตัวละคร 3D โตได้</h3>
+            <div class="prod-meta" data-i18n="c2_m">ใจ · เลเวล 7 นักเดินประจำ</div>
+            <span class="prod-foot" data-i18n="c2_b">แตะเล่นกับตัวละคร →</span>
+          </div>
+        </article>
+
+        <article class="prod-card" data-c="social" data-modal="club">
+          <div class="prod-inner">
+            <div class="prod-art"><img class="phone-mini" src="img/app-team.webp" alt="ก๊วนบ้านสวน"></div>
+            <div class="prod-stars">★★★★★</div>
+            <h3 data-i18n="c3_h">ก๊วนเพื่อนบ้านสวน</h3>
+            <div class="prod-meta" data-i18n="c3_m">สังคม · 5 คน อันดับ 1 ตำบล</div>
+            <span class="prod-foot" data-i18n="c3_b">ส่งกำลังใจให้ก๊วน →</span>
+          </div>
+        </article>
+
+        <article class="prod-card" data-c="body" data-modal="guides">
+          <div class="prod-inner">
+            <span class="prod-badge" style="background:var(--mint);color:#fff" data-i18n="badge_new">ใหม่</span>
+            <div class="prod-art"><img src="assets/character/run.png" alt="คลัง 32 ท่า"></div>
+            <div class="prod-stars">★★★★★</div>
+            <h3 data-i18n="c4_h">คลังท่า 32 ท่า (3D + ภาพ)</h3>
+            <div class="prod-meta" data-i18n="c4_m">ครบ 6 หมวด · ดูฟรี</div>
+            <span class="prod-foot" data-i18n="c4_b">ดูตัวอย่างท่าฝึก →</span>
+          </div>
+        </article>
+      </div>
     </div>
   </section>
 
-  <section class="block soft" aria-labelledby="h-parts">
+  <!-- Section 5: Sculpted 3-Step Botanical Showcase -->
+  <section class="box-sec" id="steps">
     <div class="wrap">
-      <h2 id="h-parts" data-anim>มี 3 ส่วน</h2>
-      <div class="zig" data-part="body">
-        <img data-anim="left" class="tilt" src="img/app-step.webp" width="600" height="1298" loading="lazy" alt="หน้าแอป: ภารกิจเดิน 15 นาที และปุ่มเริ่มเดิน">
-        <div data-anim="right"><span class="kind">กาย</span><h3>ภารกิจเดินและสุขภาพ</h3><p>ตั้งเป้าเดินตามความพร้อม พร้อมระบบบันทึกก้าว การนอน และชีพจรประจำวัน</p><a href="app.html#/step">ดูในแอป</a></div>
-      </div>
-      <div class="zig flip" data-part="mind">
-        <img data-anim="right" class="tilt" src="img/app-me.webp" width="600" height="1298" loading="lazy" alt="หน้าตัวละคร: เลเวล 7 ขั้นนักเดินประจำ">
-        <div data-anim="left"><span class="kind">ใจ</span><h3>ตัวละครโตได้</h3><p>เดินครบภารกิจ ตัวละครก็โตขึ้นทีละขั้น</p><a href="app.html#/me">ดูในแอป</a></div>
-      </div>
-      <div class="zig" data-part="social">
-        <img data-anim="left" class="tilt" src="img/app-team.webp" width="600" height="1298" loading="lazy" alt="หน้าก๊วน: ก๊วนบ้านสวน 5 คน อันดับ 1 ของตำบล">
-        <div data-anim="right"><span class="kind">สังคม</span><h3>ก๊วนเพื่อน</h3><p>ชวนเพื่อนบ้านมาเดินด้วยกัน คนแปลกหน้าเข้าไม่ได้</p><a href="app.html#/team">ดูในแอป</a></div>
+      <div class="box-wrap">
+        <div class="box-left">
+          <div class="price-seal"><small data-i18n="seal_s">ใช้งานทันที</small><b data-i18n="seal_b">ฟรี 100%</b></div>
+          <img class="phone-big" src="img/app-me.webp" alt="หน้าจอแอปตัวละครก้าวรวมใจ">
+          <img class="char-side" src="assets/character/greet.png" alt="ตัวละครก้าวรวมใจ">
+        </div>
+        <div class="box-panel">
+          <span class="box-kicker" data-i18n="st_k">เริ่มต้นดูแลสุขภาพง่ายแค่</span>
+          <h2 class="script" data-i18n="st_h">3 ขั้นตอน</h2>
+          <ol class="box-steps">
+            <li><b>1</b><span data-i18n="st_1">เปิดแอปเช็กความพร้อมร่างกาย และดูแผนท่าประจำวัน</span></li>
+            <li><b>2</b><span data-i18n="st_2">ออกไปเดิน 15 นาที หรือทำตามคลิปแอนิเมชัน 3D ครบ 32 ท่า</span></li>
+            <li><b>3</b><span data-i18n="st_3">ดูตัวละครเติบโตทีละขั้น และส่งกำลังใจให้เพื่อนในก๊วน</span></li>
+          </ol>
+          <div class="box-actions">
+            <a class="box-cta" href="app.html#/step" data-i18n="open_real">เปิดแอปตัวเต็ม →</a>
+            <button type="button" class="box-cta ghost" data-modal="walk" data-i18n="st_cta">ลองป๊อปอัพจับเวลาเดิน</button>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="block" aria-labelledby="h-how">
+  <!-- Section 6: Team -->
+  <section class="team-sec" id="team">
     <div class="wrap">
-      <h2 id="h-how" data-anim>ใช้แค่ 3 ขั้น</h2>
-      <ol class="how" id="how">
-        <li data-anim><img src="assets/character/greet.png" alt="" loading="lazy"><b>1</b><span>เปิดแอปเช็กความพร้อม</span></li>
-        <li data-anim style="--d:.15s"><img src="assets/character/run.png" alt="" loading="lazy"><b>2</b><span>ออกไปเดิน</span></li>
-        <li data-anim style="--d:.3s"><img src="assets/character/happy.png" alt="" loading="lazy"><b>3</b><span>ดูตัวละครโต</span></li>
-      </ol>
-      <div class="end" data-anim>
-        <a class="btn-cta" href="app.html#/step">ลองใช้แอป</a>
+      <h2 class="sec-script script" data-i18n="tm_h2">ก๊วนบ้านสวนของเรา</h2>
+      <p class="sec-lead" data-i18n="tm_lead">แตะที่สมาชิกแต่ละคนเพื่อส่งกำลังใจให้เพื่อนบ้านในก๊วน</p>
+      <div class="team-grid">
+        <article class="member-card" data-cheer="ป้าแดง">
+          <div class="member-av"><img src="assets/character/head_happy.png" alt="ป้าแดง"></div>
+          <h3 data-i18n="m1_h">ป้าแดง (66 ปี)</h3>
+          <div class="member-role" data-i18n="m1_r">นักเดินประจำ · เลเวล 7</div>
+          <p data-i18n="m1_p">เดินครบ 15 นาทีทุกเช้า พร้อมทำท่าทรงตัวจากคลิป 3D วันละ 4 ท่า</p>
+        </article>
+        <article class="member-card" data-cheer="ลุงสมชาย">
+          <div class="member-av"><img src="assets/character/head_greet.png" alt="ลุงสมชาย"></div>
+          <h3 data-i18n="m2_h">ลุงสมชาย (69 ปี)</h3>
+          <div class="member-role" data-i18n="m2_r">หัวหน้าก๊วนบ้านสวน</div>
+          <p data-i18n="m2_p">เดินสะสม 76 นาทีสัปดาห์นี้ ชอบชวนเพื่อนบ้านเดินรับแดดอ่อนตอน 7 โมง</p>
+        </article>
+        <article class="member-card" data-cheer="ยายสมศรี">
+          <div class="member-av"><img src="assets/character/head_cute.png" alt="ยายสมศรี"></div>
+          <h3 data-i18n="m3_h">ยายสมศรี (64 ปี)</h3>
+          <div class="member-role" data-i18n="m3_r">สายฝึกทรงตัวและยืดเหยียด</div>
+          <p data-i18n="m3_p">ปรับตัวอักษรใหญ่และเปิดเสียงอ่านทุกวัน ทำตามท่าลุก-นั่งเก้าอี้ได้คล่อง</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 7: Testimonial Band -->
+  <section class="quote-band">
+    <div class="quote-inner">
+      <div class="quote-stage" id="quoteStage">
+        <div class="quote-av"><img id="qImg" src="assets/character/head_happy.png" alt="ผู้ใช้งาน"></div>
+        <h3 class="script" id="qName">ป้าแดง · ก๊วนบ้านสวน</h3>
+        <div class="quote-role" id="qRole">ผู้สูงอายุวัย 66 ปี · นักเดินประจำ เลเวล 7</div>
+        <p class="quote-txt" id="qTxt">“ตัวหนังสือใหญ่ สบายตา ปุ่มกดง่ายไม่สับสน พอเห็นตัวละครค่อยๆ โตขึ้นแล้วมีกำลังใจอยากออกไปเดินกับเพื่อนบ้านทุกเช้าเลย”</p>
+      </div>
+      <div class="quote-dots" role="tablist" aria-label="เลือกคำนิยม">
+        <button type="button" class="qdot active" data-q="0" aria-label="1"></button>
+        <button type="button" class="qdot" data-q="1" aria-label="2"></button>
+        <button type="button" class="qdot" data-q="2" aria-label="3"></button>
       </div>
     </div>
   </section>
 </main>
 
-<footer class="foot">
+<footer class="site-foot">
   <div class="wrap">
-    <span>ก้าวรวมใจ · รางวัลนวัตกรแห่งจุฬาฯ 2570</span>
-    <span>ไม่ใช่เครื่องมือแพทย์ · ตัวเลขในแอปเป็นข้อมูลตัวอย่าง · <a href="credits.html">แหล่งข้อมูล</a></span>
+    <div class="foot-grid">
+      <div class="dark-brand-card">
+        <img src="assets/logo.svg" alt="" width="42" height="42">
+        <div class="script" data-i18n="brand">ก้าวรวมใจ</div>
+        <p data-i18n="foot_card">ต้นแบบระบบชวนผู้สูงอายุเดินและดูแลสุขภาพ 3 มิติ (กาย · ใจ · สังคม) · รางวัลนวัตกรแห่งจุฬาฯ 2570 · ไม่ใช่เครื่องมือแพทย์</p>
+      </div>
+      <div>
+        <form class="sub-bar" id="feedbackForm">
+          <input type="text" id="fbInput" placeholder="พิมพ์ข้อเสนอแนะถึงทีมก้าวรวมใจ..." aria-label="ข้อเสนอแนะ">
+          <button type="submit" data-i18n="send_fb">ส่งความคิดเห็น</button>
+        </form>
+        <div class="foot-cols">
+          <div>
+            <h4 data-i18n="fc_1">เมนูหลัก</h4>
+            <a href="#main" data-i18n="nav_home">หน้าแรก</a>
+            <a href="#story" data-i18n="nav_why">ทำไมต้องเดิน</a>
+            <a href="#features" data-i18n="nav_parts">3 ส่วนหลัก</a>
+            <a href="#steps" data-i18n="nav_steps">วิธีใช้ 3 ขั้น</a>
+          </div>
+          <div>
+            <h4 data-i18n="fc_2">เข้าใช้งานแอป</h4>
+            <a href="app.html#/step" data-i18n="c1_b">ภารกิจเดินวันนี้ →</a>
+            <a href="app.html#/me" data-i18n="c2_b">ตัวละคร 3D โตได้ →</a>
+            <a href="app.html#/guides" data-i18n="c4_b">คลังท่า 32 ท่า →</a>
+            <a href="app.html#/team" data-i18n="c3_b">ก๊วนบ้านสวน →</a>
+          </div>
+          <div>
+            <h4 data-i18n="fc_3">อ้างอิง &amp; ความโปร่งใส</h4>
+            <a href="credits.html" data-i18n="nav_credits">แหล่งข้อมูลและเครดิต</a>
+            <a href="credits.html#privacy" data-i18n="fc_privacy">ความเป็นส่วนตัว</a>
+            <a href="app.html#/plan" data-i18n="fc_plan">แผนท่าประจำวัน</a>
+          </div>
+          <div class="mini-gal" aria-hidden="true">
+            <img src="assets/character/head_happy.png" alt="">
+            <img src="assets/character/head_greet.png" alt="">
+            <img src="assets/character/head_cute.png" alt="">
+            <img src="assets/character/head_main.png" alt="">
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="copy-line">
+      <span data-i18n="copy_l">ก้าวรวมใจ · รางวัลนวัตกรแห่งจุฬาฯ 2570</span>
+      <span data-i18n="copy_r">ไม่ใช่เครื่องมือแพทย์ · ตัวเลขในแอปเป็นข้อมูลตัวอย่าง · รองรับโหมดมืด &amp; 2 ภาษา</span>
+    </div>
   </div>
 </footer>
-<script nomodule src="js/nomodule.js"></script>
-<script type="module" src="js/site.js"></script>
+
+<div class="fab-stack">
+  <button type="button" class="back-top" id="backTop" aria-label="เลื่อนกลับด้านบน">↑</button>
+  <button type="button" class="fab-walk" id="fabWalkBtn" data-modal="walk">▶ <span data-i18n="fab_walk">ลองเดินเลย</span></button>
+</div>
+
+<div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-box" id="modalBox"></div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const I18N = {
+  th: {
+    brand: 'ก้าวรวมใจ', nav_home: 'หน้าแรก', nav_why: 'ทำไมต้องเดิน', nav_parts: '3 ส่วนหลัก', nav_steps: 'วิธีใช้ 3 ขั้น', nav_credits: 'เครดิต',
+    theme_dark: 'โหมดมืด', theme_light: 'โหมดสว่าง', try_app: 'เข้าใช้งานแอป →', a11y_tools: 'เครื่องมือช่วยอ่าน:', speak: 'ฟังเสียงอ่าน', stop_speak: 'หยุดอ่าน',
+    motion_on: 'โมชั่นปกติ', motion_off: 'ลดการเคลื่อนไหว', fab_walk: 'ลองเดินเลย', open_real: 'เปิดแอปตัวเต็ม →',
+    hero_kicker: 'เดินจริง · ตัวละครโต · ชวนเพื่อนเดินเป็นก๊วน', hero_h1: 'ก้าวรวมใจ เพื่อสุขภาพผู้สูงอายุทุกวัน',
+    hero_sub: 'ตัวหนีบนับก้าวและแอปดูแลสุขภาพเพื่อผู้สูงอายุ อ่านง่าย ปุ่มใหญ่',
+    hero_cta_app: 'ลองใช้แอปเลย →', hero_cta_demo: '▶ ดูตัวอย่างป๊อปอัพ',
+    hi_1: 'ลองจับเวลาเดิน', hi_2: 'ตัวละคร 3D โตได้', hi_3: 'คลัง 32 ท่า 3D', hi_4: 'ก๊วนเพื่อนบ้าน',
+    story_h2: 'ทำไมต้องเดินด้วยกันทุกวัน', story_lead: 'ออกแบบจากข้อมูลจริงของผู้สูงอายุไทย เชื่อมสุขภาพกาย ใจ และสังคมอย่างปลอดภัย',
+    stamp_top: '32 ท่า', stamp_sub: 'คลิป 3D + ภาพ',
+    f1_h: 'เพียง 37.9% ที่เดินสม่ำเสมอ', f1_p: 'ผู้สูงอายุไทยเพียง 37.9% ออกกำลังกายประจำ (สนง.สถิติฯ 2567) เป้าหมายวันละ 15 นาทีช่วยให้เริ่มได้จริง',
+    f2_h: 'สูงสุด 1 ใน 3 โดดเดี่ยวทางสังคม', f2_p: 'องค์การอนามัยโลก (WHO 2568) ชี้ว่าการเดินกับเพื่อนบ้านช่วยลดความเหงาและเพิ่มความสม่ำเสมอได้ดีขึ้น',
+    rib_h: 'ก้าวรวมใจ · KAORUAMJAI', rib_p1: 'ระบบดูแลสุขภาพผู้สูงอายุ 3 มิติ กาย · ใจ · สังคม ที่เปลี่ยนการเดินธรรมดาในหมู่บ้านให้สนุกและอบอุ่น',
+    rib_p2: 'คัดกรองความพร้อมด้วย PAR-Q+ และ CDC STEADI ปรับท่าตามสภาพร่างกายจริง พร้อมระบบพักฟื้นอัตโนมัติ',
+    f3_h: 'ก๊วนปิด ปลอดภัยจากมิจฉาชีพ', f3_p: 'จากคดีหลอกลวงออนไลน์ 121,921 คดีใน 4 เดือน ก้าวรวมใจจึงเป็นก๊วนปิดเฉพาะเพื่อนบ้านที่รู้จักกันเท่านั้น',
+    f4_h: 'คลัง 32 ท่าบริหาร 2 โหมด', f4_p: 'มีครบทั้งคลิป 3 มิติหมุนได้ 360° และรูปภาพพร้อมคำบรรยายทีละขั้น ปรับช้าลง 0.5× เพื่อทำตามอย่างมั่นใจ',
+    b1_h: 'ตัวละคร 3D โตได้', b1_p: 'เดินครบ 15 นาที ตัวละครโตขึ้นทีละขั้น หมุนดูรอบตัว 360° และสลับโหมด 2D/3D ได้ทันที', b1_cta: 'เปิดป๊อปอัพตัวละคร →',
+    b2_k: 'คลังคู่มือครบทุกหมวด', b2_h: '32 ท่าบริหาร', b2_p: 'อบอุ่นร่างกาย เสริมแรง ทรงตัว และท่านั่งพักฟื้น ดูได้ทั้งคลิป 3D และรูปภาพพร้อมเสียงอ่าน', b2_cta: 'ดูตัวอย่างคลัง 32 ท่า →',
+    p_h2: '3 ส่วนหลัก + คลังท่าออกกำลังกาย', p_lead: 'แตะที่แต่ละการ์ดเพื่อเปิดป๊อปอัพทดลองเล่น หรือกดเข้าใช้งานแอปจริงได้ทันที',
+    cat_all: 'ทั้งหมด (4)', cat_body: 'กาย · ก้าว', cat_mind: 'ใจ · ตัวละคร', cat_social: 'สังคม · ก๊วน',
+    badge_rec: 'แนะนำ', badge_new: 'ใหม่',
+    c1_h: 'ภารกิจเดินและสุขภาพ', c1_m: 'กาย · เป้า 15 นาที/วัน', c1_b: 'ลองจับเวลาเดิน →',
+    c2_h: 'ตัวละคร 3D โตได้', c2_m: 'ใจ · เลเวล 7 นักเดินประจำ', c2_b: 'แตะเล่นกับตัวละคร →',
+    c3_h: 'ก๊วนเพื่อนบ้านสวน', c3_m: 'สังคม · 5 คน อันดับ 1 ตำบล', c3_b: 'ส่งกำลังใจให้ก๊วน →',
+    c4_h: 'คลังท่า 32 ท่า (3D + ภาพ)', c4_m: 'ครบ 6 หมวด · ดูฟรี', c4_b: 'ดูตัวอย่างท่าฝึก →',
+    seal_s: 'ใช้งานทันที', seal_b: 'ฟรี 100%', st_k: 'เริ่มต้นดูแลสุขภาพง่ายแค่', st_h: '3 ขั้นตอน',
+    st_1: 'เปิดแอปเช็กความพร้อมร่างกาย และดูแผนท่าประจำวัน', st_2: 'ออกไปเดิน 15 นาที หรือทำตามคลิปแอนิเมชัน 3D ครบ 32 ท่า', st_3: 'ดูตัวละครเติบโตทีละขั้น และส่งกำลังใจให้เพื่อนในก๊วน', st_cta: 'ลองป๊อปอัพจับเวลาเดิน',
+    tm_h2: 'ก๊วนบ้านสวนของเรา', tm_lead: 'แตะที่สมาชิกแต่ละคนเพื่อส่งกำลังใจให้เพื่อนบ้านในก๊วน',
+    m1_h: 'ป้าแดง (66 ปี)', m1_r: 'นักเดินประจำ · เลเวล 7', m1_p: 'เดินครบ 15 นาทีทุกเช้า พร้อมทำท่าทรงตัวจากคลิป 3D วันละ 4 ท่า',
+    m2_h: 'ลุงสมชาย (69 ปี)', m2_r: 'หัวหน้าก๊วนบ้านสวน', m2_p: 'เดินสะสม 76 นาทีสัปดาห์นี้ ชอบชวนเพื่อนบ้านเดินรับแดดอ่อนตอน 7 โมง',
+    m3_h: 'ยายสมศรี (64 ปี)', m3_r: 'สายฝึกทรงตัวและยืดเหยียด', m3_p: 'ปรับตัวอักษรใหญ่และเปิดเสียงอ่านทุกวัน ทำตามท่าลุก-นั่งเก้าอี้ได้คล่อง',
+    foot_card: 'ต้นแบบระบบชวนผู้สูงอายุเดินและดูแลสุขภาพ 3 มิติ (กาย · ใจ · สังคม) · รางวัลนวัตกรแห่งจุฬาฯ 2570 · ไม่ใช่เครื่องมือแพทย์',
+    send_fb: 'ส่งความคิดเห็น', fc_1: 'เมนูหลัก', fc_2: 'เข้าใช้งานแอป', fc_3: 'อ้างอิง & ความโปร่งใส', fc_privacy: 'ความเป็นส่วนตัว', fc_plan: 'แผนท่าประจำวัน',
+    copy_l: 'ก้าวรวมใจ · รางวัลนวัตกรแห่งจุฬาฯ 2570', copy_r: 'ไม่ใช่เครื่องมือแพทย์ · ตัวเลขในแอปเป็นข้อมูลตัวอย่าง · รองรับโหมดมืด & 2 ภาษา',
+    fb_ph: 'พิมพ์ข้อเสนอแนะถึงทีมก้าวรวมใจ...', fb_ok: 'บันทึกข้อเสนอแนะเรียบร้อยแล้วครับ!',
+    sizes: ['ปกติ', 'ใหญ่', 'ใหญ่มาก'],
+    quotes: [
+      { img: 'assets/character/head_happy.png', name: 'ป้าแดง · ก๊วนบ้านสวน', role: 'ผู้สูงอายุวัย 66 ปี · นักเดินประจำ เลเวล 7', txt: '“ตัวหนังสือใหญ่ สบายตา ปุ่มกดง่ายไม่สับสน พอเห็นตัวละครค่อยๆ โตขึ้นแล้วมีกำลังใจอยากออกไปเดินกับเพื่อนบ้านทุกเช้าเลย”' },
+      { img: 'assets/character/head_greet.png', name: 'ลุงสมชาย · หัวหน้าก๊วน', role: 'ผู้สูงอายุวัย 69 ปี · เดินสะสม 76 นาที/สัปดาห์', txt: '“ชอบมากที่เป็นก๊วนปิดเฉพาะคนในหมู่บ้าน ไม่ต้องกลัวคนแปลกหน้าหรือมิจฉาชีพ เห็นเพื่อนเดินครบก็อยากลุกออกไปเดินบ้าง”' },
+      { img: 'assets/character/head_cute.png', name: 'ยายสมศรี · สายฝึกทรงตัว', role: 'ผู้สูงอายุวัย 64 ปี · ฝึกจากคลัง 32 ท่า', txt: '“คลิปแอนิเมชัน 3 มิติปรับให้ช้าลงได้ หมุนดูด้านข้างได้ชัดเจน ทำให้ทำท่าบริหารขาและทรงตัวที่บ้านได้ถูกต้องและมั่นใจขึ้นเยอะ”' },
+    ],
+    speech: 'ก้าวรวมใจ เพื่อสุขภาพผู้สูงอายุทุกวัน เดินจริง ตัวละครโต ชวนเพื่อนเดินเป็นก๊วน พร้อมคลัง 32 ท่าบริหารแบบคลิป 3 มิติและรูปภาพขั้นตอน',
+  },
+  en: {
+    brand: 'Kaoruamjai', nav_home: 'Home', nav_why: 'Why Walk', nav_parts: '3 Pillars', nav_steps: '3 Steps', nav_credits: 'Credits',
+    theme_dark: 'Dark', theme_light: 'Light', try_app: 'Open App →', a11y_tools: 'Reading Tools:', speak: 'Read Aloud', stop_speak: 'Stop',
+    motion_on: 'Motion On', motion_off: 'Reduced Motion', fab_walk: 'Try Walk', open_real: 'Open Full App →',
+    hero_kicker: 'Real Steps · Growing 3D Buddy · Neighborhood Club', hero_h1: 'Kaoruamjai — Everyday Senior Wellness',
+    hero_sub: 'Elder-friendly step clip & holistic health app designed for clarity and daily joy.',
+    hero_cta_app: 'Try the App Now →', hero_cta_demo: '▶ Interactive Demo',
+    hi_1: 'Walk Timer', hi_2: '3D Growing Buddy', hi_3: '32 3D Exercises', hi_4: 'Trusted Neighbors',
+    story_h2: 'Why Walk Together Every Day', story_lead: 'Grounded in real senior health data to connect Body, Mind, and Community safely.',
+    stamp_top: '32 Moves', stamp_sub: '3D + Guides',
+    f1_h: 'Only 37.9% Exercise Regularly', f1_p: 'Thailand NSO (2024) reports just 37.9% of older adults exercise consistently. A gentle 15-minute daily walk builds lasting habits.',
+    f2_h: 'Up to 1 in 3 Feel Isolated', f2_p: 'WHO (2025) highlights that walking with trusted neighbors eases loneliness and keeps seniors active far longer.',
+    rib_h: 'KAORUAMJAI · 3 PILLARS', rib_p1: 'A holistic Body · Mind · Social wellness companion turning morning neighborhood walks into a warm daily ritual.',
+    rib_p2: 'Informed by PAR-Q+ and CDC STEADI with automatic recovery pacing whenever you need rest.',
+    f3_h: 'Closed, Scam-Safe Circles', f3_p: 'With 121,921 online fraud cases reported in 4 months, our walking clubs stay strictly invite-only for trusted neighbors.',
+    f4_h: '32 Exercises in Dual Modes', f4_p: 'Every exercise includes a 360° 3D animation clip (with 0.5× slow speed) and step-by-step illustrated guides with voice cues.',
+    b1_h: '3D Buddy Grows With You', b1_p: 'Finish your 15-minute walk to level up your 3D buddy, rotate 360°, or switch between 2D and 3D anytime.', b1_cta: 'Open Buddy Popup →',
+    b2_k: 'COMPLETE GUIDED LIBRARY', b2_h: '32 Exercises', b2_p: 'Warm-up, strength, balance, and seated recovery — with 3D motion clips and clear step illustrations.', b2_cta: 'Preview 32 Guides →',
+    p_h2: '3 Core Pillars + Exercise Library', p_lead: 'Tap any card to open its interactive popup or jump into the live app.',
+    cat_all: 'All (4)', cat_body: 'Body · Steps', cat_mind: 'Mind · Buddy', cat_social: 'Social · Club',
+    badge_rec: 'Featured', badge_new: 'New',
+    c1_h: 'Daily Walk & Vitals', c1_m: 'Body · 15 min/day goal', c1_b: 'Try Walk Timer →',
+    c2_h: '3D Growing Character', c2_m: 'Mind · Level 7 Regular Walker', c2_b: 'Play With Buddy →',
+    c3_h: 'Baan Suan Walking Club', c3_m: 'Social · 5 Neighbors · #1', c3_b: 'Cheer Neighbors →',
+    c4_h: '32 Exercise Guides (3D)', c4_m: 'All 6 Categories · Free', c4_b: 'Preview Exercises →',
+    seal_s: 'Ready Now', seal_b: '100% Free', st_k: 'START YOUR HEALTHY HABIT IN', st_h: '3 Easy Steps',
+    st_1: 'Check daily readiness and view your tailored exercise plan', st_2: 'Walk for 15 minutes or follow along with 32 3D exercise clips', st_3: 'Watch your buddy grow and cheer on your neighborhood club', st_cta: 'Try Walk Popup',
+    tm_h2: 'Meet Baan Suan Club', tm_lead: 'Tap any neighbor to send a warm walking cheer.',
+    m1_h: 'Auntie Daeng (66)', m1_r: 'Regular Walker · Level 7', m1_p: 'Completes 15-minute morning walks plus 4 balance moves from the 3D library.',
+    m2_h: 'Uncle Somchai (69)', m2_r: 'Club Captain', m2_p: 'Logged 76 minutes this week and organizes sunrise walks at 7 AM.',
+    m3_h: 'Grandma Somsri (64)', m3_r: 'Balance & Mobility Fan', m3_p: 'Uses large text mode and voice guidance daily for sit-to-stand practice.',
+    foot_card: 'Senior holistic walking & wellness prototype (Body · Mind · Social). Not a medical device.',
+    send_fb: 'Send Feedback', fc_1: 'Sections', fc_2: 'Live App', fc_3: 'Sources & Privacy', fc_privacy: 'Privacy Policy', fc_plan: 'Daily Plan',
+    copy_l: 'Kaoruamjai · Chula Innovator Award 2027', copy_r: 'Not a medical device · Sample data · Dark Mode & Bilingual',
+    fb_ph: 'Share feedback with the Kaoruamjai team...', fb_ok: 'Thank you! Feedback saved.',
+    sizes: ['Normal', 'Large', 'X-Large'],
+    quotes: [
+      { img: 'assets/character/head_happy.png', name: 'Auntie Daeng · Baan Suan', role: 'Age 66 · Level 7 Regular Walker', txt: '“Large text, gentle contrast, and simple buttons. Watching my 3D buddy grow motivates me to walk with neighbors every morning.”' },
+      { img: 'assets/character/head_greet.png', name: 'Uncle Somchai · Club Captain', role: 'Age 69 · 76 mins this week', txt: '“I love that our walking club is strictly for neighbors we actually know — completely safe from strangers or scams.”' },
+      { img: 'assets/character/head_cute.png', name: 'Grandma Somsri · Balance Fan', role: 'Age 64 · 32 Exercise Library', txt: '“Slowing the 3D exercise clips to 0.5× and rotating the side view makes practicing safely at home effortless.”' },
+    ],
+    speech: 'Kaoruamjai, everyday senior wellness. Real verified steps, growing 3D buddy, trusted neighborhood walking club, and 32 guided 3D exercises.',
+  },
+};
+
+let lang = localStorage.getItem('kj_lang') === 'en' ? 'en' : 'th';
+let theme = localStorage.getItem('kj_theme') === 'dark' ? 'dark' : 'light';
+let sizeIdx = Number(localStorage.getItem('kj_size') || 0) % 3;
+let reducedMotion = localStorage.getItem('kj_motion') === 'reduced' || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let quoteIdx = 0;
+let speaking = false;
+let toastTimer = null;
+let walkInterval = null;
+let walkSec = 0;
+let heroVisible = true;
+let cloudPhase = 0;
+let rafId = null;
+
+const toastEl = document.getElementById('toast');
+function showToast(msg) {
+  toastEl.textContent = msg;
+  toastEl.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toastEl.classList.remove('on'), 2200);
+}
+
+function drawHeroMeadow(phase = 0) {
+  const c = document.getElementById('heroCanvas');
+  const ctx = c.getContext('2d');
+  const rect = c.parentElement.getBoundingClientRect();
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  const W = Math.max(320, Math.round(rect.width));
+  const H = Math.max(420, Math.round(rect.height));
+  if (c.width !== W * dpr || c.height !== H * dpr) {
+    c.width = W * dpr;
+    c.height = H * dpr;
+  }
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+  const isDark = theme === 'dark';
+  const sky = ctx.createLinearGradient(0, 0, 0, H * 0.68);
+  sky.addColorStop(0, isDark ? '#1A2D33' : '#8DB1B8');
+  sky.addColorStop(0.55, isDark ? '#243C3F' : '#B2CCC7');
+  sky.addColorStop(1, isDark ? '#2E463F' : '#D5E1D2');
+  ctx.fillStyle = sky;
+  ctx.fillRect(0, 0, W, H);
+
+  ctx.fillStyle = isDark ? 'rgba(255,255,255,.07)' : 'rgba(255,255,255,.32)';
+  for (let i = 0; i < 5; i++) {
+    const cx = ((W * (0.1 + i * 0.22) + phase * (10 + i * 3)) % (W + 220)) - 110;
+    ctx.beginPath();
+    ctx.ellipse(cx, H * (0.2 + (i % 3) * 0.08), 92, 22, 0, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  ctx.fillStyle = isDark ? '#274231' : '#739A74';
+  ctx.beginPath();
+  ctx.moveTo(0, H * 0.62);
+  ctx.quadraticCurveTo(W * 0.35, H * 0.52, W * 0.72, H * 0.61);
+  ctx.quadraticCurveTo(W * 0.88, H * 0.64, W, H * 0.58);
+  ctx.lineTo(W, H);
+  ctx.lineTo(0, H);
+  ctx.closePath();
+  ctx.fill();
+
+  const tx = W * 0.72;
+  const ty = H * 0.60;
+  const sway = Math.sin(phase * 1.1) * 2.5;
+  ctx.strokeStyle = isDark ? '#24201A' : '#3B362C';
+  ctx.lineWidth = Math.max(9, W * 0.012);
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(tx, ty + 20);
+  ctx.quadraticCurveTo(tx + 4, ty - 70, tx - 4 + sway * 0.4, ty - 140);
+  ctx.stroke();
+
+  const s = W > 700 ? 1.05 : 0.62;
+  const leaves = [
+    [-85, -160, 48, isDark ? '#1D3E23' : '#356632'],
+    [-38, -192, 58, isDark ? '#224829' : '#3D7637'],
+    [22, -200, 62, isDark ? '#28522E' : '#46823D'],
+    [82, -168, 52, isDark ? '#1F4225' : '#366832'],
+    [-16, -150, 58, isDark ? '#2C5C33' : '#4E8F43'],
+    [52, -145, 50, isDark ? '#254F2B' : '#43803A'],
+  ];
+  for (const [dx, dy, r, col] of leaves) {
+    ctx.fillStyle = col;
+    ctx.beginPath();
+    ctx.arc(tx + dx * s + sway, ty + dy * 0.88, r * s, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  const grass = ctx.createLinearGradient(0, H * 0.54, 0, H);
+  grass.addColorStop(0, isDark ? '#294A23' : '#659642');
+  grass.addColorStop(0.5, isDark ? '#1D3719' : '#4A792F');
+  grass.addColorStop(1, isDark ? '#132612' : '#294F1E');
+  ctx.fillStyle = grass;
+  ctx.beginPath();
+  ctx.moveTo(0, H * 0.56);
+  ctx.quadraticCurveTo(W * 0.42, H * 0.51, W, H * 0.62);
+  ctx.lineTo(W, H);
+  ctx.lineTo(0, H);
+  ctx.closePath();
+  ctx.fill();
+}
+
+function tickMeadow() {
+  if (!heroVisible || document.hidden || reducedMotion) { rafId = null; return; }
+  cloudPhase += 0.012;
+  drawHeroMeadow(cloudPhase);
+  rafId = requestAnimationFrame(tickMeadow);
+}
+function syncMeadowLoop() {
+  if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+  drawHeroMeadow(cloudPhase);
+  if (heroVisible && !document.hidden && !reducedMotion) rafId = requestAnimationFrame(tickMeadow);
+}
+
+const modalBackdrop = document.getElementById('modalBackdrop');
+const modalBox = document.getElementById('modalBox');
+let lastTrigger = null;
+
+function closeModal() {
+  clearInterval(walkInterval);
+  walkInterval = null;
+  modalBackdrop.classList.remove('open');
+  if (lastTrigger && lastTrigger.focus) setTimeout(() => lastTrigger.focus(), 40);
+}
+
+function openModal(kind, triggerEl) {
+  lastTrigger = triggerEl || document.activeElement;
+  clearInterval(walkInterval);
+  const isEn = lang === 'en';
+  let html = '';
+
+  if (kind === 'walk') {
+    walkSec = 0;
+    html = `
+      <div class="modal-head">
+        <div>
+          <span class="modal-tag">${isEn ? 'Body · Live Walk Demo' : 'กาย · สาธิตจับเวลาเดิน'}</span>
+          <h3 class="modal-title" id="modalTitle">${isEn ? '15-Minute Morning Walk' : 'ภารกิจเดินต่อเนื่อง 15 นาที'}</h3>
+        </div>
+        <button type="button" class="modal-close" id="mClose" aria-label="ปิด">✕</button>
+      </div>
+      <div class="modal-stage">
+        <img class="modal-char pulse-step" src="assets/character/run.png" alt="ตัวละครกำลังเดิน">
+        <div class="modal-timer tnum" id="mWalkTime">00:00</div>
+        <div class="modal-sub tnum" id="mWalkSteps">${isEn ? '+0 steps · Steady rhythm' : '+0 ก้าว · จังหวะเดินสม่ำเสมอดีมาก'}</div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="m-btn primary" id="mWalkDone">${isEn ? 'Finish & Save +120 XP' : 'จบการเดินและรับ +120 แต้ม'}</button>
+        <a class="m-btn secondary" href="app.html#/walk">${isEn ? 'Open 3D Walk' : 'เปิดหน้าเดิน 3D จริง'}</a>
+      </div>`;
+  } else if (kind === 'buddy') {
+    html = `
+      <div class="modal-head">
+        <div>
+          <span class="modal-tag">${isEn ? 'Mind · Level 7 Buddy' : 'ใจ · ตัวละครเลเวล 7'}</span>
+          <h3 class="modal-title" id="modalTitle">${isEn ? 'Tap Buddy to Cheer!' : 'แตะตัวละครเพื่อเปลี่ยนท่า'}</h3>
+        </div>
+        <button type="button" class="modal-close" id="mClose" aria-label="ปิด">✕</button>
+      </div>
+      <div class="modal-stage">
+        <img class="modal-char" id="mBuddyImg" src="assets/character/happy.png" alt="ตัวละครก้าวรวมใจ" style="cursor:pointer">
+        <p class="modal-sub" id="mBuddySay" style="margin:0;font-weight:700;color:var(--mint-d)">${isEn ? '“Ready for our morning walk!”' : '“สวัสดีครับป้าแดง วันนี้อากาศดีมาก!”'}</p>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="m-btn primary" id="mPokeBtn">${isEn ? 'Switch Pose' : 'ลองเปลี่ยนท่าตัวละคร'}</button>
+        <a class="m-btn secondary" href="app.html#/me">${isEn ? 'Open 360° 3D View' : 'หมุน 360° ในแอปจริง'}</a>
+      </div>`;
+  } else if (kind === 'guides') {
+    html = `
+      <div class="modal-head">
+        <div>
+          <span class="modal-tag">${isEn ? '32 Exercises · Dual Mode' : 'คลัง 32 ท่า · 2 โหมด'}</span>
+          <h3 class="modal-title" id="modalTitle">${isEn ? 'Sit-to-Stand & Balance Demo' : 'ตัวอย่าง: ท่าลุก-นั่งเก้าอี้'}</h3>
+        </div>
+        <button type="button" class="modal-close" id="mClose" aria-label="ปิด">✕</button>
+      </div>
+      <div class="modal-stage">
+        <img class="modal-char" src="assets/character/main.png" alt="สาธิตท่าออกกำลังกาย">
+        <p class="modal-sub" style="margin:0">${isEn ? 'Step 1: Sit near front edge · Step 2: Lean slightly & stand · Step 3: Sit down slowly (0.5× slow mode supported).' : 'ขั้นที่ 1 นั่งค่อนมาข้างหน้า · ขั้นที่ 2 โน้มตัวเล็กน้อยแล้วยืนขึ้นช้าๆ · ขั้นที่ 3 ค่อยๆ หย่อนตัวนั่งลง (รองรับช้า 0.5×)'}</p>
+      </div>
+      <div class="modal-actions">
+        <a class="m-btn primary" href="app.html#/guides">${isEn ? 'Open All 32 3D Clips' : 'เปิดคลังครบ 32 ท่า (3D + ภาพ)'}</a>
+        <button type="button" class="m-btn secondary" id="mClose2">${isEn ? 'Close' : 'ปิดหน้าต่าง'}</button>
+      </div>`;
+  } else {
+    html = `
+      <div class="modal-head">
+        <div>
+          <span class="modal-tag">${isEn ? 'Social · #1 in District' : 'สังคม · อันดับ 1 ตำบล'}</span>
+          <h3 class="modal-title" id="modalTitle">${isEn ? 'Baan Suan Club (5 Neighbors)' : 'ก๊วนบ้านสวน (5 คน)'}</h3>
+        </div>
+        <button type="button" class="modal-close" id="mClose" aria-label="ปิด">✕</button>
+      </div>
+      <div class="modal-stage">
+        <div style="display:flex;justify-content:center;gap:10px;margin-bottom:12px">
+          <img src="assets/character/head_happy.png" alt="" style="width:52px;height:52px;border-radius:50%;border:2px solid var(--mint)">
+          <img src="assets/character/head_greet.png" alt="" style="width:52px;height:52px;border-radius:50%;border:2px solid var(--mint)">
+          <img src="assets/character/head_cute.png" alt="" style="width:52px;height:52px;border-radius:50%;border:2px solid var(--mint)">
+        </div>
+        <p class="modal-sub" style="margin:0">${isEn ? '3 of 5 neighbors finished today’s walk. Send a warm cheer to keep everyone motivated!' : 'เพื่อนในก๊วนเดินครบเป้าวันนี้แล้ว 3/5 คน ส่งกำลังใจให้เพื่อนบ้านกันเลย!'}</p>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="m-btn primary" id="mCheerAll">${isEn ? 'Send Cheer to Club' : 'ส่งกำลังใจให้ทั้งก๊วน'}</button>
+        <a class="m-btn secondary" href="app.html#/team">${isEn ? 'Open Club' : 'เปิดหน้าก๊วนจริง'}</a>
+      </div>`;
+  }
+
+  modalBox.innerHTML = html;
+  modalBackdrop.classList.add('open');
+  document.getElementById('mClose').onclick = closeModal;
+  const c2 = document.getElementById('mClose2');
+  if (c2) c2.onclick = closeModal;
+
+  if (kind === 'walk') {
+    walkInterval = setInterval(() => {
+      walkSec += 1;
+      const mm = String(Math.floor(walkSec / 60)).padStart(2, '0');
+      const ss = String(walkSec % 60).padStart(2, '0');
+      const t = document.getElementById('mWalkTime');
+      const st = document.getElementById('mWalkSteps');
+      if (t) t.textContent = `${mm}:${ss}`;
+      if (st) st.textContent = isEn ? `+${walkSec * 2} steps · Steady rhythm` : `+${walkSec * 2} ก้าว · จังหวะเดินสม่ำเสมอดีมาก`;
+    }, 1000);
+    document.getElementById('mWalkDone').onclick = () => {
+      const steps = Math.max(20, walkSec * 2);
+      closeModal();
+      showToast(isEn ? `Saved +${steps} steps & +120 XP!` : `บันทึก +${steps} ก้าว และรับ +120 แต้มแล้ว!`);
+    };
+  }
+  if (kind === 'buddy') {
+    const poses = [
+      ['assets/character/greet.png', isEn ? '“Good morning! Let’s stretch.”' : '“สวัสดีตอนเช้าครับ พร้อมยืดเส้นกัน!”'],
+      ['assets/character/run.png', isEn ? '“15 minutes goes by fast together!”' : '“เดินด้วยกันแป๊บเดียวก็ครบ 15 นาที!”'],
+      ['assets/character/main.png', isEn ? '“Level 7 proud walker!”' : '“เก่งมากครับ นักเดินประจำเลเวล 7!”'],
+      ['assets/character/happy.png', isEn ? '“Ready for our morning walk!”' : '“สวัสดีครับป้าแดง วันนี้อากาศดีมาก!”'],
+    ];
+    let pi = 0;
+    const poke = () => {
+      const img = document.getElementById('mBuddyImg');
+      const say = document.getElementById('mBuddySay');
+      const [src, txt] = poses[pi++ % poses.length];
+      img.src = src;
+      say.textContent = txt;
+      if (!reducedMotion) {
+        img.style.transform = 'translateY(-10px) scale(1.04)';
+        setTimeout(() => { img.style.transform = ''; }, 240);
+      }
+    };
+    document.getElementById('mPokeBtn').onclick = poke;
+    document.getElementById('mBuddyImg').onclick = poke;
+  }
+  if (kind === 'club') {
+    document.getElementById('mCheerAll').onclick = () => {
+      closeModal();
+      showToast(isEn ? 'Sent walking cheers to all 5 neighbors!' : 'ส่งกำลังใจให้เพื่อนบ้านทั้ง 5 คนแล้ว!');
+    };
+  }
+}
+
+modalBackdrop.onclick = (e) => { if (e.target === modalBackdrop) closeModal(); };
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && modalBackdrop.classList.contains('open')) closeModal(); });
+
+function applyAll() {
+  const dict = I18N[lang];
+  document.documentElement.lang = lang;
+  if (theme === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+  else document.documentElement.removeAttribute('data-theme');
+
+  if (reducedMotion) document.documentElement.setAttribute('data-motion', 'reduced');
+  else document.documentElement.removeAttribute('data-motion');
+
+  const sizeKey = ['', 'l', 'xl'][sizeIdx];
+  if (sizeKey) document.documentElement.setAttribute('data-size', sizeKey);
+  else document.documentElement.removeAttribute('data-size');
+
+  document.querySelectorAll('[data-i18n]').forEach((el) => {
+    const k = el.dataset.i18n;
+    if (dict[k]) el.textContent = dict[k];
+  });
+
+  const themeBtn = document.getElementById('themeBtn');
+  themeBtn.innerHTML = theme === 'dark' ? `☀️ <span>${dict.theme_light}</span>` : `🌙 <span>${dict.theme_dark}</span>`;
+  themeBtn.classList.toggle('on', theme === 'dark');
+
+  document.getElementById('langBtn').textContent = lang === 'th' ? 'EN' : 'ไทย';
+  document.getElementById('sizeVal').textContent = dict.sizes[sizeIdx];
+  document.getElementById('sizeBtn').classList.toggle('on', sizeIdx > 0);
+  document.getElementById('motionVal').textContent = reducedMotion ? dict.motion_off : dict.motion_on;
+  document.getElementById('motionBtn').classList.toggle('on', reducedMotion);
+  document.getElementById('fbInput').placeholder = dict.fb_ph;
+  document.getElementById('speakBtn').innerHTML = speaking ? `⏹ <span>${dict.stop_speak}</span>` : `🔊 <span>${dict.speak}</span>`;
+  document.getElementById('speakBtn').classList.toggle('on', speaking);
+
+  renderQuote(false);
+  syncMeadowLoop();
+}
+
+function renderQuote(animate = true) {
+  const stage = document.getElementById('quoteStage');
+  const swap = () => {
+    const q = I18N[lang].quotes[quoteIdx];
+    document.getElementById('qImg').src = q.img;
+    document.getElementById('qName').textContent = q.name;
+    document.getElementById('qRole').textContent = q.role;
+    document.getElementById('qTxt').textContent = q.txt;
+    document.querySelectorAll('.qdot').forEach((d, i) => d.classList.toggle('active', i === quoteIdx));
+  };
+  if (!animate || reducedMotion) { swap(); return; }
+  stage.classList.add('swapping');
+  setTimeout(() => { swap(); stage.classList.remove('swapping'); }, 160);
+}
+
+document.getElementById('themeBtn').onclick = () => {
+  theme = theme === 'dark' ? 'light' : 'dark';
+  localStorage.setItem('kj_theme', theme);
+  applyAll();
+  showToast(theme === 'dark' ? (lang === 'en' ? 'Dark mode enabled' : 'เปิดโหมดมืดสบายตาแล้ว') : (lang === 'en' ? 'Light mode enabled' : 'เปลี่ยนเป็นโหมดสว่างแล้ว'));
+};
+document.getElementById('langBtn').onclick = () => {
+  lang = lang === 'th' ? 'en' : 'th';
+  localStorage.setItem('kj_lang', lang);
+  if (speaking) { window.speechSynthesis?.cancel(); speaking = false; }
+  applyAll();
+  showToast(lang === 'en' ? 'Switched to English' : 'เปลี่ยนเป็นภาษาไทยแล้ว');
+};
+document.getElementById('sizeBtn').onclick = () => {
+  sizeIdx = (sizeIdx + 1) % 3;
+  localStorage.setItem('kj_size', String(sizeIdx));
+  applyAll();
+  showToast(`${lang === 'en' ? 'Text size:' : 'ขนาดอักษร:'} ${I18N[lang].sizes[sizeIdx]}`);
+};
+document.getElementById('motionBtn').onclick = () => {
+  reducedMotion = !reducedMotion;
+  localStorage.setItem('kj_motion', reducedMotion ? 'reduced' : 'normal');
+  applyAll();
+  showToast(reducedMotion ? (lang === 'en' ? 'Reduced motion enabled' : 'เปิดโหมดลดการเคลื่อนไหวแล้ว') : (lang === 'en' ? 'Smooth motion enabled' : 'เปิดโมชั่นปกติแล้ว'));
+};
+document.getElementById('speakBtn').onclick = () => {
+  if (!('speechSynthesis' in window)) { showToast(lang === 'en' ? 'Speech not supported' : 'เบราว์เซอร์นี้ไม่รองรับเสียงอ่าน'); return; }
+  if (speaking) { window.speechSynthesis.cancel(); speaking = false; applyAll(); return; }
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(I18N[lang].speech);
+  u.lang = lang === 'th' ? 'th-TH' : 'en-US';
+  u.rate = 0.94;
+  u.onend = () => { speaking = false; applyAll(); };
+  u.onerror = () => { speaking = false; applyAll(); };
+  speaking = true;
+  applyAll();
+  window.speechSynthesis.speak(u);
+};
+
+document.getElementById('quickDemoBtn').onclick = (e) => openModal('walk', e.currentTarget);
+document.querySelectorAll('[data-modal]').forEach((el) => {
+  el.onclick = () => {
+    if (el.classList.contains('prod-card')) {
+      document.querySelectorAll('.prod-card').forEach((c) => c.classList.remove('active'));
+      el.classList.add('active');
+    }
+    openModal(el.dataset.modal, el);
+  };
+});
+document.querySelectorAll('[data-cheer]').forEach((el) => {
+  el.onclick = () => showToast(lang === 'en' ? `Sent a walking cheer to ${el.dataset.cheer}!` : `ส่งกำลังใจให้${el.dataset.cheer}แล้ว!`);
+});
+document.querySelectorAll('.cat-tab').forEach((btn) => {
+  btn.onclick = () => {
+    document.querySelectorAll('.cat-tab').forEach((b) => b.classList.remove('active'));
+    btn.classList.add('active');
+    const cat = btn.dataset.cat;
+    document.querySelectorAll('.prod-card').forEach((c) => {
+      c.classList.toggle('is-hidden', !(cat === 'all' || c.dataset.c === cat));
+    });
+  };
+});
+document.querySelectorAll('.qdot').forEach((dot) => {
+  dot.onclick = () => { quoteIdx = Number(dot.dataset.q); renderQuote(true); };
+});
+document.getElementById('feedbackForm').onsubmit = (e) => {
+  e.preventDefault();
+  const inp = document.getElementById('fbInput');
+  if (!inp.value.trim()) return;
+  inp.value = '';
+  showToast(I18N[lang].fb_ok);
+};
+
+const backTop = document.getElementById('backTop');
+const header = document.getElementById('siteHeader');
+const scrollBar = document.getElementById('scrollBar');
+window.addEventListener('scroll', () => {
+  const y = window.scrollY;
+  const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+  scrollBar.style.transform = `scaleX(${Math.min(1, y / max)})`;
+  header.classList.toggle('scrolled', y > 12);
+  backTop.classList.toggle('on', y > 360);
+}, { passive: true });
+backTop.onclick = () => window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
+
+if ('IntersectionObserver' in window) {
+  new IntersectionObserver((entries) => {
+    heroVisible = entries[0]?.isIntersecting ?? true;
+    syncMeadowLoop();
+  }).observe(document.getElementById('heroSec'));
+}
+document.addEventListener('visibilitychange', syncMeadowLoop);
+window.addEventListener('resize', () => drawHeroMeadow(cloudPhase));
+
+applyAll();
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+</script>
 </body>
 </html>
