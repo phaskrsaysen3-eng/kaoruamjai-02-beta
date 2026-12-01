@@ -192,9 +192,12 @@ function liveWalkPower(elSec, steps, together = false) {
   };
 }
 
+const is3dOn = () => S.settings.char3d !== false;
+
 function heroCard(pose, motion, lv, st, into, bubble = '', poke = false) {
   const h = 230 * SCALE[st.stage];
-  return `<div class="hero hero-3d st${st.stage}" id="hero">
+  const use3d = is3dOn();
+  return `<div class="hero ${use3d ? 'hero-3d' : ''} st${st.stage}" id="hero">
     <div class="sunb"></div><div class="cloud"></div><div class="cloud b"></div><div class="hill"></div><div class="hill b"></div>
     <div class="hud">
       <div class="hud-left">
@@ -202,11 +205,12 @@ function heroCard(pose, motion, lv, st, into, bubble = '', poke = false) {
         <span class="pill" style="color:var(--god)">${ic('sprout', 16, 'currentColor', 2.4)} ${st.name}</span>
       </div>
       <div class="hud-right">
-        <button class="c3d-pill" type="button" data-c3d="spin" aria-pressed="false" aria-label="หมุนดูรอบตัว 360 องศาอัตโนมัติ">${ic('refresh', 16, 'currentColor', 2.4)} 360°</button>
+        ${use3d ? `<button class="c3d-pill" type="button" data-c3d="spin" aria-pressed="false" aria-label="หมุนดูรอบตัว 360 องศาอัตโนมัติ">${ic('refresh', 16, 'currentColor', 2.4)} 360°</button>` : ''}
+        <button class="c3d-pill mode-btn" type="button" data-act="toggle3d" aria-pressed="${use3d}" aria-label="${use3d ? 'สลับเป็นตัวละคร 2 มิติ' : 'สลับเป็นตัวละคร 3 มิติ'}">${use3d ? '2D' : '3D'}</button>
       </div>
     </div>
     ${bubble ? `<div class="bubble">${esc(bubble)}</div>` : ''}
-    <div class="c3d-stage" data-char3d="showcase" data-c3d-pose="${esc(pose)}" data-stage="${st.stage}" data-poke="${poke ? '1' : '0'}" aria-label="ตัวละคร 3 มิติ ลากเพื่อหมุนดูรอบตัว 360 องศา">
+    ${use3d ? `<div class="c3d-stage" data-char3d="showcase" data-c3d-pose="${esc(pose)}" data-stage="${st.stage}" data-poke="${poke ? '1' : '0'}" aria-label="ตัวละคร 3 มิติ ลากเพื่อหมุนดูรอบตัว 360 องศา">
       <div class="c3d-fallback">
         <div class="ped"></div>
         ${poke ? `<button class="char ${motion}" data-act="poke" aria-label="แตะตัวละครเพื่อทักทาย">${sprite(pose, h)}</button>` : `<div class="char ${motion}">${sprite(pose, h)}</div>`}
@@ -214,7 +218,9 @@ function heroCard(pose, motion, lv, st, into, bubble = '', poke = false) {
     </div>
     <button class="c3d-edge left" type="button" data-c3d="left" aria-label="หมุนตัวละครไปทางซ้าย">${ic('back', 18, 'currentColor', 2.6)}</button>
     <button class="c3d-edge right" type="button" data-c3d="right" aria-label="หมุนตัวละครไปทางขวา">${ic('chev', 18, 'currentColor', 2.6)}</button>
-    <div class="c3d-hint" aria-hidden="true">ลากหรือกด ◀ ▶ หมุนดู 360°</div>
+    <div class="c3d-hint" aria-hidden="true">ลากหรือกด ◀ ▶ หมุนดู 360°</div>`
+    : `<div class="ped"></div>
+    ${poke ? `<button class="char ${motion}" data-act="poke" aria-label="แตะตัวละครเพื่อทักทาย">${sprite(pose, h)}</button>` : `<div class="char ${motion}">${sprite(pose, h)}</div>`}`}
     <div class="xp">
       <span class="xp-lbl">แต้มสะสม</span>
       <div class="bar" style="flex:1"><i style="width:${into}%;background:linear-gradient(90deg,#73A617,#9E7B1E)"></i></div>
@@ -472,6 +478,7 @@ V.walk = () => {
   const steps = walkSteps(el, recWalk);
   const lp = liveWalkPower(el, steps, !!walk.together);
   const lv = level(), st = stage();
+  const use3d = is3dOn();
   speech = `กำลังเดิน ${Math.floor(el / 60)} นาที ${nf(steps)} ก้าว พลังตัวละคร ${nf(lp.pwr)} ความอึด ${nf(lp.sta)} ${recWalk ? 'โหมดเดินฟื้นตัว ไม่ต้องรีบ' : 'โหมดจำลอง'}`;
   return `<section class="view walk" style="gap:14px">
     <div class="top"><span class="pill" style="background:rgba(255,255,255,.2);color:#fff"><i class="dot"></i> ${walk.paused ? 'พักอยู่' : recWalk ? 'โหมดพักฟื้น · ผ่อนปรน Talk Test' : 'โหมดจำลอง · ก้าวสร้างจากเวลา'}</span>
@@ -480,17 +487,24 @@ V.walk = () => {
     <div class="wbar" aria-hidden="true"><i id="w-bar" style="width:${Math.min(100, (el / goal) * 100)}%"></i></div>
     <div class="walk-stage-3d" id="walk-stage">
       <div class="ws-top">
-        <span class="ws-tag">${ic('refresh', 15, 'currentColor', 2.4)} 3D · ลากหมุนดูได้</span>
-        <span class="ws-lv tnum" aria-label="เลเวล ${lv}">Lv.${lv}</span>
+        <span class="ws-tag">${use3d ? `${ic('refresh', 15, 'currentColor', 2.4)} 3D · ลากหมุนดูได้` : 'โหมด 2D'}</span>
+        <div class="ws-actions">
+          <button class="ws-mode-btn" type="button" data-act="toggle3d" aria-pressed="${use3d}" aria-label="${use3d ? 'สลับเป็นตัวละคร 2 มิติ' : 'สลับเป็นตัวละคร 3 มิติ'}">${use3d ? 'สลับ 2D' : 'สลับ 3D'}</button>
+          <span class="ws-lv tnum" aria-label="เลเวล ${lv}">Lv.${lv}</span>
+        </div>
       </div>
-      <div class="c3d-stage" data-char3d="walk" data-c3d-pose="walk" data-stage="${st.stage}" aria-label="ตัวละคร 3 มิติกำลังเดิน">
+      ${use3d ? `<div class="c3d-stage" data-char3d="walk" data-c3d-pose="walk" data-stage="${st.stage}" aria-label="ตัวละคร 3 มิติกำลังเดิน">
         <div class="c3d-fallback">
           <div style="position:absolute;left:40px;right:40px;bottom:18px;height:56px;border-radius:50%;background:rgba(255,255,255,.14)"></div>
           <div class="char ${walk.paused ? 'm-breathe' : 'm-run'}" style="bottom:30px">${sprite(walk.paused ? 'greet' : 'run', 195)}</div>
         </div>
       </div>
       <button class="c3d-edge left dark" type="button" data-c3d="left" aria-label="หมุนมุมมองซ้าย">${ic('back', 18, 'currentColor', 2.6)}</button>
-      <button class="c3d-edge right dark" type="button" data-c3d="right" aria-label="หมุนมุมมองขวา">${ic('chev', 18, 'currentColor', 2.6)}</button>
+      <button class="c3d-edge right dark" type="button" data-c3d="right" aria-label="หมุนมุมมองขวา">${ic('chev', 18, 'currentColor', 2.6)}</button>`
+      : `<div style="position:absolute;inset:0;pointer-events:none">
+        <div style="position:absolute;left:56px;right:56px;bottom:84px;height:44px;border-radius:50%;background:rgba(255,255,255,.16)"></div>
+        <div class="char ${walk.paused ? 'm-breathe' : 'm-run'}" style="bottom:96px">${sprite(walk.paused ? 'greet' : 'run', 185)}</div>
+      </div>`}
       <div class="walk-stat-card left" aria-live="polite">
         <div class="wsc-head">
           <div class="wsc-num-wrap"><b class="wsc-num tnum" id="w-sta-val">${nf(lp.sta)}</b><span class="wsc-gain tnum" id="w-sta-gain">+${nf(lp.staGain)}</span></div>
@@ -1048,6 +1062,12 @@ const ACT = {
   toggleTalk: () => { if (walk) { walk.talkOk = !walk.talkOk; render(); } },
   finish: () => finish('walk'),
   share: () => toast('(ต้นแบบ) ระบบจริงจะส่งผลให้เพื่อนในก๊วนเห็น'),
+  toggle3d: () => {
+    S.settings.char3d = !is3dOn();
+    commit();
+    render();
+    toast(S.settings.char3d ? 'เปลี่ยนเป็นตัวละคร 3D แล้ว (หมุนดูได้ 360°)' : 'เปลี่ยนเป็นตัวละคร 2D แล้ว');
+  },
   poke: () => {
     const opts = POSES.filter((x) => x.level <= level() && x.id !== 'sleep' && x.id !== 'angry');
     const pick = opts[Math.floor(Math.random() * opts.length)];
