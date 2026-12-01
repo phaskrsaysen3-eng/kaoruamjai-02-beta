@@ -30,8 +30,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;600;700&family=Noto+Sans+Thai+Looped:wght@400;500;600;700&display=swap" media="print" data-font>
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;600;700&family=Noto+Sans+Thai+Looped:wght@400;500;600;700&display=swap"></noscript>
-<link rel="stylesheet" href="css/app.css?v=18">
-<link rel="stylesheet" href="css/site.css?v=11">
+<link rel="stylesheet" href="css/app.css?v=24">
+<link rel="stylesheet" href="css/site.css?v=12">
 <script src="js/boot.js"></script>
 </head>
 <body class="page">
@@ -46,6 +46,7 @@
       <a href="credits.html" aria-current="page">เครดิต</a>
     </nav>
   </div>
+  <div class="trail" aria-hidden="true"><i id="trail"></i></div>
 </header>
 
 <main id="main" class="doc">
@@ -54,8 +55,76 @@
     <h1>เครดิตและแหล่งข้อมูล</h1>
     <p class="lede">ที่มาของทุกตัวเลข ข้อมูลของท่านเก็บที่ไหน และข้อจำกัดที่ต้องรู้</p>
 
-    <section aria-labelledby="h-data">
-      <h2 id="h-data">ตัวเลขบนหน้าแรก</h2>
+    <!-- #25 KPI Counter + #28 Interactive Source Breakdown Donut Chart -->
+    <div class="cred-overview" data-anim>
+      <div class="cred-kpis">
+        <div class="cred-kpi">
+          <b class="tnum" data-count="37.9" data-dec="1" data-suffix="%">37.9%</b>
+          <span>ผู้สูงอายุไทยออกกำลังกายประจำ (สนง.สถิติฯ 2567)</span>
+        </div>
+        <div class="cred-kpi">
+          <b class="tnum" data-count="14.03" data-dec="2" data-suffix=" ล้าน">14.03 ล้าน</b>
+          <span>ประชากรสูงอายุในประเทศไทย (20.0%)</span>
+        </div>
+        <div class="cred-kpi">
+          <b class="tnum" data-count="13" data-dec="0" data-suffix=" แหล่ง">13 แหล่ง</b>
+          <span>เอกสารภาครัฐและแนวทางเวชปฏิบัติสากล</span>
+        </div>
+      </div>
+
+      <div class="cred-donut-panel">
+        <div class="donut-box">
+          <svg class="donut-svg" viewBox="0 0 176 176" role="img" aria-label="สัดส่วนแหล่งอ้างอิงในระบบก้าวรวมใจ">
+            <circle cx="88" cy="88" r="64" fill="none" stroke="#E5EDD6" stroke-width="18"/>
+            <circle class="donut-seg is-active" data-dseg="0" cx="88" cy="88" r="64" fill="none" stroke="#466E08" stroke-width="18" stroke-dasharray="201 402" stroke-dashoffset="0" transform="rotate(-90 88 88)"/>
+            <circle class="donut-seg" data-dseg="1" cx="88" cy="88" r="64" fill="none" stroke="#3B7A6C" stroke-width="18" stroke-dasharray="141 402" stroke-dashoffset="-201" transform="rotate(-90 88 88)"/>
+            <circle class="donut-seg" data-dseg="2" cx="88" cy="88" r="64" fill="none" stroke="#9E7B1E" stroke-width="18" stroke-dasharray="60 402" stroke-dashoffset="-342" transform="rotate(-90 88 88)"/>
+          </svg>
+          <div class="donut-hole" aria-live="polite">
+            <b class="tnum" id="donutPct">50%</b>
+            <span id="donutLbl">เวชปฏิบัติ</span>
+          </div>
+        </div>
+        <div class="donut-legend" role="group" aria-label="เลือกดูหมวดแหล่งอ้างอิง">
+          <button type="button" class="dleg is-active" data-dseg="0"><i style="background:#466E08"></i><span>แนวทางเวชปฏิบัติสากล</span><b class="tnum">50%</b></button>
+          <button type="button" class="dleg" data-dseg="1"><i style="background:#3B7A6C"></i><span>สถิติภาครัฐและตำรวจไทย</span><b class="tnum">35%</b></button>
+          <button type="button" class="dleg" data-dseg="2"><i style="background:#9E7B1E"></i><span>ฟอนต์และมาตรฐานเปิด</span><b class="tnum">15%</b></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- #35 Search Bar + #36 Interactive Filter Chips -->
+    <div class="cred-toolbar">
+      <div class="cred-search-box">
+        <svg class="cs-ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+        <input type="search" id="credSearch" placeholder="ค้นหาแหล่งข้อมูล เช่น WHO, PAR-Q+, ความเป็นส่วนตัว, 1669..." aria-label="ค้นหาหัวข้อและแหล่งข้อมูลในหน้าเครดิต">
+        <button type="button" class="cs-clear" id="credClear" aria-label="ล้างคำค้นหา">✕</button>
+        <span class="cs-count tnum" id="credCount">6 หมวด</span>
+      </div>
+      <div class="cred-chips" role="tablist" aria-label="กรองหมวดข้อมูล">
+        <button type="button" class="cchip active" data-ccat="all"><svg class="cchip-chk" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>ทั้งหมด</button>
+        <button type="button" class="cchip" data-ccat="stats"><svg class="cchip-chk" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>สถิติ</button>
+        <button type="button" class="cchip" data-ccat="health"><svg class="cchip-chk" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>การแพทย์</button>
+        <button type="button" class="cchip" data-ccat="privacy"><svg class="cchip-chk" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>ความเป็นส่วนตัว</button>
+        <button type="button" class="cchip" data-ccat="meta"><svg class="cchip-chk" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>ฟอนต์และข้อจำกัด</button>
+      </div>
+    </div>
+
+    <div class="cred-empty" id="credEmpty" hidden>
+      <b>ไม่พบหัวข้อที่ตรงกับคำค้นหา</b>
+      <p>ลองค้นหาคำสั้นลง เช่น สถิติ, WHO, PAR-Q+ หรือกดปุ่มด้านล่างเพื่อแสดงทั้งหมด</p>
+      <button type="button" class="btn-back-home" id="credResetBtn">แสดงข้อมูลทั้งหมด</button>
+    </div>
+
+    <section aria-labelledby="h-data" data-csec="stats">
+      <div class="sec-hrow">
+        <h2 id="h-data">ตัวเลขบนหน้าแรก</h2>
+        <button type="button" class="cite-copy-btn" data-copy-cite="อ้างอิงสถิติ ก้าวรวมใจ: สำนักงานสถิติแห่งชาติ (2567) ผู้สูงอายุออกกำลังกายประจำ 37.9%, ประชากรสูงอายุ 14.03 ล้านคน (20.0%) · WHO (2568) ความโดดเดี่ยวทางสังคมสูงสุด 1 ใน 3 · ศูนย์ต่อต้านการฉ้อโกงออนไลน์ สตช. (2569) 121,921 คดี">
+          <svg class="ic-cp" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <svg class="ic-ok" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          <span>คัดลอกอ้างอิง</span>
+        </button>
+      </div>
       <table class="tbl">
         <thead><tr><th>ตัวเลข</th><th>ข้อมูล</th><th>แหล่ง (คลิกดูต้นฉบับ)</th></tr></thead>
         <tbody>
@@ -70,8 +139,15 @@
       <p class="src">แก้ไข 25 พ.ย. 2569: หน้าแรกเคยใช้ "64.27% วัย 50–59 ปี" และ "267,000+ คดี (ตำรวจไซเบอร์)" ตรวจต้นฉบับแล้วไม่ตรง (รายงานกรมควบคุมโรคเขียน 67.87% · ตัวเลข 267,000 มาจากข่าวของบริษัทเอกชน ไม่ใช่ตำรวจ) จึงเปลี่ยนเป็นตัวเลขจากต้นฉบับทางการข้างบน</p>
     </section>
 
-    <section aria-labelledby="h-health">
-      <h2 id="h-health">ระบบสุขภาพอ้างอิงอะไร</h2>
+    <section aria-labelledby="h-health" data-csec="health">
+      <div class="sec-hrow">
+        <h2 id="h-health">ระบบสุขภาพอ้างอิงอะไร</h2>
+        <button type="button" class="cite-copy-btn" data-copy-cite="แนวทางอ้างอิงระบบสุขภาพ ก้าวรวมใจ: PAR-Q+ (2025), CDC STEADI, World Falls Guidelines (2022), Senior Fitness Test (Rikli & Jones), WHO Physical Activity Guidelines (2020), Otago Exercise Programme, Vivifrail, ADA (2025), NICE NG232, KDIGO (2024), และแบบคัดกรอง 2Q กรมสุขภาพจิต">
+          <svg class="ic-cp" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <svg class="ic-ok" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          <span>คัดลอกอ้างอิง</span>
+        </button>
+      </div>
       <div class="note-box">
         <p><b>"ค่าออกแบบ" คืออะไร</b> · ตัวเลขที่ทีมตั้งเองเพราะยังไม่มีงานวิจัยกำหนดไว้ตรงๆ เช่น จำนวนนาทีของแต่ละระดับ เพดานความเสี่ยง หรือเกณฑ์ตรวจเดินจริง ทุกจุดที่เป็นค่าออกแบบเขียนกำกับไว้ในแอป และต้องปรับจากการทดลองกับผู้สูงอายุจริงก่อนใช้งานจริง</p>
         <p><b>แบบคัดกรองความพร้อม</b> · <a href="https://eparmedx.com/" target="_blank" rel="noopener">PAR-Q+ (PAR-Q+ Collaboration ฉบับ 2025)</a> — ข้อความภาษาไทยในแอปเป็นฉบับชั่วคราว รอฉบับแปลทางการ</p>
@@ -83,8 +159,15 @@
       </div>
     </section>
 
-    <section aria-labelledby="h-privacy" id="privacy">
-      <h2 id="h-privacy">ข้อมูลของท่านเก็บที่ไหน</h2>
+    <section aria-labelledby="h-privacy" id="privacy" data-csec="privacy">
+      <div class="sec-hrow">
+        <h2 id="h-privacy">ข้อมูลของท่านเก็บที่ไหน</h2>
+        <button type="button" class="cite-copy-btn" data-copy-cite="นโยบายความเป็นส่วนตัว ก้าวรวมใจ: ข้อมูลสุขภาพเก็บเฉพาะในเครื่องผู้ใช้ (localStorage) ไม่มีบัญชีผู้ใช้ ไม่เก็บพิกัด GPS ไม่ส่งข้อมูลสุขภาพหรือ 2Q ไปยังเซิร์ฟเวอร์หรือ AI และขอความยินยอมตาม พ.ร.บ.คุ้มครองข้อมูลส่วนบุคคล มาตรา 26">
+          <svg class="ic-cp" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <svg class="ic-ok" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          <span>คัดลอกสรุป</span>
+        </button>
+      </div>
       <div class="note-box">
         <p><b>เก็บอะไร</b> · จำนวนก้าว เวลาเดิน ความรู้สึกหลังเดิน ผลแบบประเมินสุขภาพ (อายุ เพศ โรคประจำตัว ยา ผลทดสอบร่างกาย) และท้องฟ้าในใจ</p>
         <p><b>เก็บที่ไหน</b> · ในเบราว์เซอร์ของเครื่องนี้เท่านั้น (localStorage) ไม่มีบัญชีผู้ใช้ ไม่มีเซิร์ฟเวอร์เก็บข้อมูลสุขภาพ</p>
@@ -94,7 +177,7 @@
       </div>
     </section>
 
-    <section aria-labelledby="h-assets">
+    <section aria-labelledby="h-assets" data-csec="meta">
       <h2 id="h-assets">ฟอนต์และภาพ</h2>
       <table class="tbl">
         <thead><tr><th>รายการ</th><th>ที่มา</th><th>สัญญาอนุญาต</th></tr></thead>
@@ -107,7 +190,7 @@
       </table>
     </section>
 
-    <section aria-labelledby="h-tech">
+    <section aria-labelledby="h-tech" data-csec="meta">
       <h2 id="h-tech">เทคโนโลยีและเบราว์เซอร์ที่รองรับ</h2>
       <div class="note-box">
         <p>เว็บใช้ HTML CSS JavaScript ไม่มีขั้นตอนบิลด์ · เซิร์ฟเวอร์ Node.js และ Cloudflare Workers</p>
@@ -115,7 +198,7 @@
       </div>
     </section>
 
-    <section aria-labelledby="h-notes">
+    <section aria-labelledby="h-notes" data-csec="meta">
       <h2 id="h-notes">ข้อจำกัดที่ต้องรู้</h2>
       <div class="note-box">
         <p>ก้าวรวมใจเป็นระบบส่งเสริมสุขภาพ <b>ไม่ใช่เครื่องมือแพทย์</b> ไม่วินิจฉัย ไม่รักษาโรค ถ้าไม่สบาย ติดต่อแพทย์หรือโทร 1669</p>
@@ -124,6 +207,21 @@
         <p><b>เซิร์ฟเวอร์ออนไลน์ไม่มีฐานข้อมูล</b> · ข้อมูลส่วนตัวและบันทึกสุขภาพทั้งหมดเก็บในเบราว์เซอร์ของเครื่องนี้เท่านั้น</p>
       </div>
     </section>
+
+    <!-- #08 Interactive 5-Star Usefulness Rating -->
+    <div class="cred-rate" id="credRate">
+      <div class="cred-rate-copy">
+        <b>หน้าเครดิตนี้ให้ข้อมูลชัดเจนและตรวจสอบง่ายไหมคะ?</b>
+        <span id="credRateMsg">แตะเลือกดาว 1–5 เพื่อช่วยทีมปรับปรุงเอกสาร</span>
+      </div>
+      <div class="cred-stars" role="radiogroup" aria-label="ให้คะแนนความชัดเจนของหน้าเครดิต">
+        <button type="button" class="cstar" data-cstar="1" aria-label="1 ดาว"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
+        <button type="button" class="cstar" data-cstar="2" aria-label="2 ดาว"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
+        <button type="button" class="cstar" data-cstar="3" aria-label="3 ดาว"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
+        <button type="button" class="cstar" data-cstar="4" aria-label="4 ดาว"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
+        <button type="button" class="cstar" data-cstar="5" aria-label="5 ดาว"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
+      </div>
+    </div>
 
     <div class="doc-actions">
       <a class="btn-cta" href="app.html#/step">เปิดแอป</a>
@@ -138,7 +236,8 @@
     <span>ไม่ใช่เครื่องมือแพทย์ · <a href="./">กลับหน้าแรก</a></span>
   </div>
 </footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script nomodule src="js/nomodule.js"></script>
-<script type="module" src="js/site.js"></script>
+<script type="module" src="js/site.js?v=2"></script>
 </body>
 </html>
