@@ -5,6 +5,7 @@ import { assess, STAY_INDEPENDENT, CONDITIONS, SURGERY, AIDS, MEDS, TIERS, PLAN,
 import { readinessCheck, planModifiers, pretestGate, READINESS_QUESTIONS, FOLLOW_UP } from './core/safety.js';
 import { bodyStats, STAT_DEFS, addTraining, trainingWeek, TRAIN, compareRetest, mindStat, socialStat } from './core/stats.js';
 import { exercisePlan, STAGE_TEXT, STAGE_BY_LEVEL } from './core/exercises.js';
+import { resolveGuideId } from './core/exercise-guides.js';
 import {
   updateStack, STACK, canDoStrength, startFreeze, upgradeFreezeReason, endFreeze, recoveryWeek, retestDue,
   FREEZE_REASONS, RETURN_RULES, recoveryStatus, detectAbsence, applyRetroactiveFreeze, shouldPromptFreeze,
@@ -398,9 +399,17 @@ export function viewPlan() {
   const t = TIERS[tp.tier];
   ctx.setSpeech(`ท่าออกกำลังกายวันนี้ ระดับ ${tp.tier} ${t.name}`);
 
-  const item = (id, name, dose, how, extra = '') => `<li class="ex ${done.has(id) ? 'is-done' : ''}">
+  const item = (id, name, dose, how, extra = '') => {
+    const gid = resolveGuideId(id);
+    const guideBtns = gid
+      ? `<div class="ex-guide-btns">
+          <button type="button" class="ex-gbtn clip" data-guide-open="${gid}" data-guide-mode="clip" data-guide-tick="${id}" data-guide-dose="${esc(dose)}">${ic('play', 14, '#fff', 2.6)} คลิปแอนิเมชัน 3D</button>
+          <button type="button" class="ex-gbtn pic" data-guide-open="${gid}" data-guide-mode="steps" data-guide-tick="${id}" data-guide-dose="${esc(dose)}">${ic('list', 14, 'currentColor', 2.3)} รูปภาพขั้นตอน</button>
+        </div>` : '';
+    return `<li class="ex ${done.has(id) ? 'is-done' : ''}">
       <button class="tick" data-tick="${id}" aria-pressed="${done.has(id)}" aria-label="ทำ${esc(name)}แล้ว">${ic('check', 20, '#fff', 3.2)}</button>
-      <div style="min-width:0;flex:1"><b>${esc(name)}</b> <span class="dose">${esc(dose)}</span>${extra}${how ? `<details><summary>วิธีทำ</summary><p>${esc(how)}</p></details>` : ''}</div></li>`;
+      <div style="min-width:0;flex:1"><b>${esc(name)}</b> <span class="dose">${esc(dose)}</span>${extra}${guideBtns}${how ? `<details><summary>คำอธิบายย่อ</summary><p>${esc(how)}</p></details>` : ''}</div></li>`;
+  };
 
   let h = `<section class="view">${top('ท่าออกกำลังกายวันนี้')}`;
 
@@ -445,6 +454,11 @@ export function viewPlan() {
   }
 
   h += `<div class="row" style="justify-content:space-between"><span class="pill">ระดับ ${tp.tier} · ${t.name}</span><span class="sub">ทำแล้ว ${done.size} ท่า</span></div>
+    <button class="card guides-banner" type="button" data-go="guides">
+      <span class="gb-ic">${ic('play', 22, '#fff', 2.5)}</span>
+      <span class="gb-txt"><b>คลังท่าสาธิตครบ 32 ท่า (คลิป 3D + รูปภาพ)</b><span>ดูแอนิเมชันขยับทำตาม และรูปภาพขั้นตอนพร้อมคำบรรยายครบทุกท่า</span></span>
+      ${ic('chev', 22, '#2D4A03')}
+    </button>
     <div class="note warn">${esc(STOP_SIGNS)}</div>`;
 
   if (tp.seated) {
@@ -470,7 +484,15 @@ export function viewPlan() {
       const recWalk = isRecoveryWalkMode();
       h += `<div class="card ${g.focus ? 'focus' : ''}"><div class="row" style="justify-content:space-between;gap:8px"><b class="h">${n++}. ${NAME.STA} (STA ${g.level ?? '–'})</b>${g.focus ? '<span class="pill" style="background:var(--suns);color:var(--sunt)">เน้น</span>' : ''}</div>
         <p class="sub">${recWalk ? `เดินเบาๆ ${s.user.dailyGoal} นาที ใช้การพูดวัดความเหนื่อย (Talk Test · ไม่ต้องรีบ)` : `ภารกิจเดินประจำวัน ${s.user.dailyGoal} นาที นับจากตัวหนีบ`}</p>
-        ${g.exercises.filter((e) => e.id === 'march').map((e) => `<div class="sub" style="margin-bottom:8px">ทางเลือกในบ้าน: <b>${esc(e.name)}</b> ${esc(e.dose)} (${STAGE_TEXT[e.stage]})</div>`).join('')}
+        <div class="ex-guide-btns" style="margin-bottom:10px">
+          <button type="button" class="ex-gbtn clip" data-guide-open="walk" data-guide-mode="clip" data-guide-dose="เดิน ${s.user.dailyGoal} นาที/วัน">${ic('play', 14, '#fff', 2.6)} คลิปท่าเดิน 3D</button>
+          <button type="button" class="ex-gbtn pic" data-guide-open="walk" data-guide-mode="steps" data-guide-dose="เดิน ${s.user.dailyGoal} นาที/วัน">${ic('list', 14, 'currentColor', 2.3)} รูปภาพวิธีเดิน</button>
+        </div>
+        ${g.exercises.filter((e) => e.id === 'march').map((e) => `<div class="sub" style="margin-bottom:6px">ทางเลือกในบ้าน: <b>${esc(e.name)}</b> ${esc(e.dose)} (${STAGE_TEXT[e.stage]})</div>
+          <div class="ex-guide-btns" style="margin-bottom:10px">
+            <button type="button" class="ex-gbtn clip" data-guide-open="march" data-guide-mode="clip" data-guide-dose="${esc(e.dose)}">${ic('play', 14, '#fff', 2.6)} คลิปย่ำเท้า 3D</button>
+            <button type="button" class="ex-gbtn pic" data-guide-open="march" data-guide-mode="steps" data-guide-dose="${esc(e.dose)}">${ic('list', 14, 'currentColor', 2.3)} รูปภาพย่ำเท้า</button>
+          </div>`).join('')}
         <button class="btn go sm" data-act="start">${ic('feet', 24, '#fff')} ${recWalk ? 'เริ่มเดินฟื้นตัวเบาๆ' : 'ไปเดิน'}</button></div>`;
       continue;
     }
@@ -556,6 +578,7 @@ function submitReadiness() {
   RD = null; ctx.commit(); ctx.render();
 }
 
+export function tickExercise(id) { tick(id); }
 function tick(id) {
   const s = S(), tp = todayPlan();
   if (tp.none) return;

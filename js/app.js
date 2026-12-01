@@ -13,9 +13,10 @@ import { ic, ring, sprite, head, toast, confetti, speak, mmss, nf, esc } from '.
 import {
   initHealth, resetHealthDrafts, viewCheck, viewPlan, viewReturn, viewTwoQ, charPanel, moodCard, absenceBanner,
   currentAssessment, effectiveTier, isRecoveryWalkMode, isSeatedOnlyMode,
-  handleHealthClick, handleHealthInput, markActive, logFeeling, rollWeeks, demoEndWeek, startCheck,
+  handleHealthClick, handleHealthInput, markActive, logFeeling, rollWeeks, demoEndWeek, startCheck, tickExercise,
 } from './health.js';
 import { initExtras, resetExtrasDrafts, hobbyPromoCard, viewHobby, brainPromoCard, viewBrain, handleExtrasClick } from './extras.js';
+import { initExerciseGuides, viewGuides, handleGuideClick, closeExerciseGuide } from './exercise-guide-ui.js';
 import { TIERS } from './core/assess.js';
 import { addDays, recoveryStatus, startFreeze, FREEZE_REASONS } from './core/plan-progress.js';
 import { initPwa } from './pwa.js';
@@ -58,14 +59,14 @@ const PARTS = {
   social: { no: 3, tab: 'team', icon: 'team', name: 'ก๊วน', health: 'สุขภาพสังคม', title: 'ก๊วนเพื่อน', desc: 'ชวนเพื่อนวัยเดียวกันมาเดินด้วยกัน แข่งกับก๊วนอื่นในตำบล' },
 };
 const ROUTE_PART = {
-  welcome: 'body', step: 'body', walk: 'body', done: 'body', device: 'body', history: 'body', settings: 'body', check: 'body', plan: 'body', return: 'body',
+  welcome: 'body', step: 'body', walk: 'body', done: 'body', device: 'body', history: 'body', settings: 'body', check: 'body', plan: 'body', guides: 'body', return: 'body',
   me: 'mind', twoq: 'mind', hobby: 'mind', brain: 'mind',
   team: 'social', league: 'social', invite: 'social', family: 'social',
 };
 const TITLES = {
   welcome: 'เริ่มต้น', step: 'ก้าว', walk: 'กำลังเดิน', done: 'ผลการเดิน', device: 'ตัวหนีบนับก้าว', history: 'ประวัติการเดิน',
   me: 'ตัวละคร', team: 'ก๊วน', league: 'ลีกตำบล', invite: 'ชวนเพื่อน', family: 'มุมลูกหลาน', settings: 'ตั้งค่า',
-  check: 'แบบประเมิน', plan: 'ท่าวันนี้', return: 'กลับมาออกกำลังกาย', twoq: 'คุยเรื่องใจ', hobby: 'เควสงานอดิเรก', brain: 'มินิเกมฝึกสมอง',
+  check: 'แบบประเมิน', plan: 'ท่าวันนี้', guides: 'คลังท่าออกกำลังกาย 32 ท่า', return: 'กลับมาออกกำลังกาย', twoq: 'คุยเรื่องใจ', hobby: 'เควสงานอดิเรก', brain: 'มินิเกมฝึกสมอง',
 };
 
 function applySettings() {
@@ -456,6 +457,11 @@ V.step = () => {
     </button>`}
 
     ${planCard()}
+    <button class="card guides-banner" type="button" data-go="guides">
+      <span class="gb-ic">${ic('play', 22, '#fff', 2.5)}</span>
+      <span class="gb-txt"><b>คลังท่าออกกำลังกาย 32 ท่า</b><span>ดูคลิปแอนิเมชัน 3D ทำตาม และรูปภาพพร้อมคำบรรยายครบทุกท่า</span></span>
+      ${ic('chev', 22, '#2D4A03')}
+    </button>
 
     <div class="card section-card">
       <div class="sec-header"><h2 class="sec-title">การเดิน 7 วันล่าสุด</h2>
@@ -810,6 +816,7 @@ V.settings = () => {
 
 V.check = viewCheck;
 V.plan = viewPlan;
+V.guides = viewGuides;
 V.return = viewReturn;
 V.twoq = viewTwoQ;
 V.hobby = viewHobby;
@@ -1232,6 +1239,7 @@ function onClick(e) {
   if (go) { location.hash = `#/${go.dataset.go}`; return; }
   const a = e.target.closest('[data-act]');
   if (a && ACT[a.dataset.act]) { ACT[a.dataset.act](); return; }
+  if (handleGuideClick(e)) return;
   if (handleHealthClick(e)) return;
   if (handleExtrasClick(e)) return;
   const ps = e.target.closest('[data-pose]');
@@ -1295,7 +1303,7 @@ function renderIntro(part) {
 }
 
 const DEMO_PAGES = {
-  body: [['step', 'หน้าแรก', 'home'], ['plan', 'ท่าวันนี้', 'pulse'], ['check', 'แบบประเมิน', 'list'], ['history', 'ประวัติ', 'chart']],
+  body: [['step', 'หน้าแรก', 'home'], ['plan', 'ท่าวันนี้', 'pulse'], ['guides', 'คลัง 32 ท่า', 'play'], ['check', 'แบบประเมิน', 'list'], ['history', 'ประวัติ', 'chart']],
   mind: [['me', 'ตัวละคร', 'sprout'], ['hobby', 'งานอดิเรก', 'sparkle'], ['brain', 'ฝึกสมอง', 'star'], ['twoq', 'คุยเรื่องใจ', 'smile']],
   social: [['team', 'ก๊วน', 'team'], ['league', 'ลีก', 'award'], ['invite', 'ชวนเพื่อน', 'chat'], ['family', 'ลูกหลาน', 'heart']],
 };
@@ -1381,6 +1389,7 @@ function render() {
   const html = V[route]();
   if (!html) return;
   const tabbed = !['walk', 'done', 'settings', 'welcome', 'check', 'return'].includes(route);
+  if (route !== lastRoute) closeExerciseGuide();
   teardown3D();
   app.dataset.part = part;
   app.innerHTML = html + (tabbed ? nav(part) : '');
@@ -1447,6 +1456,7 @@ async function checkServer() {
 window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); installEvt = e; if (lastRoute === 'settings') render(); });
 
 initHealth({ S: () => S, commit, render: () => render(), toast, sheet, setSpeech: (t) => { speech = t; } });
+initExerciseGuides({ S: () => S, render: () => render(), setSpeech: (t) => { speech = t; }, onTick: (id) => tickExercise(id) });
 initExtras({
   S: () => S, commit, render: () => render(), toast, setSpeech: (t) => { speech = t; },
   currentAssessment, effectiveTier, isServerOnline: () => serverOnline,
