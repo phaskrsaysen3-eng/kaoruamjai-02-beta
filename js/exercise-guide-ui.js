@@ -5,6 +5,7 @@ import { ic, esc, speak } from './ui.js';
 
 let ctx = null;
 let selectedCat = 'all';
+let searchQuery = '';
 let modalEl = null;
 let activePlayer = null;
 let ex3dModPromise = null;
@@ -335,8 +336,40 @@ export function openExerciseGuide(rawId, opts = {}) {
 }
 
 // ---------- หน้าคลังท่าออกกำลังกายครบทั้ง 32 ท่า (#/guides) ----------
+function filterGuideItems() {
+  const byCat = selectedCat === 'all' ? GUIDE_LIST : GUIDE_LIST.filter((g) => g.category === selectedCat);
+  const q = searchQuery.trim().toLowerCase();
+  if (!q) return byCat;
+  return byCat.filter((g) => (`${g.name} ${g.summary} ${g.categoryLabel}`).toLowerCase().includes(q));
+}
+
+function renderGuideCardsHtml(items) {
+  if (!items.length) {
+    return `<div class="guide-empty">
+      <b>ไม่พบท่าที่ตรงกับ "${esc(searchQuery.trim())}"</b>
+      <p class="sub" style="margin:4px 0 12px">ลองค้นหาคำสั้นๆ เช่น ลุกนั่ง ทรงตัว น่อง แขน หรือล้างคำค้นหา</p>
+      <button type="button" class="gc-btn primary" data-guide-clear style="padding:0 18px">ล้างคำค้นหาและดูทั้งหมด</button>
+    </div>`;
+  }
+  return items.map((g) => `<article class="guide-card">
+    <button type="button" class="gc-thumb" data-guide-open="${g.id}" data-guide-mode="clip" aria-label="ดูคลิปแอนิเมชัน 3 มิติท่า${esc(g.name)}">
+      ${renderExerciseThumbSvg(g)}
+      <span class="gc-play-badge">${ic('play', 14, '#fff', 2.5)} 3D</span>
+    </button>
+    <div class="gc-info">
+      <div class="gc-meta"><span class="exg-cat-tag sm">${esc(g.categoryLabel)}</span><span class="gc-steps">${g.steps.length} ขั้น</span></div>
+      <h2 class="gc-name">${esc(g.name)}</h2>
+      <p class="gc-desc">${esc(g.summary)}</p>
+      <div class="gc-actions">
+        <button type="button" class="gc-btn primary" data-guide-open="${g.id}" data-guide-mode="clip">${ic('play', 15, '#fff', 2.5)} คลิป 3D</button>
+        <button type="button" class="gc-btn" data-guide-open="${g.id}" data-guide-mode="steps">${ic('list', 15, 'currentColor', 2.3)} รูปภาพ</button>
+      </div>
+    </div>
+  </article>`).join('');
+}
+
 export function viewGuides() {
-  const items = selectedCat === 'all' ? GUIDE_LIST : GUIDE_LIST.filter((g) => g.category === selectedCat);
+  const items = filterGuideItems();
   ctx?.setSpeech?.(`คลังท่าออกกำลังกายครบ ${GUIDE_LIST.length} ท่า เลือกดูได้ทั้งคลิปแอนิเมชัน 3 มิติ และรูปภาพพร้อมคำบรรยาย`);
 
   const counts = Object.fromEntries(GUIDE_CATEGORIES.map((c) => [
@@ -354,31 +387,44 @@ export function viewGuides() {
       <button class="round" data-act="speak" aria-label="ฟังเสียงอ่านหน้านี้">${ic('speaker', 22)}</button>
     </div>
 
-    <div class="guide-cats" role="tablist" aria-label="กรองตามหมวดท่าออกกำลังกาย">
-      ${GUIDE_CATEGORIES.map((c) => `<button type="button" role="tab" data-gcat="${c.id}" aria-selected="${selectedCat === c.id}">${esc(c.name)} <span class="tnum">(${counts[c.id]})</span></button>`).join('')}
+    <div class="guide-search-wrap">
+      <span class="gs-ic" aria-hidden="true">${ic('search', 18, '#55625A', 2.3)}</span>
+      <input type="search" class="guide-search" data-guide-search value="${esc(searchQuery)}" placeholder="ค้นหาท่าบริหาร เช่น ลุกนั่ง ทรงตัว ยืดน่อง..." aria-label="ค้นหาท่าออกกำลังกาย">
+      <button type="button" class="gs-clear ${searchQuery ? 'on' : ''}" data-guide-clear aria-label="ล้างคำค้นหา">${ic('x', 15, 'currentColor', 2.6)}</button>
+      <span class="gs-count tnum" id="guideMatchCount">${items.length} ท่า</span>
     </div>
 
-    <div class="guide-grid">
-      ${items.map((g) => `<article class="guide-card">
-        <button type="button" class="gc-thumb" data-guide-open="${g.id}" data-guide-mode="clip" aria-label="ดูคลิปแอนิเมชัน 3 มิติท่า${esc(g.name)}">
-          ${renderExerciseThumbSvg(g)}
-          <span class="gc-play-badge">${ic('play', 14, '#fff', 2.5)} 3D</span>
-        </button>
-        <div class="gc-info">
-          <div class="gc-meta"><span class="exg-cat-tag sm">${esc(g.categoryLabel)}</span><span class="gc-steps">${g.steps.length} ขั้น</span></div>
-          <h2 class="gc-name">${esc(g.name)}</h2>
-          <p class="gc-desc">${esc(g.summary)}</p>
-          <div class="gc-actions">
-            <button type="button" class="gc-btn primary" data-guide-open="${g.id}" data-guide-mode="clip">${ic('play', 15, '#fff', 2.5)} คลิป 3D</button>
-            <button type="button" class="gc-btn" data-guide-open="${g.id}" data-guide-mode="steps">${ic('list', 15, 'currentColor', 2.3)} รูปภาพ</button>
-          </div>
-        </div>
-      </article>`).join('')}
+    <div class="guide-cats" role="tablist" aria-label="กรองตามหมวดท่าออกกำลังกาย">
+      ${GUIDE_CATEGORIES.map((c) => `<button type="button" role="tab" data-gcat="${c.id}" aria-selected="${selectedCat === c.id}">${selectedCat === c.id ? `<span class="gcat-chk">${ic('check', 14, 'currentColor', 3)}</span>` : ''}${esc(c.name)} <span class="tnum">(${counts[c.id]})</span></button>`).join('')}
+    </div>
+
+    <div class="guide-grid" id="guideGrid">
+      ${renderGuideCardsHtml(items)}
     </div>
   </section>`;
 }
 
+export function handleGuideInput(e) {
+  const inp = e.target?.closest?.('[data-guide-search]');
+  if (!inp) return false;
+  searchQuery = inp.value || '';
+  const items = filterGuideItems();
+  const grid = document.getElementById('guideGrid');
+  const cnt = document.getElementById('guideMatchCount');
+  const clr = inp.parentElement?.querySelector('[data-guide-clear]');
+  if (grid) grid.innerHTML = renderGuideCardsHtml(items);
+  if (cnt) cnt.textContent = `${items.length} ท่า`;
+  if (clr) clr.classList.toggle('on', searchQuery.length > 0);
+  return true;
+}
+
 export function handleGuideClick(e) {
+  const clr = e.target.closest('[data-guide-clear]');
+  if (clr) {
+    searchQuery = '';
+    ctx?.render?.();
+    return true;
+  }
   const cat = e.target.closest('[data-gcat]');
   if (cat) {
     selectedCat = cat.dataset.gcat || 'all';
