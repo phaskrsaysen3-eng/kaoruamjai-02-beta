@@ -16,7 +16,7 @@ import {
   handleHealthClick, handleHealthInput, markActive, logFeeling, rollWeeks, demoEndWeek, startCheck, tickExercise,
 } from './health.js';
 import { initExtras, resetExtrasDrafts, hobbyPromoCard, viewHobby, brainPromoCard, viewBrain, handleExtrasClick } from './extras.js';
-import { initExerciseGuides, viewGuides, handleGuideClick, handleGuideInput, closeExerciseGuide } from './exercise-guide-ui.js';
+import { initExerciseGuides, viewGuides, handleGuideClick, closeExerciseGuide } from './exercise-guide-ui.js';
 import { TIERS } from './core/assess.js';
 import { addDays, recoveryStatus, startFreeze, FREEZE_REASONS } from './core/plan-progress.js';
 import { initPwa } from './pwa.js';
@@ -353,11 +353,7 @@ function dailyToolsCard() {
           }).join('')}
         </div>
         <div class="dt-water-actions">
-          <div class="water-stepper" role="group" aria-label="ปุ่มเพิ่มหรือลดจำนวนแก้วน้ำ">
-            <button type="button" class="ws-step-btn" data-act="waterSub" aria-label="ลด 1 แก้วน้ำ" ${w <= 0 ? 'disabled' : ''}>−</button>
-            <span class="ws-step-val tnum">${w}/8</span>
-            <button type="button" class="ws-step-btn" data-act="waterAdd" aria-label="เพิ่ม 1 แก้วน้ำ" ${w >= 8 ? 'disabled' : ''}>+</button>
-          </div>
+          <button type="button" class="dt-btn primary" data-act="waterAdd">+1 แก้วน้ำ</button>
           <button type="button" class="dt-btn" data-act="breathGuide">${ic('heart', 17, '#1B463C', 2.3)} ฝึกหายใจผ่อนคลาย 1 นาที</button>
         </div>
       </div>
@@ -469,7 +465,6 @@ V.welcome = () => {
       <p>ใช้แสดงบนหน้าจอและในก๊วนเท่านั้น ไม่ต้องใส่นามสกุล</p>
       <label class="sr" for="w-name">ชื่อเล่นหรือชื่อที่อยากให้เรียก</label>
       <input id="w-name" type="text" maxlength="20" autocomplete="nickname" placeholder="เช่น ยายบุญ">
-      <div class="w-err" id="w-err" role="alert"></div>
       <button class="btn go" data-act="mineGo">${ic('arrow', 26, '#fff')} ถัดไป: ทำแบบประเมิน</button>
       <button class="btn ghost sm" data-act="welcomeBack">ย้อนกลับ</button>
     </section>`;
@@ -828,7 +823,7 @@ V.team = () => {
     </button>
     ${frozenCount ? `<div class="note row" style="background:var(--skys);color:var(--skyd);border:1px solid #A8CEC5">${ic('shield', 22, '#225449')}<span>สมาชิกที่พักฟื้น (${frozenCount} คน) ได้รับการยกเว้นจากตัวหารคะแนนก๊วน และยังส่งเสียงชมให้เพื่อนได้ตามปกติค่ะ</span></div>` : ''}
     ${mt ? `<div class="note row" style="background:var(--skys);color:var(--skyd);border:1px solid #A8CEC5">${ic('clock', 26, '#225449')}<span><b>นัดเดินพรุ่งนี้ ${esc(mt)}</b><br>(ต้นแบบ) บันทึกในเครื่องนี้ · ระบบจริงจะแจ้งทุกคนในก๊วน</span></div>` : ''}
-    <div class="note row" style="background:var(--suns);border:1px solid #E3D9AE"><span class="stack fan-stack">${walked.slice(0, 4).map((m) => `<span class="fan-av" tabindex="0">${head(m.head, 40)}<span class="fan-tip">${esc(m.name)}</span></span>`).join('')}</span>
+    <div class="note row" style="background:var(--suns);border:1px solid #E3D9AE"><span class="stack">${walked.slice(0, 3).map((m) => head(m.head, 40)).join('')}</span>
       <span style="line-height:1.45"><b>เช้านี้เดินด้วยกัน ${S.team.togetherMin} นาที</b><br><span style="color:var(--sunt)">ได้โบนัสเดินด้วยกัน</span></span></div>
     <button class="btn go" data-act="meet">${ic('clock', 26, '#fff')} ${mt ? 'เปลี่ยนเวลานัดเดิน' : 'นัดเพื่อนเดินพรุ่งนี้'}</button>
     <div class="grid2">
@@ -837,7 +832,7 @@ V.team = () => {
     </div>
     <div class="card section-card">
       <div class="sec-header" style="margin-bottom:6px"><h2 class="sec-title">ความเคลื่อนไหวในก๊วน</h2></div>
-      <div>${S.team.feed.slice(0, 5).map((f, idx) => `<div class="feed">${head(f.head, 42)}<div style="flex:1;min-width:0"><b>${esc(f.who)}</b> <span>${esc(f.text)}</span><div class="tm">${esc(f.time)} น.</div></div><button type="button" class="feed-cheer ${f.liked ? 'liked' : ''}" data-feed-cheer="${idx}" aria-label="ส่งกำลังใจให้${esc(f.who)}">${ic('heart', 15, 'currentColor', 2.4)}<span class="tnum">${f.likes || 2}</span></button></div>`).join('')}</div>
+      <div>${S.team.feed.slice(0, 5).map((f) => `<div class="feed">${head(f.head, 42)}<div style="flex:1;min-width:0"><b>${esc(f.who)}</b> <span>${esc(f.text)}</span></div><span class="tm">${esc(f.time)} น.</span></div>`).join('')}</div>
     </div>
     <div class="grid2">
       <button class="card col" data-go="invite" style="text-align:left;gap:6px">${ic('team', 28, '#3B7A6C')}<b class="h" style="font-weight:700">ชวนเพื่อนบ้าน</b><span class="sub" style="font-size:.95rem">สแกนคิวอาร์ตอนเจอกัน</span></button>
@@ -898,7 +893,6 @@ V.invite = () => {
       <div class="h" style="font-size:1.25rem;text-align:center">ให้เพื่อนสแกนตอนเจอกัน</div>
       ${inviteLeft > 0 ? `<span class="pill" style="background:var(--suns);color:var(--sunt)">${ic('clock', 18, '#9A4D00')} หมดอายุใน <span id="inv-left" class="tnum">${mmss(inviteLeft)}</span></span>` : '<button class="btn go sm" data-act="newqr">สร้างคิวอาร์ใหม่</button>'}
     </div>
-    <button class="btn go sm copy-inv-btn" id="copyInvBtn" data-act="copyInvite"><span class="ci-copy">${ic('copy', 20, '#fff', 2.3)}</span><span class="ci-chk">${ic('check', 20, '#fff', 2.8)}</span><span id="copyInvTxt">คัดลอกลิงก์ชวนเพื่อนเข้าก๊วน</span></button>
     <button class="btn ghost sm" data-act="line" style="justify-content:flex-start;text-align:left"><span style="width:38px;height:38px;border-radius:12px;background:#06C755;display:flex;align-items:center;justify-content:center;flex:none">${ic('chat', 20, '#fff')}</span> ให้ลูกหลานส่งลิงก์เชิญทาง LINE</button>
     <button class="btn ghost sm" data-act="nophone" style="justify-content:flex-start;text-align:left"><span style="width:38px;height:38px;border-radius:12px;background:var(--leafs);display:flex;align-items:center;justify-content:center;flex:none">${ic('clip', 20, '#55840A')}</span> เพื่อนไม่มีมือถือ ใช้ตัวหนีบอย่างเดียว</button>
     <div class="note" style="background:var(--skys)"><div class="row" style="gap:8px;margin-bottom:4px">${ic('shield', 24, '#3B7A6C')}<b class="h" style="font-size:1.1rem">ทำไมก๊วนปลอดภัยกว่าแชตทั่วไป</b></div>
@@ -936,21 +930,13 @@ V.settings = () => {
     ${sampleBar()}
     <div class="top">${back('step')}<div style="flex:1;min-width:0"><h1 class="h title">ตั้งค่า</h1></div></div>
     <div class="card col"><b class="h" style="font-size:1.15rem">ขนาดตัวอักษร</b>${seg('size', [['m', 'ปกติ'], ['l', 'ใหญ่'], ['xl', 'ใหญ่มาก']])}</div>
-    <div class="card col">
-      <div class="sw-row">
-        <div class="sw-meta"><b class="h" style="font-size:1.12rem">เสียงอ่านภาษาไทย</b><span class="sub" style="font-size:.92rem">${S.settings.voice ? 'เปิดอ่านออกเสียงเมื่อแตะปุ่มฟัง' : 'ปิดเสียงอ่านอยู่'}</span></div>
-        <button type="button" class="app-switch" role="switch" aria-checked="${S.settings.voice}" data-set="voice" data-val="${!S.settings.voice}" aria-label="เปิดหรือปิดเสียงอ่านภาษาไทย"><span class="sw-thumb"></span></button>
-      </div>
-      <div class="sw-row sw-sep">
-        <div class="sw-meta"><b class="h" style="font-size:1.12rem">ภาพเคลื่อนไหว</b><span class="sub" style="font-size:.92rem">${S.settings.motion ? 'แสดงโมชั่นนุ่มนวลปกติ' : 'ลดการเคลื่อนไหวให้สบายตา'}</span></div>
-        <button type="button" class="app-switch" role="switch" aria-checked="${S.settings.motion}" data-set="motion" data-val="${!S.settings.motion}" aria-label="เปิดหรือลดภาพเคลื่อนไหว"><span class="sw-thumb"></span></button>
-      </div>
-    </div>
+    <div class="card col"><b class="h" style="font-size:1.15rem">เสียงอ่านภาษาไทย</b>${seg('voice', [[true, 'เปิด'], [false, 'ปิด']])}
+      <b class="h" style="font-size:1.15rem;margin-top:6px">ภาพเคลื่อนไหว</b>${seg('motion', [[true, 'แสดง'], [false, 'ลดการเคลื่อนไหว']])}</div>
     <div class="card col"><b class="h" style="font-size:1.15rem">แอปและข้อมูลของฉัน</b>
       ${installEvt ? `<button class="btn ghost sm" data-act="install">${ic('phone', 22, '#3B7A6C')} ติดตั้งไว้บนหน้าจอหลัก</button>`
         : ios ? '<div class="note">บน iPhone/iPad: แตะปุ่ม<b>แชร์</b> ใน Safari แล้วเลือก <b>"เพิ่มไปยังหน้าจอโฮม"</b></div>'
           : '<div class="sub">เพิ่มลงหน้าจอหลักได้จากเมนูของเบราว์เซอร์ ใช้ได้แม้ไม่มีเน็ต</div>'}
-      <button class="btn ghost sm dl-btn" id="dlDataBtn" data-act="export"><span class="dl-fill" aria-hidden="true"></span><span class="dl-inner"><span class="dl-ic">${ic('download', 22, '#55840A')}</span><span class="dl-ok">${ic('check', 22, '#fff', 2.8)}</span><span id="dlDataTxt">ดาวน์โหลดข้อมูลของฉัน</span></span></button>
+      <button class="btn ghost sm" data-act="export">${ic('download', 22, '#55840A')} ดาวน์โหลดข้อมูลของฉัน</button>
       <a class="btn ghost sm" href="credits.html#privacy">${ic('lock', 22)} ข้อมูลของฉันเก็บที่ไหน</a>
       <a class="btn ghost sm" href="./">${ic('home', 22)} ย้อนกลับไปหน้าแรกเว็บไซต์</a></div>
     <div class="card col"><b class="h" style="font-size:1.15rem">โหมดตัวอย่างและโหมดใช้งานจริง</b><span class="sub">ข้อมูลทั้ง 2 โหมดแยกเก็บคนละส่วน สลับดูตัวอย่างได้โดยข้อมูลจริงไม่หาย</span>
@@ -1271,52 +1257,13 @@ const ACT = {
   },
   install: async () => { if (!installEvt) return; installEvt.prompt(); await installEvt.userChoice.catch(() => null); installEvt = null; render(); },
   export: () => {
-    const btn = document.getElementById('dlDataBtn');
-    const txt = document.getElementById('dlDataTxt');
-    const doDownload = () => {
-      const { demoKey, ...user } = S.user;
-      const data = { app: 'ก้าวรวมใจ', exportedAt: new Date().toISOString(), mode: S.mode, user, log: S.log, quickLog: S.quickLog, feelings: S.feelings, assessment: S.assessment, mood: S.mood, progress: S.progress, hobbyHistory: S.hobbyHistory, brainGames: S.brainGames, settings: S.settings };
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
-      a.download = `kaoruamjai-${todayKey()}.json`; a.click();
-      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-      toast('ดาวน์โหลดข้อมูลแล้ว');
-    };
-    if (!btn || !txt || S.settings.motion === false) { doDownload(); return; }
-    if (btn.classList.contains('is-dl')) return;
-    btn.classList.add('is-dl');
-    txt.textContent = 'กำลังเตรียมไฟล์...';
-    setTimeout(() => {
-      doDownload();
-      btn.classList.remove('is-dl');
-      btn.classList.add('is-done');
-      txt.textContent = 'ดาวน์โหลดแล้ว!';
-      setTimeout(() => {
-        if (btn.isConnected) {
-          btn.classList.remove('is-done');
-          txt.textContent = 'ดาวน์โหลดข้อมูลของฉัน';
-        }
-      }, 2200);
-    }, 480);
-  },
-  copyInvite: () => {
-    const url = 'https://phaskrsaysen3-eng.github.io/kaoruamjai-02-beta/app.html#/team';
-    const done = () => {
-      const btn = document.getElementById('copyInvBtn');
-      const txt = document.getElementById('copyInvTxt');
-      if (btn) btn.classList.add('copied');
-      if (txt) txt.textContent = 'คัดลอกลิงก์แล้ว!';
-      toast('คัดลอกลิงก์ชวนเพื่อนเข้าก๊วนเรียบร้อยแล้วค่ะ');
-      setTimeout(() => {
-        if (btn?.isConnected) btn.classList.remove('copied');
-        if (txt?.isConnected) txt.textContent = 'คัดลอกลิงก์ชวนเพื่อนเข้าก๊วน';
-      }, 2200);
-    };
-    if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
-      navigator.clipboard.writeText(url).then(done).catch(done);
-    } else {
-      done();
-    }
+    const { demoKey, ...user } = S.user;
+    const data = { app: 'ก้าวรวมใจ', exportedAt: new Date().toISOString(), mode: S.mode, user, log: S.log, quickLog: S.quickLog, feelings: S.feelings, assessment: S.assessment, mood: S.mood, progress: S.progress, hobbyHistory: S.hobbyHistory, brainGames: S.brainGames, settings: S.settings };
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
+    a.download = `kaoruamjai-${todayKey()}.json`; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    toast('ดาวน์โหลดข้อมูลแล้ว');
   },
   reset: () => sheet('ลบข้อมูลทั้งหมดในเครื่องนี้?', ['ลบทั้งหมดและเริ่มใหม่'], () => {
     clearInterval(tick); unlockScreen(); walk = null;
@@ -1342,13 +1289,6 @@ const ACT = {
     toast(`สลับกลับโหมดใช้งานจริงของ${S.user.name}แล้ว`);
   },
   welcomeBack: () => { welcomeStep = 0; render(); },
-  waterSub: () => {
-    const cur = waterToday();
-    const next = Math.max(0, cur - 1);
-    S.quickLog = { ...(S.quickLog || {}), water: next, waterDate: todayKey(), updatedAt: todayKey() };
-    commit(); render();
-    toast(`อัปเดตดื่มน้ำ ${next}/8 แก้วแล้ว`);
-  },
   waterAdd: () => {
     const cur = waterToday();
     const next = Math.min(8, cur + 1);
@@ -1374,21 +1314,8 @@ const ACT = {
     toast('สลับมาดูโหมดตัวอย่าง (ป้าแดง) · ข้อมูลจริงของท่านยังถูกเก็บไว้ปลอดภัยค่ะ');
   },
   mineGo: () => {
-    const inp = document.getElementById('w-name');
-    const err = document.getElementById('w-err');
-    const name = (inp?.value || '').trim().slice(0, 20);
-    if (!name) {
-      if (inp) {
-        inp.classList.add('is-err');
-        inp.classList.remove('shaking');
-        try { void inp.offsetWidth; } catch { /* noop */ }
-        inp.classList.add('shaking');
-        inp.focus();
-      }
-      if (err) { err.textContent = 'กรุณาพิมพ์ชื่อเล่นก่อนไปต่อนะคะ'; err.classList.add('show'); }
-      toast('ใส่ชื่อก่อนนะ');
-      return;
-    }
+    const name = (document.getElementById('w-name')?.value || '').trim().slice(0, 20);
+    if (!name) { toast('ใส่ชื่อก่อนนะ'); document.getElementById('w-name')?.focus(); return; }
     clearInterval(tick); unlockScreen(); walk = null;
     resetHealthDrafts(); resetExtrasDrafts();
     S = newMineState(name); firstVisit = false; ensureGoals(); syncMe(); commit();
@@ -1452,37 +1379,6 @@ function onClick(e) {
     }
     const hint = c3d.closest('.hero')?.querySelector('.c3d-hint');
     if (hint) hint.classList.add('fade');
-    return;
-  }
-  const fch = e.target.closest('[data-feed-cheer]');
-  if (fch) {
-    const idx = Number(fch.dataset.feedCheer);
-    const item = S.team.feed[idx];
-    if (item) {
-      item.likes = (item.likes || 2) + 1;
-      item.liked = true;
-      commit();
-      fch.classList.add('liked');
-      fch.classList.remove('bursting');
-      try { void fch.offsetWidth; } catch { /* noop */ }
-      fch.classList.add('bursting');
-      const num = fch.querySelector('.tnum');
-      if (num) num.textContent = String(item.likes);
-      if (S.settings.motion !== false && typeof document?.createElement === 'function') {
-        const cols = ['#55840A', '#F3C84B', '#D95338', '#3B7A6C', '#73A617'];
-        for (let i = 0; i < 8; i++) {
-          const dot = document.createElement('span');
-          dot.className = 'app-burst-dot';
-          const ang = (Math.PI * 2 * i) / 8;
-          dot.style.setProperty('--bx', `${Math.round(Math.cos(ang) * 26)}px`);
-          dot.style.setProperty('--by', `${Math.round(Math.sin(ang) * 26)}px`);
-          dot.style.background = cols[i % cols.length];
-          fch.appendChild(dot);
-          setTimeout(() => dot.remove(), 580);
-        }
-      }
-      toast(`ส่งกำลังใจให้${item.who}แล้ว!`);
-    }
     return;
   }
   const wset = e.target.closest('[data-water-set]');
@@ -1552,14 +1448,7 @@ function onClick(e) {
 }
 app.addEventListener('click', onClick);
 intro.addEventListener('click', onClick);
-app.addEventListener('input', (e) => {
-  if (e.target?.id === 'w-name') {
-    e.target.classList.remove('is-err', 'shaking');
-    document.getElementById('w-err')?.classList.remove('show');
-  }
-  if (handleGuideInput(e)) return;
-  handleHealthInput(e);
-});
+app.addEventListener('input', (e) => { handleHealthInput(e); });
 app.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.id === 'w-name') ACT.mineGo(); });
 
 /* ---------------------------------------------------------------- แผงข้างจอใหญ่ + แผงสาธิตสำหรับกรรมการ */
