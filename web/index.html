@@ -45,6 +45,14 @@
   --ink:#1B2220;
   --sub:#4A5651;
   --line:#DCE5E0;
+  --err:#B91C1C;
+  --err-bg:#FEF2F2;
+  --hm-0:#E9F0EC;
+  --hm-1:#BFE3D2;
+  --hm-2:#62B28F;
+  --hm-3:#1D6F51;
+  --star-off:#C6D3CD;
+  --star-on:#B87804;
   --header-bg:rgba(250,251,249,.92);
   --shadow:0 18px 40px -20px rgba(17,38,29,.22);
   --shadow-lg:0 26px 56px -22px rgba(17,38,29,.28);
@@ -71,6 +79,14 @@
   --ink:#F1F6F4;
   --sub:#B6C4BE;
   --line:#2B3933;
+  --err:#FCA5A5;
+  --err-bg:#381A1A;
+  --hm-0:#24322C;
+  --hm-1:#1D4A39;
+  --hm-2:#257456;
+  --hm-3:#46B587;
+  --star-off:#3A4A43;
+  --star-on:#F2C45A;
   --header-bg:rgba(16,22,20,.92);
   --shadow:0 20px 42px -18px rgba(0,0,0,.55);
   --shadow-lg:0 28px 60px -20px rgba(0,0,0,.68);
@@ -180,6 +196,182 @@ h1,h2,h3,h4{text-wrap:balance}
 }
 .head-cta:hover{background:#15563E}
 .head-cta:active{transform:scale(.97)}
+
+/* #10 Day / Night Mode Switch */
+.dn-switch{
+  position:relative;
+  width:56px;
+  height:32px;
+  border-radius:999px;
+  background:#5DA9C7;
+  border:1.5px solid rgba(17,38,29,.12);
+  display:inline-flex;
+  align-items:center;
+  padding:3px;
+  overflow:hidden;
+  flex-shrink:0;
+  transition:background .32s var(--ease-out),border-color .24s;
+}
+:root[data-theme="dark"] .dn-switch{
+  background:#192D3C;
+  border-color:rgba(255,255,255,.16);
+}
+.dn-sky{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+}
+.dn-cloud{
+  position:absolute;
+  right:7px;
+  top:9px;
+  width:14px;
+  height:6px;
+  border-radius:999px;
+  background:rgba(255,255,255,.85);
+  transition:transform .34s var(--ease-out),opacity .26s;
+}
+.dn-cloud::before{
+  content:"";
+  position:absolute;
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:rgba(255,255,255,.88);
+  left:2px;
+  top:-3px;
+}
+:root[data-theme="dark"] .dn-cloud{transform:translateX(14px);opacity:0}
+.dn-stars{
+  position:absolute;
+  left:7px;
+  top:6px;
+  opacity:0;
+  transform:translateY(-6px);
+  transition:transform .34s var(--ease-out),opacity .26s;
+}
+:root[data-theme="dark"] .dn-stars{opacity:1;transform:translateY(0)}
+.dn-thumb{
+  position:relative;
+  z-index:2;
+  width:24px;
+  height:24px;
+  border-radius:50%;
+  background:#F6D568;
+  color:#4A3503;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 3px 8px rgba(0,0,0,.22);
+  transform:translateX(0);
+  transition:transform .34s var(--ease-out),background .32s var(--ease-out),color .26s;
+}
+.dn-switch:active .dn-thumb{width:27px}
+:root[data-theme="dark"] .dn-thumb{
+  transform:translateX(24px);
+  background:#DCE9F5;
+  color:#192D3C;
+}
+.dn-thumb .ic-moon{display:none}
+:root[data-theme="dark"] .dn-thumb .ic-sun{display:none}
+:root[data-theme="dark"] .dn-thumb .ic-moon{display:block}
+
+/* #19 Notification Bell + Popover */
+.notif-wrap{position:relative;flex-shrink:0}
+.bell-btn{
+  position:relative;
+  width:36px;
+  height:36px;
+  border-radius:50%;
+  border:1px solid var(--line);
+  background:var(--surface);
+  color:var(--ink);
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  transition:background .16s var(--ease-out),border-color .16s,color .16s;
+}
+.bell-btn:hover,.bell-btn[aria-expanded="true"]{background:var(--mint-soft);border-color:var(--mint);color:var(--mint-d)}
+.bell-btn.ringing svg{animation:bellSwing .62s var(--ease-out)}
+@keyframes bellSwing{
+  0%{transform:rotate(0)}
+  20%{transform:rotate(16deg)}
+  40%{transform:rotate(-13deg)}
+  60%{transform:rotate(9deg)}
+  80%{transform:rotate(-5deg)}
+  100%{transform:rotate(0)}
+}
+.bell-badge{
+  position:absolute;
+  top:-3px;
+  right:-3px;
+  min-width:18px;
+  height:18px;
+  padding:0 4px;
+  border-radius:999px;
+  background:#C23B22;
+  color:#fff;
+  font-family:var(--font-num);
+  font-size:.66rem;
+  font-weight:800;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border:2px solid var(--surface);
+  transition:transform .2s var(--ease-out),opacity .2s;
+}
+.bell-badge.is-zero{opacity:0;transform:scale(0);pointer-events:none}
+.notif-pop{
+  position:absolute;
+  top:calc(100% + 10px);
+  right:0;
+  width:min(320px, calc(100vw - 28px));
+  background:var(--surface);
+  border:1.5px solid var(--line);
+  border-radius:22px;
+  box-shadow:var(--shadow-lg);
+  padding:14px;
+  z-index:60;
+  opacity:0;
+  transform:translateY(-8px) scale(.97);
+  pointer-events:none;
+  transition:opacity .18s var(--ease-in),transform .18s var(--ease-in);
+}
+.notif-pop.open{
+  opacity:1;
+  transform:translateY(0) scale(1);
+  pointer-events:auto;
+  transition:opacity .24s var(--ease-out),transform .26s var(--ease-out);
+}
+.notif-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  padding-bottom:10px;
+  border-bottom:1px solid var(--line);
+  margin-bottom:8px;
+}
+.notif-head b{font-family:var(--font-ui);font-size:.88rem;color:var(--ink)}
+.notif-mark{font-family:var(--font-ui);font-size:.76rem;font-weight:700;color:var(--mint-d);padding:4px 8px;border-radius:999px}
+.notif-mark:hover{background:var(--mint-soft)}
+.notif-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.notif-item{
+  display:flex;
+  align-items:flex-start;
+  gap:10px;
+  padding:9px 8px;
+  border-radius:14px;
+  text-align:left;
+  width:100%;
+  transition:background .15s;
+}
+.notif-item:hover{background:var(--surface-2)}
+.notif-item.unread{background:var(--mint-soft)}
+.notif-dot{width:8px;height:8px;border-radius:50%;background:var(--mint);margin-top:7px;flex:none}
+.notif-item:not(.unread) .notif-dot{background:var(--line)}
+.notif-txt{font-size:.82rem;line-height:1.45;color:var(--ink)}
+.notif-time{display:block;font-size:.72rem;color:var(--sub);margin-top:2px}
 
 .a11y-strip{background:var(--surface-2);border-bottom:1px solid var(--line)}
 .a11y-inner{display:flex;align-items:center;justify-content:flex-end;gap:8px;padding:7px 22px;max-width:1120px;margin:0 auto;flex-wrap:wrap}
@@ -459,31 +651,605 @@ h1,h2,h3,h4{text-wrap:balance}
 }
 .promo-half:hover .promo-char{transform:translateY(-4px) scale(1.03)}
 
+/* ---------- Section 3.5: Interactive Planner & Club Dashboard ---------- */
+.play-sec{padding:38px 0 68px;background:var(--bg)}
+.play-grid{
+  display:grid;
+  grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);
+  gap:24px;
+  align-items:stretch;
+}
+.play-panel{
+  background:var(--surface);
+  border:1.5px solid var(--line);
+  border-radius:30px;
+  padding:28px 26px 26px;
+  box-shadow:0 12px 30px -20px rgba(17,38,29,.18);
+  display:flex;
+  flex-direction:column;
+  gap:20px;
+  min-width:0;
+}
+.panel-top{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.panel-top h3{
+  margin:0 0 4px;
+  font-family:var(--font-head);
+  font-size:1.34rem;
+  line-height:1.25;
+  color:var(--ink);
+}
+.panel-sub{margin:0;font-size:.86rem;color:var(--sub)}
+.panel-divider{height:1px;background:var(--line);width:100%}
+
+/* #30 Semi-Circle Readiness Gauge + #25 KPI Counter */
+.gauge-band{
+  display:grid;
+  grid-template-columns:168px minmax(0,1fr);
+  gap:18px;
+  align-items:center;
+}
+.gauge-wrap{
+  position:relative;
+  width:168px;
+  height:106px;
+  margin:0 auto;
+}
+.gauge-svg{width:168px;height:106px;display:block;overflow:visible}
+.gauge-arc-bg{fill:none;stroke:var(--surface-2);stroke-width:14;stroke-linecap:round}
+.gauge-arc-fill{
+  fill:none;
+  stroke:var(--mint);
+  stroke-width:14;
+  stroke-linecap:round;
+  transition:stroke-dashoffset .45s var(--ease-out),stroke .3s var(--ease-out);
+}
+.gauge-center{
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:4px;
+  text-align:center;
+  line-height:1.1;
+}
+.gauge-score{
+  font-family:var(--font-num);
+  font-size:1.95rem;
+  font-weight:800;
+  color:var(--ink);
+  letter-spacing:-.02em;
+}
+.gauge-lbl{
+  display:block;
+  font-family:var(--font-ui);
+  font-size:.74rem;
+  font-weight:700;
+  color:var(--mint-d);
+  margin-top:2px;
+}
+.kpi-stack{display:flex;flex-direction:column;gap:10px;min-width:0}
+.kpi-row{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.kpi-k{font-family:var(--font-ui);font-size:.82rem;color:var(--sub);font-weight:600}
+.kpi-v{font-family:var(--font-num);font-size:1.5rem;font-weight:800;color:var(--ink);letter-spacing:-.02em}
+.kpi-v small{font-family:var(--font-ui);font-size:.78rem;font-weight:600;color:var(--sub);margin-left:3px}
+.kpi-trend{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  align-self:flex-start;
+  padding:4px 11px;
+  border-radius:999px;
+  background:var(--mint-soft);
+  color:var(--mint-d);
+  font-family:var(--font-ui);
+  font-size:.76rem;
+  font-weight:700;
+}
+
+/* #07 Range Slider with Floating Value Bubble */
+.ctrl-block{display:flex;flex-direction:column;gap:10px}
+.ctrl-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ctrl-head label,.ctrl-title{font-family:var(--font-ui);font-size:.9rem;font-weight:700;color:var(--ink)}
+.ctrl-readout{font-family:var(--font-num);font-size:.92rem;font-weight:800;color:var(--mint-d)}
+.slider-shell{position:relative;padding:28px 0 4px}
+.slider-bubble{
+  position:absolute;
+  top:0;
+  left:25%;
+  transform:translateX(-50%) scale(1);
+  padding:3px 10px;
+  border-radius:999px;
+  background:var(--ink);
+  color:var(--bg);
+  font-family:var(--font-num);
+  font-size:.76rem;
+  font-weight:800;
+  white-space:nowrap;
+  pointer-events:none;
+  transition:transform .16s var(--ease-out);
+}
+.slider-shell.dragging .slider-bubble{transform:translateX(-50%) scale(1.12)}
+.kj-range{
+  -webkit-appearance:none;
+  appearance:none;
+  width:100%;
+  height:10px;
+  border-radius:999px;
+  background:linear-gradient(90deg, var(--mint) var(--pct,25%), var(--surface-2) var(--pct,25%));
+  outline:none;
+  cursor:pointer;
+}
+.kj-range::-webkit-slider-thumb{
+  -webkit-appearance:none;
+  appearance:none;
+  width:26px;
+  height:26px;
+  border-radius:50%;
+  background:var(--surface);
+  border:3px solid var(--mint);
+  box-shadow:0 4px 10px rgba(0,0,0,.2);
+  transition:transform .16s var(--ease-out);
+}
+.kj-range:hover::-webkit-slider-thumb,.kj-range:active::-webkit-slider-thumb{transform:scale(1.14)}
+.kj-range::-moz-range-thumb{
+  width:26px;
+  height:26px;
+  border-radius:50%;
+  background:var(--surface);
+  border:3px solid var(--mint);
+  box-shadow:0 4px 10px rgba(0,0,0,.2);
+}
+.slider-scale{display:flex;justify-content:space-between;font-size:.74rem;color:var(--sub);margin-top:4px}
+
+/* #06 Number Stepper + #01 Spring Toggle Row */
+.inline-controls{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:16px;
+  padding-top:16px;
+  border-top:1px solid var(--line);
+}
+.stepper-box{display:flex;flex-direction:column;gap:8px}
+.stepper-ctrl{
+  display:inline-flex;
+  align-items:center;
+  justify-content:space-between;
+  height:44px;
+  padding:4px;
+  border-radius:999px;
+  background:var(--surface-2);
+  border:1px solid var(--line);
+}
+.step-btn{
+  width:36px;
+  height:36px;
+  border-radius:50%;
+  background:var(--surface);
+  color:var(--ink);
+  font-size:1.15rem;
+  font-weight:700;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border:1px solid var(--line);
+  transition:transform .12s var(--ease-out),background .14s,opacity .16s;
+}
+.step-btn:hover:not(:disabled){background:var(--mint-soft);color:var(--mint-d);border-color:var(--mint)}
+.step-btn:active:not(:disabled){transform:scale(.92)}
+.step-btn:disabled{opacity:.38;cursor:not-allowed}
+.step-val-wrap{overflow:hidden;height:28px;display:flex;align-items:center;justify-content:center;min-width:64px}
+.step-val{
+  font-family:var(--font-num);
+  font-size:1.05rem;
+  font-weight:800;
+  color:var(--ink);
+  display:inline-block;
+  transition:transform .18s var(--ease-out),opacity .14s;
+}
+.step-val.slide-up{transform:translateY(-10px);opacity:0}
+.step-val.slide-down{transform:translateY(10px);opacity:0}
+
+.toggle-box{display:flex;flex-direction:column;gap:8px}
+.toggle-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  height:44px;
+  padding:0 12px 0 14px;
+  border-radius:999px;
+  background:var(--surface-2);
+  border:1px solid var(--line);
+}
+.toggle-status{font-family:var(--font-ui);font-size:.82rem;font-weight:700;color:var(--ink)}
+.spring-toggle{
+  position:relative;
+  width:50px;
+  height:28px;
+  border-radius:999px;
+  background:#A8B6AF;
+  padding:3px;
+  flex:none;
+  transition:background .28s var(--ease-out);
+}
+:root[data-theme="dark"] .spring-toggle{background:#3A4942}
+.spring-toggle[aria-checked="true"]{background:var(--mint)}
+.spring-thumb{
+  display:block;
+  width:22px;
+  height:22px;
+  border-radius:50%;
+  background:#fff;
+  box-shadow:0 2px 6px rgba(0,0,0,.22);
+  transform:translateX(0);
+  transition:transform .3s var(--ease-out),width .16s var(--ease-out);
+}
+.spring-toggle:active .spring-thumb{width:26px}
+.spring-toggle[aria-checked="true"] .spring-thumb{transform:translateX(22px)}
+.spring-toggle[aria-checked="true"]:active .spring-thumb{transform:translateX(18px)}
+
+/* #04 Animated SVG Checkbox Pre-Walk Checklist */
+.chk-section{
+  padding-top:16px;
+  border-top:1px solid var(--line);
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+.chk-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.chk-count{font-family:var(--font-num);font-size:.78rem;font-weight:800;color:var(--mint-d);background:var(--mint-soft);padding:2px 9px;border-radius:999px}
+.chk-list{display:flex;flex-direction:column;gap:6px}
+.chk-item{
+  display:flex;
+  align-items:center;
+  gap:11px;
+  padding:8px 10px;
+  border-radius:14px;
+  text-align:left;
+  width:100%;
+  background:transparent;
+  transition:background .16s var(--ease-out);
+}
+.chk-item:hover{background:var(--surface-2)}
+.chk-box{
+  width:22px;
+  height:22px;
+  border-radius:7px;
+  border:2px solid var(--line);
+  background:var(--surface);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex:none;
+  color:#fff;
+  transition:background .2s var(--ease-out),border-color .2s,transform .22s var(--ease-out);
+}
+.chk-box svg{width:14px;height:14px}
+.chk-box path{stroke-dasharray:22;stroke-dashoffset:22;transition:stroke-dashoffset .26s var(--ease-out) .06s}
+.chk-item[aria-checked="true"] .chk-box{background:var(--mint);border-color:var(--mint);transform:scale(1.06)}
+.chk-item[aria-checked="true"] .chk-box path{stroke-dashoffset:0}
+.chk-lbl{font-size:.86rem;color:var(--ink);line-height:1.4;transition:color .18s}
+.chk-item[aria-checked="true"] .chk-lbl{color:var(--sub);text-decoration:line-through}
+
+/* #11 Hold-to-Confirm Button + #21 Animated SVG Checkmark */
+.hold-area{margin-top:auto;display:flex;flex-direction:column;gap:8px}
+.hold-btn{
+  position:relative;
+  width:100%;
+  height:52px;
+  border-radius:999px;
+  background:var(--surface-2);
+  border:1.5px solid var(--mint);
+  color:var(--mint-d);
+  font-family:var(--font-ui);
+  font-size:.92rem;
+  font-weight:700;
+  overflow:hidden;
+  user-select:none;
+  -webkit-user-select:none;
+  touch-action:manipulation;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  transition:transform .14s var(--ease-out),background .24s,color .24s;
+}
+.hold-btn:active{transform:scale(.985)}
+.hold-fill{
+  position:absolute;
+  inset:0;
+  background:var(--mint);
+  transform-origin:0 50%;
+  transform:scaleX(0);
+  transition:transform .22s var(--ease-out);
+  pointer-events:none;
+}
+.hold-btn.holding .hold-fill{transition:transform 1.15s linear;transform:scaleX(1)}
+.hold-btn.confirmed{background:var(--mint);color:#fff}
+.hold-btn.confirmed .hold-fill{transform:scaleX(1);transition:none}
+.hold-label{position:relative;z-index:2;display:inline-flex;align-items:center;gap:8px;transition:color .2s}
+.hold-btn.holding .hold-label{color:#fff}
+.check-svg{width:20px;height:20px;display:none}
+.hold-btn.confirmed .check-svg{display:inline-block}
+.check-svg circle{stroke-dasharray:64;stroke-dashoffset:64;transition:stroke-dashoffset .4s var(--ease-out)}
+.check-svg path{stroke-dasharray:22;stroke-dashoffset:22;transition:stroke-dashoffset .28s var(--ease-out) .2s}
+.hold-btn.confirmed .check-svg circle,.hold-btn.confirmed .check-svg path{stroke-dashoffset:0}
+.hold-hint{margin:0;font-size:.78rem;color:var(--sub);text-align:center}
+
+/* Right Panel: #29 Live Indicator + #34 Avatar Stack */
+.live-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.live-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  padding:5px 12px;
+  border-radius:999px;
+  background:var(--mint-soft);
+  color:var(--mint-d);
+  font-family:var(--font-ui);
+  font-size:.78rem;
+  font-weight:700;
+}
+.live-dot{
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:var(--mint);
+  flex:none;
+}
+.avatar-stack{display:flex;align-items:center}
+.av-item{
+  position:relative;
+  margin-left:-10px;
+  transition:margin .24s var(--ease-out),transform .24s var(--ease-out);
+}
+.av-item:first-child{margin-left:0}
+.avatar-stack:hover .av-item{margin-left:3px}
+.av-item:hover{transform:translateY(-4px);z-index:4}
+.av-item img{
+  width:36px;
+  height:36px;
+  border-radius:50%;
+  object-fit:cover;
+  border:2.5px solid var(--surface);
+  background:var(--surface-2);
+}
+.av-tip{
+  position:absolute;
+  left:50%;
+  bottom:calc(100% + 6px);
+  transform:translateX(-50%) translateY(4px);
+  background:var(--ink);
+  color:var(--bg);
+  font-family:var(--font-ui);
+  font-size:.7rem;
+  font-weight:700;
+  padding:3px 8px;
+  border-radius:8px;
+  white-space:nowrap;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .16s,transform .16s var(--ease-out);
+}
+.av-item:hover .av-tip,.av-item:focus-within .av-tip{opacity:1;transform:translateX(-50%) translateY(0)}
+.av-more{
+  margin-left:-8px;
+  width:36px;
+  height:36px;
+  border-radius:50%;
+  border:2.5px solid var(--surface);
+  background:var(--butter);
+  color:var(--butter-ink);
+  font-family:var(--font-num);
+  font-size:.74rem;
+  font-weight:800;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  transition:margin .24s var(--ease-out);
+}
+.avatar-stack:hover .av-more{margin-left:4px}
+
+/* #26 Interactive 7-Day Bar Chart */
+.dash-block{display:flex;flex-direction:column;gap:10px}
+.dash-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.dash-head h4{margin:0;font-family:var(--font-ui);font-size:.92rem;font-weight:700;color:var(--ink)}
+.dash-readout{font-family:var(--font-ui);font-size:.78rem;font-weight:700;color:var(--mint-d);min-height:1.2em}
+.bar-chart{
+  display:grid;
+  grid-template-columns:repeat(7,minmax(0,1fr));
+  gap:8px;
+  align-items:end;
+  height:128px;
+  padding-top:26px;
+}
+.bar-col{
+  position:relative;
+  height:100%;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:flex-end;
+  gap:6px;
+  cursor:pointer;
+  transition:opacity .18s var(--ease-out);
+}
+.bar-chart:hover .bar-col:not(:hover):not(.is-active){opacity:.42}
+.bar-track{
+  width:100%;
+  max-width:30px;
+  flex:1;
+  display:flex;
+  align-items:flex-end;
+  border-radius:10px 10px 4px 4px;
+  background:var(--surface-2);
+  overflow:hidden;
+}
+.bar-fill{
+  width:100%;
+  border-radius:10px 10px 4px 4px;
+  background:var(--mint);
+  height:var(--h,50%);
+  transform-origin:50% 100%;
+  transition:transform .45s var(--ease-out),background .18s;
+}
+.bar-col.goal-met .bar-fill{background:var(--mint)}
+.bar-col:not(.goal-met) .bar-fill{background:#7EB89E}
+:root[data-theme="dark"] .bar-col:not(.goal-met) .bar-fill{background:#3A7860}
+.bar-col:hover .bar-fill,.bar-col.is-active .bar-fill{background:var(--teal)}
+.bar-val{
+  position:absolute;
+  top:-4px;
+  font-family:var(--font-num);
+  font-size:.72rem;
+  font-weight:800;
+  color:var(--ink);
+  opacity:0;
+  transform:translateY(4px);
+  transition:opacity .16s,transform .16s var(--ease-out);
+}
+.bar-col:hover .bar-val,.bar-col.is-active .bar-val{opacity:1;transform:translateY(0)}
+.bar-day{font-family:var(--font-ui);font-size:.74rem;font-weight:600;color:var(--sub)}
+
+/* #31 28-Day Botanical Activity Heatmap */
+.hm-grid{
+  display:grid;
+  grid-template-columns:repeat(7,minmax(0,1fr));
+  gap:6px;
+}
+.hm-cell{
+  aspect-ratio:1.5 / 1;
+  min-height:20px;
+  border-radius:6px;
+  background:var(--hm-0);
+  border:1px solid transparent;
+  transition:transform .14s var(--ease-out),border-color .14s;
+}
+.hm-cell[data-lv="1"]{background:var(--hm-1)}
+.hm-cell[data-lv="2"]{background:var(--hm-2)}
+.hm-cell[data-lv="3"]{background:var(--hm-3)}
+.hm-cell:hover,.hm-cell:focus-visible{transform:scale(1.12);border-color:var(--ink);z-index:2}
+.hm-legend{
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  gap:5px;
+  font-size:.72rem;
+  color:var(--sub);
+}
+.hm-sw{width:12px;height:12px;border-radius:3px;display:inline-block}
+
+/* #32 Interactive Leaderboard */
+.lb-switch{
+  display:inline-flex;
+  padding:3px;
+  border-radius:999px;
+  background:var(--surface-2);
+  border:1px solid var(--line);
+  gap:2px;
+}
+.lb-tab{
+  padding:4px 11px;
+  border-radius:999px;
+  font-family:var(--font-ui);
+  font-size:.74rem;
+  font-weight:700;
+  color:var(--sub);
+  transition:background .18s var(--ease-out),color .18s;
+}
+.lb-tab.active{background:var(--mint);color:#fff}
+.lb-list{display:flex;flex-direction:column;gap:10px}
+.lb-row{
+  display:grid;
+  grid-template-columns:28px 34px minmax(0,1fr) auto;
+  gap:10px;
+  align-items:center;
+}
+.lb-rank{
+  width:26px;
+  height:26px;
+  border-radius:50%;
+  background:var(--surface-2);
+  color:var(--ink);
+  font-family:var(--font-num);
+  font-size:.78rem;
+  font-weight:800;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.lb-rank.r1{background:var(--butter);color:var(--butter-ink)}
+.lb-rank.r2{background:var(--mint-soft);color:var(--mint-d)}
+.lb-av{width:34px;height:34px;border-radius:50%;object-fit:cover;background:var(--surface-2)}
+.lb-mid{min-width:0}
+.lb-name{font-family:var(--font-ui);font-size:.84rem;font-weight:700;color:var(--ink);line-height:1.25}
+.lb-bar-bg{height:7px;border-radius:999px;background:var(--surface-2);overflow:hidden;margin-top:5px}
+.lb-bar-fill{
+  height:100%;
+  border-radius:999px;
+  background:var(--mint);
+  width:var(--w,50%);
+  transition:width .48s var(--ease-out);
+}
+.lb-pts{font-family:var(--font-num);font-size:.84rem;font-weight:800;color:var(--mint-d);white-space:nowrap}
+
 /* ---------- Section 4: Sculpted 4-Column Showcase Cards ---------- */
 .products-sec{padding:64px 0 76px;background:var(--bg)}
 .cat-tabs-wrap{display:flex;justify-content:center}
 .cat-tabs{
+  position:relative;
   display:inline-flex;
   justify-content:center;
   flex-wrap:wrap;
-  gap:6px;
+  gap:4px;
   margin:0 auto 36px;
   padding:5px;
   border-radius:999px;
   background:var(--surface-2);
   border:1px solid var(--line);
 }
+.cat-indicator{
+  position:absolute;
+  top:5px;
+  left:0;
+  height:calc(100% - 10px);
+  border-radius:999px;
+  background:var(--mint);
+  pointer-events:none;
+  transition:transform .32s var(--ease-out),width .32s var(--ease-out),opacity .2s;
+  z-index:0;
+}
 .cat-tab{
+  position:relative;
+  z-index:1;
   font-family:var(--font-ui);
   font-size:.84rem;
   font-weight:600;
   color:var(--sub);
-  padding:7px 16px;
+  padding:7px 15px;
   border-radius:999px;
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
   transition:color .2s var(--ease-out),background .2s var(--ease-out);
 }
 .cat-tab:hover{color:var(--ink)}
 .cat-tab.active{background:var(--mint);color:#fff}
+.cat-tabs.gliding .cat-tab.active{background:transparent}
+.cat-tab .chip-chk{width:0;opacity:0;overflow:hidden;transition:width .2s var(--ease-out),opacity .2s}
+.cat-tab.active .chip-chk{width:14px;opacity:1}
+.cat-tabs.is-wrapped .cat-indicator{opacity:0}
 
 .prod-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
 .prod-card{position:relative;border-radius:26px;cursor:pointer}
@@ -664,7 +1430,69 @@ h1,h2,h3,h4{text-wrap:balance}
 .member-av img{width:100%;height:100%;object-fit:cover}
 .member-card h3{margin:0 0 3px;font-family:var(--font-ui);font-size:1.16rem;font-weight:700}
 .member-role{font-size:.82rem;font-weight:700;color:var(--mint-d);margin-bottom:6px}
-.member-card p{margin:0;font-size:.88rem;color:var(--sub);max-width:260px}
+.member-card p{margin:0 0 14px;font-size:.88rem;color:var(--sub);max-width:260px}
+
+/* #02 Like Burst Cheer Button */
+.cheer-btn{
+  position:relative;
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  height:40px;
+  padding:0 16px;
+  border-radius:999px;
+  background:var(--surface);
+  border:1.5px solid var(--line);
+  color:var(--ink);
+  font-family:var(--font-ui);
+  font-size:.82rem;
+  font-weight:700;
+  transition:background .18s var(--ease-out),border-color .18s,color .18s,transform .14s var(--ease-out);
+}
+.cheer-btn:hover{border-color:var(--mint);background:var(--mint-soft);color:var(--mint-d)}
+.cheer-btn:active{transform:scale(.95)}
+.cheer-btn.liked{border-color:#C23B22;background:#FDEEEB;color:#9F2914}
+:root[data-theme="dark"] .cheer-btn.liked{border-color:#E87C67;background:#3A1D18;color:#FBB6A8}
+.cheer-heart{transition:transform .28s var(--ease-out)}
+.cheer-btn.bursting .cheer-heart{animation:heartPop .42s var(--ease-out)}
+@keyframes heartPop{0%{transform:scale(1)}40%{transform:scale(1.42)}75%{transform:scale(.92)}100%{transform:scale(1)}}
+.burst-dot{
+  position:absolute;
+  left:20px;
+  top:50%;
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  pointer-events:none;
+  animation:burstFly .58s var(--ease-out) forwards;
+}
+@keyframes burstFly{
+  0%{opacity:1;transform:translate(-50%,-50%) scale(1)}
+  100%{opacity:0;transform:translate(calc(-50% + var(--bx)),calc(-50% + var(--by))) scale(.25)}
+}
+
+/* #09 Copy Button */
+.copy-btn{
+  position:relative;
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  height:46px;
+  padding:0 20px;
+  border-radius:999px;
+  background:rgba(255,255,255,.16);
+  border:1.5px solid rgba(255,255,255,.72);
+  color:#fff;
+  font-family:var(--font-ui);
+  font-size:.86rem;
+  font-weight:700;
+  transition:background .18s var(--ease-out),transform .14s var(--ease-out);
+}
+.copy-btn:hover{background:rgba(255,255,255,.26);transform:translateY(-1px)}
+.copy-btn.copied{background:#fff;color:#14533C;border-color:#fff}
+.copy-btn .ic-check{display:none}
+.copy-btn.copied .ic-copy{display:none}
+.copy-btn.copied .ic-check{display:inline-block}
 
 /* ---------- Section 7: Warm Apricot Testimonial Band ---------- */
 .quote-band{
@@ -712,31 +1540,92 @@ h1,h2,h3,h4{text-wrap:balance}
 .dark-brand-card img{width:42px;height:42px;margin:0 auto 10px}
 .dark-brand-card .script{font-size:1.75rem;margin:0 0 10px;color:#fff}
 .dark-brand-card p{margin:0;font-size:.84rem;line-height:1.7;color:rgba(255,255,255,.86)}
-.sub-bar{display:flex;align-items:center;gap:10px;padding-bottom:24px;margin-bottom:24px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.sub-bar{display:flex;flex-direction:column;gap:12px;padding-bottom:24px;margin-bottom:24px;border-bottom:1px solid var(--line)}
+.sub-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+/* #08 Interactive 5-Star Rating */
+.star-rating{display:inline-flex;align-items:center;gap:4px}
+.star-btn{
+  width:32px;
+  height:32px;
+  border-radius:50%;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  color:var(--star-off);
+  transition:transform .18s var(--ease-out),color .16s;
+}
+.star-btn:hover,.star-btn.lit{color:var(--star-on)}
+.star-btn.pop{animation:starPop .34s var(--ease-out)}
+@keyframes starPop{0%{transform:scale(1)}45%{transform:scale(1.32)}100%{transform:scale(1)}}
+.star-note{font-family:var(--font-ui);font-size:.8rem;font-weight:700;color:var(--sub);margin-left:6px}
+.sub-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+/* #22 Error Shake Input */
+.sub-input-wrap{flex:1;min-width:200px;position:relative}
 .sub-bar input{
-  flex:1;
-  min-width:180px;
-  height:42px;
-  border:0;
-  border-bottom:1.5px solid var(--line);
-  background:transparent;
+  width:100%;
+  height:44px;
+  border:1.5px solid var(--line);
+  border-radius:999px;
+  background:var(--surface);
   color:var(--ink);
   font:inherit;
   font-size:.9rem;
-  padding:0 4px;
+  padding:0 16px;
+  transition:border-color .18s,background .18s;
 }
 .sub-bar input::placeholder{color:var(--sub);opacity:1}
-.sub-bar input:focus{border-bottom-color:var(--mint);outline:none}
-.sub-bar button{
-  height:40px;
+.sub-bar input:focus{border-color:var(--mint);outline:none}
+.sub-bar input.is-error{border-color:var(--err);background:var(--err-bg)}
+.sub-bar input.shaking{animation:errShake .42s var(--ease-out)}
+@keyframes errShake{
+  0%,100%{transform:translateX(0)}
+  20%{transform:translateX(-7px)}
+  40%{transform:translateX(6px)}
+  60%{transform:translateX(-4px)}
+  80%{transform:translateX(3px)}
+}
+.sub-err{
+  font-family:var(--font-ui);
+  font-size:.78rem;
+  font-weight:600;
+  color:var(--err);
+  max-height:0;
+  opacity:0;
+  overflow:hidden;
+  margin-top:0;
+  transition:max-height .22s var(--ease-out),opacity .2s,margin-top .2s;
+}
+.sub-err.show{max-height:36px;opacity:1;margin-top:6px}
+/* #03 Multi-Stage Send Button + #13 Spinner */
+.send-btn{
+  position:relative;
+  height:44px;
+  min-width:142px;
   padding:0 20px;
   border-radius:999px;
   background:var(--mint);
   color:#fff;
   font-family:var(--font-ui);
-  font-size:.84rem;
+  font-size:.86rem;
   font-weight:700;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  overflow:hidden;
+  transition:background .22s var(--ease-out),transform .14s var(--ease-out);
 }
+.send-btn:hover{background:#15563E}
+.send-btn:active{transform:scale(.97)}
+.send-btn .ic-plane{transition:transform .42s var(--ease-out),opacity .3s}
+.send-btn.sending .ic-plane{transform:translate(18px,-16px) scale(.6);opacity:0}
+.send-btn .ic-spin{display:none;animation:kjSpin .75s linear infinite}
+.send-btn.sending .ic-spin{display:inline-block}
+@keyframes kjSpin{to{transform:rotate(360deg)}}
+.send-btn .ic-sent{display:none}
+.send-btn.sent{background:#15694B}
+.send-btn.sent .ic-plane,.send-btn.sent .ic-spin{display:none}
+.send-btn.sent .ic-sent{display:inline-block}
 .foot-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) 116px;gap:20px}
 .foot-cols h4{margin:0 0 10px;font-family:var(--font-ui);font-size:.84rem;color:var(--ink)}
 .foot-cols a{display:block;font-size:.84rem;color:var(--sub);padding:3px 0}
@@ -898,18 +1787,25 @@ h1,h2,h3,h4{text-wrap:balance}
   font-family:var(--font-ui);
   font-size:.84rem;
   font-weight:600;
-  padding:10px 18px;
-  border-radius:999px;
+  padding:11px 18px 13px;
+  border-radius:18px;
   box-shadow:0 14px 30px -10px rgba(0,0,0,.45);
   opacity:0;
   pointer-events:none;
-  white-space:nowrap;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
   max-width:calc(100vw - 32px);
   overflow:hidden;
-  text-overflow:ellipsis;
+  cursor:pointer;
   transition:opacity .16s var(--ease-in),transform .16s var(--ease-in);
 }
-.toast.on{opacity:1;transform:translateX(-50%) translateY(0);transition:opacity .22s var(--ease-out),transform .22s var(--ease-out)}
+.toast.on{opacity:1;pointer-events:auto;transform:translateX(-50%) translateY(0);transition:opacity .22s var(--ease-out),transform .22s var(--ease-out)}
+.toast-msg{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.toast-bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.16)}
+.toast-bar i{display:block;height:100%;width:100%;background:var(--butter);transform-origin:0 50%;transform:scaleX(0)}
+.toast.on .toast-bar i{animation:toastDrain 2.6s linear forwards}
+@keyframes toastDrain{from{transform:scaleX(1)}to{transform:scaleX(0)}}
 
 /* ---------- Reduced Motion ---------- */
 :root[data-motion="reduced"] *,
@@ -922,7 +1818,8 @@ h1,h2,h3,h4{text-wrap:balance}
 :root[data-motion="reduced"] .modal-box,
 :root[data-motion="reduced"] .toast,
 :root[data-motion="reduced"] .prod-inner,
-:root[data-motion="reduced"] .quote-stage{
+:root[data-motion="reduced"] .quote-stage,
+:root[data-motion="reduced"] .notif-pop{
   transform:none !important;
   transition:opacity .15s linear,background .15s linear,border-color .15s linear !important;
 }
@@ -932,7 +1829,7 @@ h1,h2,h3,h4{text-wrap:balance}
     animation-iteration-count:1 !important;
     scroll-behavior:auto !important;
   }
-  .modal-box,.toast,.prod-inner,.quote-stage{
+  .modal-box,.toast,.prod-inner,.quote-stage,.notif-pop{
     transform:none !important;
     transition:opacity .15s linear,background .15s linear,border-color .15s linear !important;
   }
@@ -946,6 +1843,7 @@ h1,h2,h3,h4{text-wrap:balance}
   .story-col.left,.story-col.right{text-align:center}
   .center-visual{margin-bottom:18px}
   .dual-banners{grid-template-columns:1fr}
+  .play-grid{grid-template-columns:1fr}
   .prod-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .box-wrap{grid-template-columns:1fr}
   .box-left{margin:0 0 -22px}
@@ -956,6 +1854,15 @@ h1,h2,h3,h4{text-wrap:balance}
 }
 @media (max-width:560px){
   .wrap{padding:0 16px}
+  .brand{font-size:1.12rem;gap:6px}
+  .brand img{width:28px;height:28px}
+  .head-right{gap:5px}
+  .dn-switch{width:48px;height:30px}
+  .dn-thumb{width:22px;height:22px}
+  :root[data-theme="dark"] .dn-thumb{transform:translateX(18px)}
+  .bell-btn{width:34px;height:34px}
+  .ctrl-btn{height:34px;padding:0 9px;font-size:.76rem}
+  .head-cta{height:34px;padding:0 11px;font-size:.75rem}
   .a11y-inner{padding:8px 14px;justify-content:center}
   .a11y-lbl{display:none}
   .hero{min-height:460px}
@@ -965,10 +1872,15 @@ h1,h2,h3,h4{text-wrap:balance}
   .stamp-circle{width:58px;height:58px;right:8px;top:4px}
   .promo-half{padding:24px 20px;border-radius:24px}
   .promo-char{height:110px}
+  .play-panel{padding:22px 18px;border-radius:24px}
+  .gauge-band{grid-template-columns:1fr;text-align:center}
+  .kpi-trend{align-self:center}
+  .inline-controls{grid-template-columns:1fr}
   .prod-grid{grid-template-columns:1fr}
   .box-left .phone-big{width:148px;height:240px}
   .box-left .char-side{height:126px;margin-left:-18px}
   .price-seal{width:64px;height:64px;left:4px;top:6px}
+  .send-btn{width:100%}
   .foot-cols{grid-template-columns:1fr}
   .mini-gal{grid-template-columns:repeat(4,54px)}
 }
@@ -984,12 +1896,37 @@ h1,h2,h3,h4{text-wrap:balance}
     <nav class="main-nav" aria-label="เมนูหลัก">
       <a href="#main" data-i18n="nav_home">หน้าแรก</a>
       <a href="#story" data-i18n="nav_why">ทำไมต้องเดิน</a>
+      <a href="#sandbox" data-i18n="nav_play">ลองวางแผน</a>
       <a href="#features" data-i18n="nav_parts">3 ส่วนหลัก</a>
       <a href="#steps" data-i18n="nav_steps">วิธีใช้ 3 ขั้น</a>
       <a href="credits.html" data-i18n="nav_credits">เครดิต</a>
     </nav>
     <div class="head-right">
-      <button type="button" class="ctrl-btn" id="themeBtn" aria-label="สลับโหมดมืดและสว่าง">🌙 <span data-i18n="theme_dark">โหมดมืด</span></button>
+      <button type="button" class="dn-switch" id="themeBtn" role="switch" aria-checked="false" aria-label="สลับโหมดกลางวันและกลางคืน" title="สลับโหมดสว่าง / โหมดมืด">
+        <span class="dn-sky" aria-hidden="true">
+          <span class="dn-cloud"></span>
+          <svg class="dn-stars" width="16" height="14" viewBox="0 0 16 14" fill="#F8E7A2"><circle cx="3" cy="4" r="1.2"/><circle cx="11" cy="2.5" r="1"/><circle cx="8" cy="9.5" r="1.3"/><circle cx="14" cy="8" r=".9"/></svg>
+        </span>
+        <span class="dn-thumb" aria-hidden="true">
+          <svg class="ic-sun" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          <svg class="ic-moon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </span>
+      </button>
+
+      <div class="notif-wrap">
+        <button type="button" class="bell-btn" id="bellBtn" aria-expanded="false" aria-controls="notifPop" aria-label="การแจ้งเตือนก๊วนบ้านสวน">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span class="bell-badge tnum" id="bellBadge">3</span>
+        </button>
+        <div class="notif-pop" id="notifPop" role="region" aria-label="อัปเดตล่าสุด">
+          <div class="notif-head">
+            <b data-i18n="notif_title">ความเคลื่อนไหวก๊วนบ้านสวน</b>
+            <button type="button" class="notif-mark" id="notifMarkAll" data-i18n="notif_read">อ่านทั้งหมด</button>
+          </div>
+          <ul class="notif-list" id="notifList"></ul>
+        </div>
+      </div>
+
       <button type="button" class="ctrl-btn" id="langBtn" aria-label="สลับภาษา">EN</button>
       <a class="head-cta" href="app.html#/step" data-i18n="try_app">เข้าใช้งานแอป →</a>
     </div>
@@ -1000,8 +1937,8 @@ h1,h2,h3,h4{text-wrap:balance}
       <div class="a11y-group">
         <span class="a11y-lbl" data-i18n="a11y_tools">เครื่องมือช่วยอ่าน:</span>
         <button type="button" class="ctrl-btn" id="sizeBtn" aria-label="ปรับขนาดตัวอักษร">ก <span id="sizeVal">ปกติ</span></button>
-        <button type="button" class="ctrl-btn" id="motionBtn" aria-label="เปิดหรือลดการเคลื่อนไหว">✨ <span id="motionVal">โมชั่นปกติ</span></button>
-        <button type="button" class="ctrl-btn" id="speakBtn" aria-label="ฟังเสียงอ่านหน้านี้">🔊 <span data-i18n="speak">ฟังเสียงอ่าน</span></button>
+        <button type="button" class="ctrl-btn" id="motionBtn" aria-label="เปิดหรือลดการเคลื่อนไหว"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v3M12 18v3M4.2 7.5l2.6 1.5M17.2 15l2.6 1.5M4.2 16.5l2.6-1.5M17.2 9l2.6-1.5"/><circle cx="12" cy="12" r="3"/></svg> <span id="motionVal">โมชั่นปกติ</span></button>
+        <button type="button" class="ctrl-btn" id="speakBtn" aria-label="ฟังเสียงอ่านหน้านี้"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg> <span data-i18n="speak">ฟังเสียงอ่าน</span></button>
       </div>
     </div>
   </div>
@@ -1120,6 +2057,181 @@ h1,h2,h3,h4{text-wrap:balance}
     </div>
   </section>
 
+  <!-- Section 3.5: Interactive Walk Planner & Baan Suan Live Dashboard -->
+  <section class="play-sec" id="sandbox">
+    <div class="wrap">
+      <h2 class="sec-script script" data-i18n="sb_h2">ทดลองวางแผนเดิน &amp; ดูสถิติก๊วนบ้านสวน</h2>
+      <p class="sec-lead" data-i18n="sb_lead">ลองเลื่อนตั้งเป้าหมายการเดินของคุณและดูผลลัพธ์ทันที พร้อมกราฟกิจกรรมจริงของก๊วนเพื่อนบ้าน (ข้อมูลตัวอย่าง)</p>
+
+      <div class="play-grid">
+        <!-- Left Panel: Interactive Planner -->
+        <div class="play-panel" id="plannerPanel">
+          <div class="panel-top">
+            <div>
+              <h3 data-i18n="pl_title">ตั้งเป้าเดินประจำสัปดาห์ของคุณ</h3>
+              <p class="panel-sub" data-i18n="pl_sub">ปรับเวลาและจำนวนวันตามความพร้อม มาตรวัดจะคำนวณให้อัตโนมัติ</p>
+            </div>
+          </div>
+
+          <div class="gauge-band">
+            <div class="gauge-wrap" aria-live="polite">
+              <svg class="gauge-svg" viewBox="0 0 180 112" aria-hidden="true">
+                <path class="gauge-arc-bg" d="M 20 96 A 70 70 0 0 1 160 96"/>
+                <path class="gauge-arc-fill" id="gaugeArc" d="M 20 96 A 70 70 0 0 1 160 96" stroke-dasharray="220" stroke-dashoffset="48"/>
+              </svg>
+              <div class="gauge-center">
+                <span class="gauge-score tnum" id="gaugeScore">78</span>
+                <span class="gauge-lbl" id="gaugeStatus">กำลังพอดีเลย</span>
+              </div>
+            </div>
+
+            <div class="kpi-stack">
+              <div class="kpi-row">
+                <span class="kpi-k" data-i18n="kpi_steps">ก้าวสะสมต่อสัปดาห์</span>
+                <span class="kpi-v tnum"><span id="kpiSteps">8,100</span><small data-i18n="unit_steps">ก้าว</small></span>
+              </div>
+              <div class="kpi-row">
+                <span class="kpi-k" data-i18n="kpi_mins">เวลาเดินรวม</span>
+                <span class="kpi-v tnum"><span id="kpiMins">75</span><small data-i18n="unit_min">นาที/สัปดาห์</small></span>
+              </div>
+              <span class="kpi-trend" id="kpiBadge">+18% ความสม่ำเสมอเมื่อเดินกับก๊วน</span>
+            </div>
+          </div>
+
+          <div class="panel-divider"></div>
+
+          <!-- #07 Range Slider -->
+          <div class="ctrl-block">
+            <div class="ctrl-head">
+              <label for="walkRange" data-i18n="sl_lbl">เวลาเดินต่อครั้ง</label>
+              <span class="ctrl-readout tnum" id="rangeReadout">15 นาที</span>
+            </div>
+            <div class="slider-shell" id="sliderShell">
+              <span class="slider-bubble tnum" id="sliderBubble">15 นาที</span>
+              <input class="kj-range" type="range" id="walkRange" min="5" max="45" step="5" value="15" aria-label="เวลาเดินต่อครั้ง (นาที)">
+              <div class="slider-scale tnum"><span>5</span><span>15</span><span>25</span><span>35</span><span>45</span></div>
+            </div>
+          </div>
+
+          <!-- #06 Number Stepper + #01 Spring Toggle -->
+          <div class="inline-controls">
+            <div class="stepper-box">
+              <span class="ctrl-title" data-i18n="st_days_lbl">จำนวนวันต่อสัปดาห์</span>
+              <div class="stepper-ctrl">
+                <button type="button" class="step-btn" id="daysMinus" aria-label="ลดจำนวนวัน">−</button>
+                <div class="step-val-wrap"><span class="step-val tnum" id="daysVal">5 วัน</span></div>
+                <button type="button" class="step-btn" id="daysPlus" aria-label="เพิ่มจำนวนวัน">+</button>
+              </div>
+            </div>
+
+            <div class="toggle-box">
+              <span class="ctrl-title" data-i18n="tg_club_lbl">เดินกับก๊วนเพื่อนบ้าน</span>
+              <div class="toggle-row">
+                <span class="toggle-status" id="clubToggleText">เปิดชวนก๊วน</span>
+                <button type="button" class="spring-toggle" id="clubToggle" role="switch" aria-checked="true" aria-label="เปิดหรือปิดการเดินกับก๊วนเพื่อนบ้าน">
+                  <span class="spring-thumb"></span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- #04 Animated SVG Checkbox Pre-Walk Checklist -->
+          <div class="chk-section">
+            <div class="chk-head">
+              <span class="ctrl-title" data-i18n="chk_title">เช็กลิสต์เตรียมพร้อมก่อนเดิน</span>
+              <span class="chk-count tnum" id="chkCount">1/3</span>
+            </div>
+            <div class="chk-list" role="group" aria-label="เช็กลิสต์ก่อนเดิน">
+              <button type="button" class="chk-item" role="checkbox" aria-checked="true" data-chk="0">
+                <span class="chk-box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+                <span class="chk-lbl" data-i18n="chk_1">สวมรองเท้าผ้าใบพื้นไม่ลื่นและสบายเท้า</span>
+              </button>
+              <button type="button" class="chk-item" role="checkbox" aria-checked="false" data-chk="1">
+                <span class="chk-box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+                <span class="chk-lbl" data-i18n="chk_2">จิบน้ำเปล่า 1 แก้วก่อนออกไปเดิน</span>
+              </button>
+              <button type="button" class="chk-item" role="checkbox" aria-checked="false" data-chk="2">
+                <span class="chk-box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+                <span class="chk-lbl" data-i18n="chk_3">หมุนข้อเท้าและยืดเหยียดเบาๆ 1 นาที</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- #11 Hold to Confirm + #21 Animated SVG Checkmark -->
+          <div class="hold-area">
+            <button type="button" class="hold-btn" id="holdConfirmBtn">
+              <span class="hold-fill" aria-hidden="true"></span>
+              <span class="hold-label">
+                <svg class="check-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12.5l2.8 2.8L16.5 9"/></svg>
+                <span id="holdBtnText" data-i18n="hold_cta">กดค้าง 1 วิ เพื่อยืนยันแผนเดินนี้</span>
+              </span>
+            </button>
+            <p class="hold-hint" id="holdHint" data-i18n="hold_hint">กดปุ่มค้างไว้สั้นๆ เพื่อป้องกันการกดพลาด (บันทึกในเครื่องนี้)</p>
+          </div>
+        </div>
+
+        <!-- Right Panel: Baan Suan Live Community Dashboard -->
+        <div class="play-panel" id="dashPanel">
+          <div class="live-row">
+            <span class="live-pill">
+              <span class="live-dot" aria-hidden="true"></span>
+              <span id="liveWalkersText">กำลังเดินเช้านี้ 3 คน</span>
+            </span>
+            <div class="avatar-stack" aria-label="สมาชิกก๊วนบ้านสวน">
+              <span class="av-item" tabindex="0"><img src="assets/character/head_happy.png" alt="ป้าแดง"><span class="av-tip" data-i18n="av_1">ป้าแดง · 18 นาที</span></span>
+              <span class="av-item" tabindex="0"><img src="assets/character/head_greet.png" alt="ลุงสมชาย"><span class="av-tip" data-i18n="av_2">ลุงสมชาย · 20 นาที</span></span>
+              <span class="av-item" tabindex="0"><img src="assets/character/head_cute.png" alt="ยายสมศรี"><span class="av-tip" data-i18n="av_3">ยายสมศรี · 15 นาที</span></span>
+              <span class="av-item" tabindex="0"><img src="assets/character/head_main.png" alt="ตาน้อย"><span class="av-tip" data-i18n="av_4">ตาน้อย · 12 นาที</span></span>
+              <span class="av-more tnum">+1</span>
+            </div>
+          </div>
+
+          <!-- #26 Interactive 7-Day Bar Chart -->
+          <div class="dash-block">
+            <div class="dash-head">
+              <h4 data-i18n="ch_title">สถิติการเดิน 7 วันล่าสุด</h4>
+              <span class="dash-readout tnum" id="barReadout">แตะหรือชี้แท่งเพื่อดูรายละเอียด</span>
+            </div>
+            <div class="bar-chart" id="barChart" role="list" aria-label="กราฟเวลาเดิน 7 วัน"></div>
+          </div>
+
+          <div class="panel-divider"></div>
+
+          <!-- #31 28-Day Activity Heatmap -->
+          <div class="dash-block">
+            <div class="dash-head">
+              <h4 data-i18n="hm_title">ตารางความสม่ำเสมอ 28 วัน</h4>
+              <span class="dash-readout tnum" id="hmReadout">22 / 28 วันที่เดินสม่ำเสมอ</span>
+            </div>
+            <div class="hm-grid" id="hmGrid" role="grid" aria-label="ความสม่ำเสมอ 28 วัน"></div>
+            <div class="hm-legend">
+              <span data-i18n="hm_less">พัก</span>
+              <span class="hm-sw" style="background:var(--hm-0)"></span>
+              <span class="hm-sw" style="background:var(--hm-1)"></span>
+              <span class="hm-sw" style="background:var(--hm-2)"></span>
+              <span class="hm-sw" style="background:var(--hm-3)"></span>
+              <span data-i18n="hm_more">ครบเป้า</span>
+            </div>
+          </div>
+
+          <div class="panel-divider"></div>
+
+          <!-- #32 Interactive Club Leaderboard -->
+          <div class="dash-block">
+            <div class="dash-head">
+              <h4 data-i18n="lb_title">อันดับก๊วนบ้านสวน</h4>
+              <div class="lb-switch" role="tablist">
+                <button type="button" class="lb-tab active" data-lb="week" data-i18n="lb_week">สัปดาห์นี้</button>
+                <button type="button" class="lb-tab" data-lb="month" data-i18n="lb_month">เดือนนี้</button>
+              </div>
+            </div>
+            <div class="lb-list" id="lbList"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Section 4: Sculpted 4-Column Showcase Cards -->
   <section class="products-sec" id="features">
     <div class="wrap">
@@ -1127,11 +2239,12 @@ h1,h2,h3,h4{text-wrap:balance}
       <p class="sec-lead" data-i18n="p_lead">แตะที่แต่ละการ์ดเพื่อเปิดป๊อปอัพทดลองเล่น หรือกดเข้าใช้งานแอปจริงได้ทันที</p>
 
       <div class="cat-tabs-wrap">
-        <div class="cat-tabs" role="tablist">
-          <button type="button" class="cat-tab active" data-cat="all" data-i18n="cat_all">ทั้งหมด (4)</button>
-          <button type="button" class="cat-tab" data-cat="body" data-i18n="cat_body">กาย · ก้าว</button>
-          <button type="button" class="cat-tab" data-cat="mind" data-i18n="cat_mind">ใจ · ตัวละคร</button>
-          <button type="button" class="cat-tab" data-cat="social" data-i18n="cat_social">สังคม · ก๊วน</button>
+        <div class="cat-tabs" id="catTabs" role="tablist">
+          <span class="cat-indicator" id="catIndicator" aria-hidden="true"></span>
+          <button type="button" class="cat-tab active" data-cat="all"><svg class="chip-chk" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="cat_all">ทั้งหมด (4)</span></button>
+          <button type="button" class="cat-tab" data-cat="body"><svg class="chip-chk" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="cat_body">กาย · ก้าว</span></button>
+          <button type="button" class="cat-tab" data-cat="mind"><svg class="chip-chk" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="cat_mind">ใจ · ตัวละคร</span></button>
+          <button type="button" class="cat-tab" data-cat="social"><svg class="chip-chk" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="cat_social">สังคม · ก๊วน</span></button>
         </div>
       </div>
 
@@ -1201,6 +2314,11 @@ h1,h2,h3,h4{text-wrap:balance}
           <div class="box-actions">
             <a class="box-cta" href="app.html#/step" data-i18n="open_real">เปิดแอปตัวเต็ม →</a>
             <button type="button" class="box-cta ghost" data-modal="walk" data-i18n="st_cta">ลองป๊อปอัพจับเวลาเดิน</button>
+            <button type="button" class="copy-btn" id="copyLinkBtn">
+              <svg class="ic-copy" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <svg class="ic-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              <span id="copyLinkText" data-i18n="copy_link">คัดลอกลิงก์ชวนเพื่อน</span>
+            </button>
           </div>
         </div>
       </div>
@@ -1211,25 +2329,40 @@ h1,h2,h3,h4{text-wrap:balance}
   <section class="team-sec" id="team">
     <div class="wrap">
       <h2 class="sec-script script" data-i18n="tm_h2">ก๊วนบ้านสวนของเรา</h2>
-      <p class="sec-lead" data-i18n="tm_lead">แตะที่สมาชิกแต่ละคนเพื่อส่งกำลังใจให้เพื่อนบ้านในก๊วน</p>
+      <p class="sec-lead" data-i18n="tm_lead">กดปุ่มส่งกำลังใจให้เพื่อนบ้านในก๊วนเพื่อชวนกันเดินทุกเช้า</p>
       <div class="team-grid">
-        <article class="member-card" data-cheer="ป้าแดง">
+        <article class="member-card">
           <div class="member-av"><img src="assets/character/head_happy.png" alt="ป้าแดง"></div>
           <h3 data-i18n="m1_h">ป้าแดง (66 ปี)</h3>
           <div class="member-role" data-i18n="m1_r">นักเดินประจำ · เลเวล 7</div>
           <p data-i18n="m1_p">เดินครบ 15 นาทีทุกเช้า พร้อมทำท่าทรงตัวจากคลิป 3D วันละ 4 ท่า</p>
+          <button type="button" class="cheer-btn" data-cheer="ป้าแดง" data-cheer-en="Auntie Daeng" data-count="14">
+            <svg class="cheer-heart" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            <span data-i18n="cheer_lbl">ส่งกำลังใจ</span>
+            <span class="cheer-num tnum">14</span>
+          </button>
         </article>
-        <article class="member-card" data-cheer="ลุงสมชาย">
+        <article class="member-card">
           <div class="member-av"><img src="assets/character/head_greet.png" alt="ลุงสมชาย"></div>
           <h3 data-i18n="m2_h">ลุงสมชาย (69 ปี)</h3>
           <div class="member-role" data-i18n="m2_r">หัวหน้าก๊วนบ้านสวน</div>
           <p data-i18n="m2_p">เดินสะสม 76 นาทีสัปดาห์นี้ ชอบชวนเพื่อนบ้านเดินรับแดดอ่อนตอน 7 โมง</p>
+          <button type="button" class="cheer-btn" data-cheer="ลุงสมชาย" data-cheer-en="Uncle Somchai" data-count="19">
+            <svg class="cheer-heart" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            <span data-i18n="cheer_lbl">ส่งกำลังใจ</span>
+            <span class="cheer-num tnum">19</span>
+          </button>
         </article>
-        <article class="member-card" data-cheer="ยายสมศรี">
+        <article class="member-card">
           <div class="member-av"><img src="assets/character/head_cute.png" alt="ยายสมศรี"></div>
           <h3 data-i18n="m3_h">ยายสมศรี (64 ปี)</h3>
           <div class="member-role" data-i18n="m3_r">สายฝึกทรงตัวและยืดเหยียด</div>
           <p data-i18n="m3_p">ปรับตัวอักษรใหญ่และเปิดเสียงอ่านทุกวัน ทำตามท่าลุก-นั่งเก้าอี้ได้คล่อง</p>
+          <button type="button" class="cheer-btn" data-cheer="ยายสมศรี" data-cheer-en="Grandma Somsri" data-count="11">
+            <svg class="cheer-heart" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            <span data-i18n="cheer_lbl">ส่งกำลังใจ</span>
+            <span class="cheer-num tnum">11</span>
+          </button>
         </article>
       </div>
     </div>
@@ -1262,9 +2395,29 @@ h1,h2,h3,h4{text-wrap:balance}
         <p data-i18n="foot_card">ต้นแบบระบบชวนผู้สูงอายุเดินและดูแลสุขภาพ 3 มิติ (กาย · ใจ · สังคม) · รางวัลนวัตกรแห่งจุฬาฯ 2570 · ไม่ใช่เครื่องมือแพทย์</p>
       </div>
       <div>
-        <form class="sub-bar" id="feedbackForm">
-          <input type="text" id="fbInput" placeholder="พิมพ์ข้อเสนอแนะถึงทีมก้าวรวมใจ..." aria-label="ข้อเสนอแนะ">
-          <button type="submit" data-i18n="send_fb">ส่งความคิดเห็น</button>
+        <form class="sub-bar" id="feedbackForm" novalidate>
+          <div class="sub-top">
+            <div class="star-rating" id="starRating" role="radiogroup" aria-label="ให้คะแนนความประทับใจ">
+              <button type="button" class="star-btn" data-star="1" aria-label="1 ดาว"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
+              <button type="button" class="star-btn" data-star="2" aria-label="2 ดาว"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
+              <button type="button" class="star-btn" data-star="3" aria-label="3 ดาว"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
+              <button type="button" class="star-btn" data-star="4" aria-label="4 ดาว"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
+              <button type="button" class="star-btn" data-star="5" aria-label="5 ดาว"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
+              <span class="star-note" id="starNote" data-i18n="star_prompt">ให้คะแนนหน้าเว็บนี้</span>
+            </div>
+          </div>
+          <div class="sub-row">
+            <div class="sub-input-wrap">
+              <input type="text" id="fbInput" placeholder="พิมพ์ข้อเสนอแนะถึงทีมก้าวรวมใจ..." aria-label="ข้อเสนอแนะ">
+              <div class="sub-err" id="fbErr" role="alert"></div>
+            </div>
+            <button type="submit" class="send-btn" id="sendFbBtn">
+              <svg class="ic-plane" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              <svg class="ic-spin" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>
+              <svg class="ic-sent" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              <span id="sendFbText" data-i18n="send_fb">ส่งความคิดเห็น</span>
+            </button>
+          </div>
         </form>
         <div class="foot-cols">
           <div>
@@ -1312,14 +2465,37 @@ h1,h2,h3,h4{text-wrap:balance}
   <div class="modal-box" id="modalBox"></div>
 </div>
 
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"><span class="toast-msg" id="toastMsg"></span><span class="toast-bar" aria-hidden="true"><i></i></span></div>
 
 <script>
 const I18N = {
   th: {
-    brand: 'ก้าวรวมใจ', nav_home: 'หน้าแรก', nav_why: 'ทำไมต้องเดิน', nav_parts: '3 ส่วนหลัก', nav_steps: 'วิธีใช้ 3 ขั้น', nav_credits: 'เครดิต',
+    brand: 'ก้าวรวมใจ', nav_home: 'หน้าแรก', nav_why: 'ทำไมต้องเดิน', nav_play: 'ลองวางแผน', nav_parts: '3 ส่วนหลัก', nav_steps: 'วิธีใช้ 3 ขั้น', nav_credits: 'เครดิต',
     theme_dark: 'โหมดมืด', theme_light: 'โหมดสว่าง', try_app: 'เข้าใช้งานแอป →', a11y_tools: 'เครื่องมือช่วยอ่าน:', speak: 'ฟังเสียงอ่าน', stop_speak: 'หยุดอ่าน',
     motion_on: 'โมชั่นปกติ', motion_off: 'ลดการเคลื่อนไหว', fab_walk: 'ลองเดินเลย', open_real: 'เปิดแอปตัวเต็ม →',
+    notif_title: 'ความเคลื่อนไหวก๊วนบ้านสวน', notif_read: 'อ่านทั้งหมด',
+    sb_h2: 'ทดลองวางแผนเดิน & ดูสถิติก๊วนบ้านสวน', sb_lead: 'ลองเลื่อนตั้งเป้าหมายการเดินของคุณและดูผลลัพธ์ทันที พร้อมกราฟกิจกรรมจริงของก๊วนเพื่อนบ้าน (ข้อมูลตัวอย่าง)',
+    pl_title: 'ตั้งเป้าเดินประจำสัปดาห์ของคุณ', pl_sub: 'ปรับเวลาและจำนวนวันตามความพร้อม มาตรวัดจะคำนวณให้อัตโนมัติ',
+    kpi_steps: 'ก้าวสะสมต่อสัปดาห์', unit_steps: 'ก้าว', kpi_mins: 'เวลาเดินรวม', unit_min: 'นาที/สัปดาห์',
+    sl_lbl: 'เวลาเดินต่อครั้ง', st_days_lbl: 'จำนวนวันต่อสัปดาห์', tg_club_lbl: 'เดินกับก๊วนเพื่อนบ้าน',
+    club_on: 'เปิดชวนก๊วน', club_off: 'เดินคนเดียว',
+    chk_title: 'เช็กลิสต์เตรียมพร้อมก่อนเดิน', chk_1: 'สวมรองเท้าผ้าใบพื้นไม่ลื่นและสบายเท้า', chk_2: 'จิบน้ำเปล่า 1 แก้วก่อนออกไปเดิน', chk_3: 'หมุนข้อเท้าและยืดเหยียดเบาๆ 1 นาที',
+    hold_cta: 'กดค้าง 1 วิ เพื่อยืนยันแผนเดินนี้', hold_hint: 'กดปุ่มค้างไว้สั้นๆ เพื่อป้องกันการกดพลาด (บันทึกในเครื่องนี้)', hold_done: 'บันทึกแผนเดินประจำสัปดาห์แล้ว!',
+    av_1: 'ป้าแดง · 18 นาที', av_2: 'ลุงสมชาย · 20 นาที', av_3: 'ยายสมศรี · 15 นาที', av_4: 'ตาน้อย · 12 นาที',
+    live_walkers: 'กำลังเดินเช้านี้ 3 คน',
+    ch_title: 'สถิติการเดิน 7 วันล่าสุด', ch_prompt: 'แตะหรือชี้แท่งเพื่อดูรายละเอียด',
+    hm_title: 'ตารางความสม่ำเสมอ 28 วัน', hm_summary: '22 / 28 วันที่เดินสม่ำเสมอ', hm_less: 'พัก', hm_more: 'ครบเป้า',
+    lb_title: 'อันดับก๊วนบ้านสวน', lb_week: 'สัปดาห์นี้', lb_month: 'เดือนนี้',
+    copy_link: 'คัดลอกลิงก์ชวนเพื่อน', copied_lbl: 'คัดลอกแล้ว!', cheer_lbl: 'ส่งกำลังใจ',
+    star_prompt: 'ให้คะแนนหน้าเว็บนี้', star_labels: ['ควรปรับปรุง', 'พอใช้ได้', 'ใช้งานง่ายดี', 'ชอบมากครับ', 'ยอดเยี่ยมเลย!'],
+    fb_err: 'กรุณาพิมพ์ข้อความหรือแตะให้คะแนนดาวก่อนส่งนะครับ', sending_lbl: 'กำลังส่ง...', sent_lbl: 'ส่งแล้ว!',
+    days_short: ['จ.', 'อ.', 'พ.', 'พฤ.', 'ศ.', 'ส.', 'อา.'],
+    days_full: ['วันจันทร์', 'วันอังคาร', 'วันพุธ', 'วันพฤหัสบดี', 'วันศุกร์', 'วันเสาร์', 'วันอาทิตย์'],
+    notifs: [
+      { txt: 'ป้าแดง เดินครบ 18 นาทีเช้านี้แล้ว (1,944 ก้าว)', time: '5 นาทีที่แล้ว', unread: true },
+      { txt: 'ลุงสมชาย นัดเดินรอบสวนหมู่บ้านพรุ่งนี้ 07:00 น.', time: '28 นาทีที่แล้ว', unread: true },
+      { txt: 'คลัง 32 ท่าบริหารแบบคลิป 3D + รูปภาพ พร้อมใช้งานแล้ว', time: 'วันนี้', unread: true },
+    ],
     hero_kicker: 'เดินจริง · ตัวละครโต · ชวนเพื่อนเดินเป็นก๊วน', hero_h1: 'ก้าวรวมใจ เพื่อสุขภาพผู้สูงอายุทุกวัน',
     hero_sub: 'ตัวหนีบนับก้าวและแอปดูแลสุขภาพเพื่อผู้สูงอายุ อ่านง่าย ปุ่มใหญ่',
     hero_cta_app: 'ลองใช้แอปเลย →', hero_cta_demo: '▶ ดูตัวอย่างป๊อปอัพ',
@@ -1343,7 +2519,7 @@ const I18N = {
     c4_h: 'คลังท่า 32 ท่า (3D + ภาพ)', c4_m: 'ครบ 6 หมวด · ดูฟรี', c4_b: 'ดูตัวอย่างท่าฝึก →',
     seal_s: 'ใช้งานทันที', seal_b: 'ฟรี 100%', st_k: 'เริ่มต้นดูแลสุขภาพง่ายแค่', st_h: '3 ขั้นตอน',
     st_1: 'เปิดแอปเช็กความพร้อมร่างกาย และดูแผนท่าประจำวัน', st_2: 'ออกไปเดิน 15 นาที หรือทำตามคลิปแอนิเมชัน 3D ครบ 32 ท่า', st_3: 'ดูตัวละครเติบโตทีละขั้น และส่งกำลังใจให้เพื่อนในก๊วน', st_cta: 'ลองป๊อปอัพจับเวลาเดิน',
-    tm_h2: 'ก๊วนบ้านสวนของเรา', tm_lead: 'แตะที่สมาชิกแต่ละคนเพื่อส่งกำลังใจให้เพื่อนบ้านในก๊วน',
+    tm_h2: 'ก๊วนบ้านสวนของเรา', tm_lead: 'กดปุ่มส่งกำลังใจให้เพื่อนบ้านในก๊วนเพื่อชวนกันเดินทุกเช้า',
     m1_h: 'ป้าแดง (66 ปี)', m1_r: 'นักเดินประจำ · เลเวล 7', m1_p: 'เดินครบ 15 นาทีทุกเช้า พร้อมทำท่าทรงตัวจากคลิป 3D วันละ 4 ท่า',
     m2_h: 'ลุงสมชาย (69 ปี)', m2_r: 'หัวหน้าก๊วนบ้านสวน', m2_p: 'เดินสะสม 76 นาทีสัปดาห์นี้ ชอบชวนเพื่อนบ้านเดินรับแดดอ่อนตอน 7 โมง',
     m3_h: 'ยายสมศรี (64 ปี)', m3_r: 'สายฝึกทรงตัวและยืดเหยียด', m3_p: 'ปรับตัวอักษรใหญ่และเปิดเสียงอ่านทุกวัน ทำตามท่าลุก-นั่งเก้าอี้ได้คล่อง',
@@ -1360,9 +2536,32 @@ const I18N = {
     speech: 'ก้าวรวมใจ เพื่อสุขภาพผู้สูงอายุทุกวัน เดินจริง ตัวละครโต ชวนเพื่อนเดินเป็นก๊วน พร้อมคลัง 32 ท่าบริหารแบบคลิป 3 มิติและรูปภาพขั้นตอน',
   },
   en: {
-    brand: 'Kaoruamjai', nav_home: 'Home', nav_why: 'Why Walk', nav_parts: '3 Pillars', nav_steps: '3 Steps', nav_credits: 'Credits',
+    brand: 'Kaoruamjai', nav_home: 'Home', nav_why: 'Why Walk', nav_play: 'Planner', nav_parts: '3 Pillars', nav_steps: '3 Steps', nav_credits: 'Credits',
     theme_dark: 'Dark', theme_light: 'Light', try_app: 'Open App →', a11y_tools: 'Reading Tools:', speak: 'Read Aloud', stop_speak: 'Stop',
     motion_on: 'Motion On', motion_off: 'Reduced Motion', fab_walk: 'Try Walk', open_real: 'Open Full App →',
+    notif_title: 'Baan Suan Club Alerts', notif_read: 'Mark all read',
+    sb_h2: 'Try Your Walk Plan & Live Club Stats', sb_lead: 'Adjust your daily walk goal for live readiness feedback and explore our sample neighborhood walking dashboard.',
+    pl_title: 'Personal Weekly Walk Planner', pl_sub: 'Tune minutes and days to see your readiness score update live.',
+    kpi_steps: 'Weekly Est. Steps', unit_steps: 'steps', kpi_mins: 'Weekly Walk Time', unit_min: 'min/wk',
+    sl_lbl: 'Minutes per walk', st_days_lbl: 'Days per week', tg_club_lbl: 'Walk with neighbors',
+    club_on: 'Club Invite On', club_off: 'Solo Walk',
+    chk_title: 'Pre-Walk Safety Checklist', chk_1: 'Wear comfortable non-slip walking shoes', chk_2: 'Sip a glass of water before stepping out', chk_3: 'Gentle 1-minute ankle & calf warm-up',
+    hold_cta: 'Hold 1s to Confirm Plan', hold_hint: 'Press and hold briefly to prevent accidental taps (saved locally).', hold_done: 'Weekly walking plan saved!',
+    av_1: 'Auntie Daeng · 18 min', av_2: 'Uncle Somchai · 20 min', av_3: 'Grandma Somsri · 15 min', av_4: 'Grandpa Noi · 12 min',
+    live_walkers: '3 neighbors walking now',
+    ch_title: 'Last 7 Days Walking Time', ch_prompt: 'Hover or tap any bar for exact details',
+    hm_title: '28-Day Consistency Map', hm_summary: '22 / 28 active walking days', hm_less: 'Rest', hm_more: 'Goal met',
+    lb_title: 'Baan Suan Leaderboard', lb_week: 'This Week', lb_month: 'This Month',
+    copy_link: 'Copy Invite Link', copied_lbl: 'Copied!', cheer_lbl: 'Cheer',
+    star_prompt: 'Rate this homepage', star_labels: ['Needs work', 'Fair', 'Helpful', 'Really like it', 'Excellent!'],
+    fb_err: 'Please type a message or choose a star rating before sending.', sending_lbl: 'Sending...', sent_lbl: 'Sent!',
+    days_short: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+    days_full: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+    notifs: [
+      { txt: 'Auntie Daeng finished an 18-min morning walk (1,944 steps)', time: '5 min ago', unread: true },
+      { txt: 'Uncle Somchai invited the club for a 7:00 AM park walk', time: '28 min ago', unread: true },
+      { txt: 'All 32 guided 3D + illustrated exercises are ready to explore', time: 'Today', unread: true },
+    ],
     hero_kicker: 'Real Steps · Growing 3D Buddy · Neighborhood Club', hero_h1: 'Kaoruamjai — Everyday Senior Wellness',
     hero_sub: 'Elder-friendly step clip & holistic health app designed for clarity and daily joy.',
     hero_cta_app: 'Try the App Now →', hero_cta_demo: '▶ Interactive Demo',
@@ -1418,12 +2617,16 @@ let cloudPhase = 0;
 let rafId = null;
 
 const toastEl = document.getElementById('toast');
+const toastMsgEl = document.getElementById('toastMsg');
 function showToast(msg) {
-  toastEl.textContent = msg;
+  toastMsgEl.textContent = msg;
+  toastEl.classList.remove('on');
+  void toastEl.offsetWidth;
   toastEl.classList.add('on');
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => toastEl.classList.remove('on'), 2200);
+  toastTimer = setTimeout(() => toastEl.classList.remove('on'), 2600);
 }
+toastEl.onclick = () => { clearTimeout(toastTimer); toastEl.classList.remove('on'); };
 
 function drawHeroMeadow(phase = 0) {
   const c = document.getElementById('heroCanvas');
@@ -1665,6 +2868,473 @@ function openModal(kind, triggerEl) {
 modalBackdrop.onclick = (e) => { if (e.target === modalBackdrop) closeModal(); };
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && modalBackdrop.classList.contains('open')) closeModal(); });
 
+const SPEAK_SVG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>';
+const STOP_SVG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>';
+
+/* ---------- Interactive Planner State (#07, #06, #01, #30, #25, #11) ---------- */
+const savedPlan = (() => { try { return JSON.parse(localStorage.getItem('kj_plan_v1') || 'null'); } catch { return null; } })();
+let planMins = savedPlan?.mins || 15;
+let planDays = savedPlan?.days || 5;
+let planClub = savedPlan?.club !== undefined ? !!savedPlan.club : true;
+let planConfirmed = false;
+let animStepsCurr = planMins * planDays * 108;
+let animMinsCurr = planMins * planDays;
+let kpiRaf = null;
+let holdTimer = null;
+let holdStart = 0;
+
+/* ---------- Notification State (#19) ---------- */
+let notifUnread = [true, true, true];
+function renderNotifs() {
+  const dict = I18N[lang];
+  const list = document.getElementById('notifList');
+  const badge = document.getElementById('bellBadge');
+  const count = notifUnread.filter(Boolean).length;
+  badge.textContent = String(count);
+  badge.classList.toggle('is-zero', count === 0);
+  list.innerHTML = dict.notifs.map((n, i) => `
+    <li>
+      <button type="button" class="notif-item ${notifUnread[i] ? 'unread' : ''}" data-ni="${i}">
+        <span class="notif-dot" aria-hidden="true"></span>
+        <span class="notif-txt">${n.txt}<span class="notif-time">${n.time}</span></span>
+      </button>
+    </li>`).join('');
+  list.querySelectorAll('[data-ni]').forEach((btn) => {
+    btn.onclick = () => {
+      notifUnread[Number(btn.dataset.ni)] = false;
+      renderNotifs();
+    };
+  });
+}
+
+const bellBtn = document.getElementById('bellBtn');
+const notifPop = document.getElementById('notifPop');
+bellBtn.onclick = (e) => {
+  e.stopPropagation();
+  const isOpen = notifPop.classList.toggle('open');
+  bellBtn.setAttribute('aria-expanded', String(isOpen));
+  bellBtn.classList.remove('ringing');
+  void bellBtn.offsetWidth;
+  bellBtn.classList.add('ringing');
+};
+document.getElementById('notifMarkAll').onclick = () => {
+  notifUnread = notifUnread.map(() => false);
+  renderNotifs();
+  showToast(lang === 'en' ? 'All alerts marked as read' : 'อ่านการแจ้งเตือนทั้งหมดแล้ว');
+};
+document.addEventListener('click', (e) => {
+  if (notifPop.classList.contains('open') && !e.target.closest('.notif-wrap')) {
+    notifPop.classList.remove('open');
+    bellBtn.setAttribute('aria-expanded', 'false');
+  }
+});
+
+/* ---------- Planner Calculation & Live Gauge + KPI Roll (#25, #30) ---------- */
+function animateKpi(targetSteps, targetMins) {
+  const sEl = document.getElementById('kpiSteps');
+  const mEl = document.getElementById('kpiMins');
+  if (kpiRaf) cancelAnimationFrame(kpiRaf);
+  if (reducedMotion) {
+    animStepsCurr = targetSteps;
+    animMinsCurr = targetMins;
+    sEl.textContent = targetSteps.toLocaleString();
+    mEl.textContent = String(targetMins);
+    return;
+  }
+  const s0 = animStepsCurr, m0 = animMinsCurr, t0 = performance.now(), dur = 340;
+  const step = (now) => {
+    const p = Math.min(1, (now - t0) / dur);
+    const e = 1 - Math.pow(1 - p, 3);
+    animStepsCurr = Math.round(s0 + (targetSteps - s0) * e);
+    animMinsCurr = Math.round(m0 + (targetMins - m0) * e);
+    sEl.textContent = animStepsCurr.toLocaleString();
+    mEl.textContent = String(animMinsCurr);
+    if (p < 1) kpiRaf = requestAnimationFrame(step);
+  };
+  kpiRaf = requestAnimationFrame(step);
+}
+
+function updatePlanner(resetConfirm = false) {
+  const isEn = lang === 'en';
+  const dict = I18N[lang];
+  const range = document.getElementById('walkRange');
+  const bubble = document.getElementById('sliderBubble');
+  const readout = document.getElementById('rangeReadout');
+  const pct = ((planMins - 5) / (45 - 5)) * 100;
+  range.value = String(planMins);
+  range.style.setProperty('--pct', `${pct}%`);
+  const minTxt = isEn ? `${planMins} min` : `${planMins} นาที`;
+  bubble.textContent = minTxt;
+  bubble.style.left = `calc(${pct}% + ${13 - pct * 0.26}px)`;
+  readout.textContent = minTxt;
+
+  document.getElementById('daysVal').textContent = isEn ? `${planDays} days` : `${planDays} วัน`;
+  document.getElementById('daysMinus').disabled = planDays <= 1;
+  document.getElementById('daysPlus').disabled = planDays >= 7;
+
+  const clubBtn = document.getElementById('clubToggle');
+  clubBtn.setAttribute('aria-checked', String(planClub));
+  document.getElementById('clubToggleText').textContent = planClub ? dict.club_on : dict.club_off;
+
+  const weeklyMins = planMins * planDays;
+  const weeklySteps = weeklyMins * 108;
+  const baseScore = Math.min(86, Math.round(24 + (weeklyMins / 150) * 66));
+  const score = Math.min(100, baseScore + (planClub ? 14 : 0));
+
+  const arc = document.getElementById('gaugeArc');
+  const arcLen = 220;
+  arc.style.strokeDashoffset = String(Math.round(arcLen * (1 - score / 100)));
+  arc.style.stroke = score < 50 ? '#C97A10' : score < 75 ? '#1A6572' : 'var(--mint)';
+  document.getElementById('gaugeScore').textContent = String(score);
+  const statusEl = document.getElementById('gaugeStatus');
+  if (score >= 85) statusEl.textContent = isEn ? 'Strong Habit!' : 'แข็งแรงเยี่ยมมาก';
+  else if (score >= 60) statusEl.textContent = isEn ? 'Great Rhythm' : 'กำลังพอดีเลย';
+  else statusEl.textContent = isEn ? 'Gentle Start' : 'เริ่มต้นเบาๆ ดีมาก';
+
+  document.getElementById('kpiBadge').textContent = planClub
+    ? (isEn ? '+18% consistency walking with neighbors' : '+18% ความสม่ำเสมอเมื่อเดินกับก๊วน')
+    : (isEn ? 'Solo pacing · Try inviting a neighbor' : 'เดินตามจังหวะตัวเอง · ชวนเพื่อนเพิ่มได้');
+
+  animateKpi(weeklySteps, weeklyMins);
+
+  if (resetConfirm && planConfirmed) {
+    planConfirmed = false;
+    const hBtn = document.getElementById('holdConfirmBtn');
+    hBtn.classList.remove('confirmed', 'holding');
+    document.getElementById('holdBtnText').textContent = dict.hold_cta;
+  } else if (planConfirmed) {
+    document.getElementById('holdBtnText').textContent = dict.hold_done;
+  }
+}
+
+const walkRange = document.getElementById('walkRange');
+const sliderShell = document.getElementById('sliderShell');
+walkRange.addEventListener('input', () => {
+  planMins = Number(walkRange.value);
+  updatePlanner(true);
+});
+walkRange.addEventListener('pointerdown', () => sliderShell.classList.add('dragging'));
+window.addEventListener('pointerup', () => sliderShell.classList.remove('dragging'));
+
+function stepDays(delta) {
+  const next = Math.max(1, Math.min(7, planDays + delta));
+  if (next === planDays) return;
+  const valEl = document.getElementById('daysVal');
+  if (!reducedMotion) {
+    valEl.classList.add(delta > 0 ? 'slide-up' : 'slide-down');
+    setTimeout(() => {
+      planDays = next;
+      updatePlanner(true);
+      valEl.classList.remove('slide-up', 'slide-down');
+    }, 110);
+  } else {
+    planDays = next;
+    updatePlanner(true);
+  }
+}
+document.getElementById('daysMinus').onclick = () => stepDays(-1);
+document.getElementById('daysPlus').onclick = () => stepDays(1);
+document.getElementById('clubToggle').onclick = () => {
+  planClub = !planClub;
+  updatePlanner(true);
+};
+
+/* ---------- #04 Animated SVG Checkbox Checklist ---------- */
+const chkItems = [...document.querySelectorAll('.chk-item')];
+function syncChkCount() {
+  const done = chkItems.filter((el) => el.getAttribute('aria-checked') === 'true').length;
+  const el = document.getElementById('chkCount');
+  if (el) el.textContent = `${done}/${chkItems.length}`;
+}
+chkItems.forEach((item) => {
+  item.onclick = () => {
+    const next = item.getAttribute('aria-checked') !== 'true';
+    item.setAttribute('aria-checked', String(next));
+    syncChkCount();
+    const done = chkItems.filter((el) => el.getAttribute('aria-checked') === 'true').length;
+    if (next && done === chkItems.length) {
+      showToast(lang === 'en' ? 'All 3 pre-walk checks ready! Have a safe walk.' : 'เตรียมพร้อมครบทั้ง 3 ข้อแล้ว ออกไปเดินอย่างปลอดภัยนะครับ!');
+    }
+  };
+});
+syncChkCount();
+
+/* ---------- #11 Hold to Confirm Button ---------- */
+const holdBtn = document.getElementById('holdConfirmBtn');
+function startHold(e) {
+  if (e.type === 'pointerdown' && e.button !== 0) return;
+  if (planConfirmed) return;
+  holdStart = Date.now();
+  holdBtn.classList.add('holding');
+  clearTimeout(holdTimer);
+  holdTimer = setTimeout(() => {
+    planConfirmed = true;
+    holdBtn.classList.remove('holding');
+    holdBtn.classList.add('confirmed');
+    document.getElementById('holdBtnText').textContent = I18N[lang].hold_done;
+    try { localStorage.setItem('kj_plan_v1', JSON.stringify({ mins: planMins, days: planDays, club: planClub })); } catch {}
+    showToast(lang === 'en'
+      ? `Saved goal: ${planMins} min × ${planDays} days/week!`
+      : `บันทึกเป้าเดิน ${planMins} นาที × ${planDays} วัน/สัปดาห์แล้ว!`);
+  }, reducedMotion ? 180 : 1150);
+}
+function cancelHold() {
+  if (planConfirmed) return;
+  clearTimeout(holdTimer);
+  const heldMs = Date.now() - holdStart;
+  if (holdBtn.classList.contains('holding')) {
+    holdBtn.classList.remove('holding');
+    if (heldMs > 80 && heldMs < 1100) {
+      showToast(lang === 'en' ? 'Keep holding for 1 second to confirm' : 'กดปุ่มค้างไว้ 1 วินาทีเพื่อยืนยันแผนครับ');
+    }
+  }
+}
+holdBtn.addEventListener('pointerdown', startHold);
+holdBtn.addEventListener('pointerup', cancelHold);
+holdBtn.addEventListener('pointerleave', cancelHold);
+holdBtn.addEventListener('pointercancel', cancelHold);
+holdBtn.addEventListener('keydown', (e) => {
+  if ((e.key === 'Enter' || e.key === ' ') && !e.repeat) { e.preventDefault(); startHold(e); }
+});
+holdBtn.addEventListener('keyup', (e) => {
+  if (e.key === 'Enter' || e.key === ' ') cancelHold();
+});
+
+/* ---------- #26 Bar Chart, #31 Heatmap, #32 Leaderboard ---------- */
+const BAR_DATA = [15, 18, 12, 20, 15, 10, 18];
+let activeBarIdx = 3;
+function renderBarChart() {
+  const dict = I18N[lang];
+  const isEn = lang === 'en';
+  const wrap = document.getElementById('barChart');
+  const maxVal = 24;
+  wrap.innerHTML = BAR_DATA.map((mins, i) => {
+    const pct = Math.round((mins / maxVal) * 100);
+    const met = mins >= 15;
+    return `
+      <button type="button" class="bar-col ${met ? 'goal-met' : ''} ${i === activeBarIdx ? 'is-active' : ''}" data-bi="${i}" role="listitem" aria-label="${dict.days_full[i]} ${mins}">
+        <span class="bar-val tnum">${mins}</span>
+        <span class="bar-track"><span class="bar-fill" style="--h:${pct}%"></span></span>
+        <span class="bar-day">${dict.days_short[i]}</span>
+      </button>`;
+  }).join('');
+  const setReadout = (idx) => {
+    activeBarIdx = idx;
+    const m = BAR_DATA[idx];
+    const st = (m * 108).toLocaleString();
+    document.getElementById('barReadout').textContent = isEn
+      ? `${dict.days_full[idx]} · ${m} min (${st} steps)`
+      : `${dict.days_full[idx]} · ${m} นาที (${st} ก้าว)`;
+    wrap.querySelectorAll('.bar-col').forEach((c, ci) => c.classList.toggle('is-active', ci === idx));
+  };
+  wrap.querySelectorAll('.bar-col').forEach((col) => {
+    const idx = Number(col.dataset.bi);
+    col.addEventListener('mouseenter', () => setReadout(idx));
+    col.addEventListener('click', () => setReadout(idx));
+  });
+  setReadout(activeBarIdx);
+}
+
+const HM_DATA = [2,3,2,0,3,2,1, 3,3,2,2,0,3,3, 2,1,3,3,2,0,3, 3,2,3,3,1,2,3];
+const HM_MINS = [0, 8, 14, 18];
+function renderHeatmap() {
+  const isEn = lang === 'en';
+  const grid = document.getElementById('hmGrid');
+  grid.innerHTML = HM_DATA.map((lv, i) => {
+    const dayNum = i + 1;
+    const mins = HM_MINS[lv];
+    const lbl = isEn
+      ? (mins ? `Day ${dayNum} · ${mins} min walked` : `Day ${dayNum} · Rest day`)
+      : (mins ? `วันที่ ${dayNum} · เดิน ${mins} นาที` : `วันที่ ${dayNum} · วันพักฟื้น`);
+    return `<button type="button" class="hm-cell" data-lv="${lv}" data-hlbl="${lbl}" aria-label="${lbl}"></button>`;
+  }).join('');
+  document.getElementById('hmReadout').textContent = I18N[lang].hm_summary;
+  grid.querySelectorAll('.hm-cell').forEach((cell) => {
+    const show = () => { document.getElementById('hmReadout').textContent = cell.dataset.hlbl; };
+    cell.addEventListener('mouseenter', show);
+    cell.addEventListener('focus', show);
+    cell.addEventListener('click', show);
+  });
+}
+
+let lbMode = 'week';
+const LB_DATA = {
+  week: [
+    { img: 'assets/character/head_greet.png', th: 'ลุงสมชาย', en: 'Uncle Somchai', mins: 76, max: 85 },
+    { img: 'assets/character/head_happy.png', th: 'ป้าแดง', en: 'Auntie Daeng', mins: 68, max: 85 },
+    { img: 'assets/character/head_cute.png', th: 'ยายสมศรี', en: 'Grandma Somsri', mins: 54, max: 85 },
+  ],
+  month: [
+    { img: 'assets/character/head_happy.png', th: 'ป้าแดง', en: 'Auntie Daeng', mins: 312, max: 340 },
+    { img: 'assets/character/head_greet.png', th: 'ลุงสมชาย', en: 'Uncle Somchai', mins: 295, max: 340 },
+    { img: 'assets/character/head_cute.png', th: 'ยายสมศรี', en: 'Grandma Somsri', mins: 248, max: 340 },
+  ],
+};
+function renderLeaderboard() {
+  const isEn = lang === 'en';
+  const list = document.getElementById('lbList');
+  list.innerHTML = LB_DATA[lbMode].map((row, idx) => {
+    const pct = Math.round((row.mins / row.max) * 100);
+    return `
+      <div class="lb-row">
+        <span class="lb-rank r${idx + 1} tnum">${idx + 1}</span>
+        <img class="lb-av" src="${row.img}" alt="">
+        <div class="lb-mid">
+          <div class="lb-name">${isEn ? row.en : row.th}</div>
+          <div class="lb-bar-bg"><div class="lb-bar-fill" style="--w:${pct}%"></div></div>
+        </div>
+        <span class="lb-pts tnum">${row.mins} ${isEn ? 'min' : 'นาที'}</span>
+      </div>`;
+  }).join('');
+}
+document.querySelectorAll('.lb-tab').forEach((btn) => {
+  btn.onclick = () => {
+    lbMode = btn.dataset.lb;
+    document.querySelectorAll('.lb-tab').forEach((b) => b.classList.toggle('active', b === btn));
+    renderLeaderboard();
+  };
+});
+
+/* ---------- #05 Sliding Tabs Indicator ---------- */
+let catGlideTimer = null;
+function positionCatIndicator(animate = false) {
+  const tabs = document.getElementById('catTabs');
+  const ind = document.getElementById('catIndicator');
+  const active = tabs?.querySelector('.cat-tab.active');
+  if (!tabs || !ind || !active) return;
+  const first = tabs.querySelector('.cat-tab');
+  const wrapped = tabs.scrollHeight > first.offsetHeight + 18;
+  tabs.classList.toggle('is-wrapped', wrapped);
+  if (wrapped) return;
+  if (animate && !reducedMotion) {
+    tabs.classList.add('gliding');
+    clearTimeout(catGlideTimer);
+    catGlideTimer = setTimeout(() => tabs.classList.remove('gliding'), 330);
+  }
+  ind.style.width = `${active.offsetWidth}px`;
+  ind.style.transform = `translateX(${active.offsetLeft}px)`;
+}
+
+/* ---------- #09 Copy to Clipboard Button ---------- */
+let copyTimer = null;
+document.getElementById('copyLinkBtn').onclick = () => {
+  const url = 'https://phaskrsaysen3-eng.github.io/kaoruamjai-02-beta/';
+  const finish = () => {
+    const btn = document.getElementById('copyLinkBtn');
+    const txt = document.getElementById('copyLinkText');
+    btn.classList.add('copied');
+    txt.textContent = I18N[lang].copied_lbl;
+    showToast(lang === 'en' ? 'Invite link copied to clipboard!' : 'คัดลอกลิงก์ชวนเพื่อนเดินเรียบร้อยแล้ว!');
+    clearTimeout(copyTimer);
+    copyTimer = setTimeout(() => {
+      btn.classList.remove('copied');
+      txt.textContent = I18N[lang].copy_link;
+    }, 2200);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(url).then(finish).catch(finish);
+  } else {
+    finish();
+  }
+};
+
+/* ---------- #02 Like Burst Cheer Buttons ---------- */
+const BURST_COLORS = ['#1D6F51', '#F3D062', '#D95338', '#1A6572', '#47B084'];
+document.querySelectorAll('.cheer-btn').forEach((btn) => {
+  btn.onclick = () => {
+    const next = Number(btn.dataset.count || 0) + 1;
+    btn.dataset.count = String(next);
+    btn.querySelector('.cheer-num').textContent = String(next);
+    btn.classList.add('liked');
+    btn.classList.remove('bursting');
+    void btn.offsetWidth;
+    btn.classList.add('bursting');
+    const heartPath = btn.querySelector('.cheer-heart path');
+    if (heartPath) heartPath.setAttribute('fill', 'currentColor');
+
+    if (!reducedMotion) {
+      for (let i = 0; i < 10; i++) {
+        const dot = document.createElement('span');
+        dot.className = 'burst-dot';
+        const ang = (Math.PI * 2 * i) / 10 + (Math.random() * 0.25 - 0.12);
+        const dist = 24 + Math.random() * 18;
+        dot.style.setProperty('--bx', `${Math.round(Math.cos(ang) * dist)}px`);
+        dot.style.setProperty('--by', `${Math.round(Math.sin(ang) * dist)}px`);
+        dot.style.background = BURST_COLORS[i % BURST_COLORS.length];
+        btn.appendChild(dot);
+        setTimeout(() => dot.remove(), 620);
+      }
+    }
+    const who = lang === 'en' ? (btn.dataset.cheerEn || btn.dataset.cheer) : btn.dataset.cheer;
+    showToast(lang === 'en' ? `Sent a warm walking cheer to ${who}!` : `ส่งกำลังใจให้${who}แล้ว!`);
+  };
+});
+
+/* ---------- #08 Star Rating + #22 Error Shake + #03 Multi-Stage Send ---------- */
+let starVal = 0;
+const starBtns = [...document.querySelectorAll('.star-btn')];
+function paintStars(hoverVal = 0) {
+  const active = hoverVal || starVal;
+  starBtns.forEach((b, i) => b.classList.toggle('lit', i < active));
+  const note = document.getElementById('starNote');
+  note.textContent = active ? I18N[lang].star_labels[active - 1] : I18N[lang].star_prompt;
+}
+starBtns.forEach((btn) => {
+  const val = Number(btn.dataset.star);
+  btn.addEventListener('mouseenter', () => paintStars(val));
+  btn.addEventListener('mouseleave', () => paintStars(0));
+  btn.onclick = () => {
+    starVal = val;
+    btn.classList.remove('pop');
+    void btn.offsetWidth;
+    btn.classList.add('pop');
+    paintStars(0);
+    document.getElementById('fbInput').classList.remove('is-error');
+    document.getElementById('fbErr').classList.remove('show');
+  };
+});
+
+const fbInput = document.getElementById('fbInput');
+const fbErr = document.getElementById('fbErr');
+const sendFbBtn = document.getElementById('sendFbBtn');
+const sendFbText = document.getElementById('sendFbText');
+let sendBusy = false;
+
+fbInput.addEventListener('input', () => {
+  fbInput.classList.remove('is-error');
+  fbErr.classList.remove('show');
+});
+
+document.getElementById('feedbackForm').onsubmit = (e) => {
+  e.preventDefault();
+  if (sendBusy) return;
+  if (!fbInput.value.trim() && starVal === 0) {
+    fbInput.classList.add('is-error');
+    fbInput.classList.remove('shaking');
+    void fbInput.offsetWidth;
+    fbInput.classList.add('shaking');
+    fbErr.textContent = I18N[lang].fb_err;
+    fbErr.classList.add('show');
+    fbInput.focus();
+    return;
+  }
+  sendBusy = true;
+  sendFbBtn.classList.add('sending');
+  sendFbText.textContent = I18N[lang].sending_lbl;
+  setTimeout(() => {
+    sendFbBtn.classList.remove('sending');
+    sendFbBtn.classList.add('sent');
+    sendFbText.textContent = I18N[lang].sent_lbl;
+    fbInput.value = '';
+    showToast(I18N[lang].fb_ok);
+    setTimeout(() => {
+      sendFbBtn.classList.remove('sent');
+      sendFbText.textContent = I18N[lang].send_fb;
+      sendBusy = false;
+    }, 2400);
+  }, reducedMotion ? 120 : 560);
+};
+
 function applyAll() {
   const dict = I18N[lang];
   document.documentElement.lang = lang;
@@ -1684,8 +3354,7 @@ function applyAll() {
   });
 
   const themeBtn = document.getElementById('themeBtn');
-  themeBtn.innerHTML = theme === 'dark' ? `☀️ <span>${dict.theme_light}</span>` : `🌙 <span>${dict.theme_dark}</span>`;
-  themeBtn.classList.toggle('on', theme === 'dark');
+  themeBtn.setAttribute('aria-checked', String(theme === 'dark'));
 
   document.getElementById('langBtn').textContent = lang === 'th' ? 'EN' : 'ไทย';
   document.getElementById('sizeVal').textContent = dict.sizes[sizeIdx];
@@ -1693,11 +3362,19 @@ function applyAll() {
   document.getElementById('motionVal').textContent = reducedMotion ? dict.motion_off : dict.motion_on;
   document.getElementById('motionBtn').classList.toggle('on', reducedMotion);
   document.getElementById('fbInput').placeholder = dict.fb_ph;
-  document.getElementById('speakBtn').innerHTML = speaking ? `⏹ <span>${dict.stop_speak}</span>` : `🔊 <span>${dict.speak}</span>`;
+  document.getElementById('liveWalkersText').textContent = dict.live_walkers;
+  document.getElementById('speakBtn').innerHTML = speaking ? `${STOP_SVG} <span>${dict.stop_speak}</span>` : `${SPEAK_SVG} <span>${dict.speak}</span>`;
   document.getElementById('speakBtn').classList.toggle('on', speaking);
 
+  renderNotifs();
+  updatePlanner(false);
+  renderBarChart();
+  renderHeatmap();
+  renderLeaderboard();
+  paintStars(0);
   renderQuote(false);
   syncMeadowLoop();
+  requestAnimationFrame(positionCatIndicator);
 }
 
 function renderQuote(animate = true) {
@@ -1719,7 +3396,7 @@ document.getElementById('themeBtn').onclick = () => {
   theme = theme === 'dark' ? 'light' : 'dark';
   localStorage.setItem('kj_theme', theme);
   applyAll();
-  showToast(theme === 'dark' ? (lang === 'en' ? 'Dark mode enabled' : 'เปิดโหมดมืดสบายตาแล้ว') : (lang === 'en' ? 'Light mode enabled' : 'เปลี่ยนเป็นโหมดสว่างแล้ว'));
+  showToast(theme === 'dark' ? (lang === 'en' ? 'Dark mode enabled' : 'เปิดโหมดกลางคืนสบายตาแล้ว') : (lang === 'en' ? 'Day mode enabled' : 'เปลี่ยนเป็นโหมดกลางวันแล้ว'));
 };
 document.getElementById('langBtn').onclick = () => {
   lang = lang === 'th' ? 'en' : 'th';
@@ -1764,13 +3441,11 @@ document.querySelectorAll('[data-modal]').forEach((el) => {
     openModal(el.dataset.modal, el);
   };
 });
-document.querySelectorAll('[data-cheer]').forEach((el) => {
-  el.onclick = () => showToast(lang === 'en' ? `Sent a walking cheer to ${el.dataset.cheer}!` : `ส่งกำลังใจให้${el.dataset.cheer}แล้ว!`);
-});
 document.querySelectorAll('.cat-tab').forEach((btn) => {
   btn.onclick = () => {
     document.querySelectorAll('.cat-tab').forEach((b) => b.classList.remove('active'));
     btn.classList.add('active');
+    positionCatIndicator(true);
     const cat = btn.dataset.cat;
     document.querySelectorAll('.prod-card').forEach((c) => {
       c.classList.toggle('is-hidden', !(cat === 'all' || c.dataset.c === cat));
@@ -1780,13 +3455,13 @@ document.querySelectorAll('.cat-tab').forEach((btn) => {
 document.querySelectorAll('.qdot').forEach((dot) => {
   dot.onclick = () => { quoteIdx = Number(dot.dataset.q); renderQuote(true); };
 });
-document.getElementById('feedbackForm').onsubmit = (e) => {
-  e.preventDefault();
-  const inp = document.getElementById('fbInput');
-  if (!inp.value.trim()) return;
-  inp.value = '';
-  showToast(I18N[lang].fb_ok);
-};
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && notifPop.classList.contains('open')) {
+    notifPop.classList.remove('open');
+    bellBtn.setAttribute('aria-expanded', 'false');
+    bellBtn.focus();
+  }
+});
 
 const backTop = document.getElementById('backTop');
 const header = document.getElementById('siteHeader');
@@ -1807,7 +3482,7 @@ if ('IntersectionObserver' in window) {
   }).observe(document.getElementById('heroSec'));
 }
 document.addEventListener('visibilitychange', syncMeadowLoop);
-window.addEventListener('resize', () => drawHeroMeadow(cloudPhase));
+window.addEventListener('resize', () => { drawHeroMeadow(cloudPhase); positionCatIndicator(); });
 
 applyAll();
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
