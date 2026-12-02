@@ -156,27 +156,84 @@ h1,h2,h3,h4{text-wrap:balance}
 }
 .brand img{width:32px;height:32px;flex-shrink:0;transition:transform .28s var(--ease-out)}
 .brand:hover img{transform:rotate(-8deg) scale(1.06)}
-.main-nav{display:flex;align-items:center;gap:4px;font-family:var(--font-ui)}
-.main-nav a{
+/* 3-Line Hamburger Dropdown Menu (Desktop + Mobile) */
+.nav-menu-wrap{position:relative;flex-shrink:0}
+.nav-menu-btn{
+  width:42px;
+  height:42px;
+  border-radius:12px;
+  border:1.5px solid var(--line);
+  background:var(--surface);
+  color:var(--ink);
   display:inline-flex;
   align-items:center;
-  min-height:44px;
-  padding:0 14px;
+  justify-content:center;
+  transition:background .16s var(--ease-out),border-color .16s,color .16s,transform .12s var(--ease-out);
+}
+.nav-menu-btn:hover,.nav-menu-btn[aria-expanded="true"]{
+  background:var(--mint-soft);
+  border-color:var(--mint);
+  color:var(--mint-d);
+}
+.nav-menu-btn:active{transform:scale(.95)}
+.nav-menu-btn .ic-x{display:none}
+.nav-menu-btn[aria-expanded="true"] .ic-bars{display:none}
+.nav-menu-btn[aria-expanded="true"] .ic-x{display:block}
+.main-nav{
+  position:absolute;
+  top:calc(100% + 10px);
+  right:0;
+  width:min(280px, calc(100vw - 24px));
+  background:var(--surface);
+  border:1.5px solid var(--line);
+  border-radius:20px;
+  box-shadow:var(--shadow-lg);
+  padding:10px;
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+  font-family:var(--font-ui);
+  z-index:65;
+  opacity:0;
+  transform:translateY(-10px) scale(.97);
+  pointer-events:none;
+  transition:opacity .18s var(--ease-in),transform .18s var(--ease-in);
+}
+.main-nav.open{
+  opacity:1;
+  transform:translateY(0) scale(1);
+  pointer-events:auto;
+  transition:opacity .22s var(--ease-out),transform .26s var(--ease-out);
+}
+.main-nav a{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  min-height:46px;
+  padding:0 15px;
   border-radius:12px;
   border:1.5px solid transparent;
-  font-size:.94rem;
+  font-size:.98rem;
   font-weight:600;
   color:var(--sub);
   white-space:nowrap;
   transition:background .16s var(--ease-out),color .16s var(--ease-out),border-color .16s var(--ease-out);
 }
+.main-nav a::after{
+  content:"→";
+  font-size:.88rem;
+  opacity:.45;
+  transition:transform .16s var(--ease-out),opacity .16s;
+}
 .main-nav a:hover{background:var(--surface-2);color:var(--ink)}
+.main-nav a:hover::after{opacity:1;transform:translateX(3px)}
 .main-nav a.is-active{
   background:var(--mint-soft);
   color:var(--mint-d);
   border-color:#B2DBC9;
   font-weight:700;
 }
+.main-nav a.is-active::after{opacity:1;color:var(--mint-d)}
 :root[data-theme="dark"] .main-nav a.is-active{border-color:#2D6952}
 section[id]{scroll-margin-top:116px}
 .head-right{display:flex;align-items:center;gap:6px;flex-shrink:0}
@@ -1869,7 +1926,8 @@ section[id]{scroll-margin-top:116px}
 :root[data-motion="reduced"] .toast,
 :root[data-motion="reduced"] .prod-inner,
 :root[data-motion="reduced"] .quote-stage,
-:root[data-motion="reduced"] .notif-pop{
+:root[data-motion="reduced"] .notif-pop,
+:root[data-motion="reduced"] .main-nav{
   transform:none !important;
   transition:opacity .15s linear,background .15s linear,border-color .15s linear !important;
 }
@@ -1879,7 +1937,7 @@ section[id]{scroll-margin-top:116px}
     animation-iteration-count:1 !important;
     scroll-behavior:auto !important;
   }
-  .modal-box,.toast,.prod-inner,.quote-stage,.notif-pop{
+  .modal-box,.toast,.prod-inner,.quote-stage,.notif-pop,.main-nav{
     transform:none !important;
     transition:opacity .15s linear,background .15s linear,border-color .15s linear !important;
   }
@@ -1887,7 +1945,6 @@ section[id]{scroll-margin-top:116px}
 
 /* ---------- Mobile Zero-Overflow Breakpoints ---------- */
 @media (max-width:960px){
-  .main-nav{display:none}
   .story-grid{grid-template-columns:1fr;gap:24px}
   .story-col{padding-top:0;gap:20px}
   .story-col.left,.story-col.right{text-align:center}
@@ -1903,16 +1960,19 @@ section[id]{scroll-margin-top:116px}
   .foot-cols{grid-template-columns:1fr 1fr}
 }
 @media (max-width:560px){
-  .wrap{padding:0 16px}
-  .brand{font-size:1.12rem;gap:6px}
-  .brand img{width:28px;height:28px}
-  .head-right{gap:5px}
-  .dn-switch{width:48px;height:30px}
+  .wrap{padding:0 14px}
+  .brand{font-size:1.05rem;gap:6px}
+  .brand img{width:26px;height:26px}
+  .head-right{gap:4px}
+  .dn-switch{width:44px;height:28px;padding:2px}
   .dn-thumb{width:22px;height:22px}
-  :root[data-theme="dark"] .dn-thumb{transform:translateX(18px)}
-  .bell-btn{width:34px;height:34px}
-  .ctrl-btn{height:34px;padding:0 9px;font-size:.76rem}
-  .head-cta{height:34px;padding:0 11px;font-size:.75rem}
+  :root[data-theme="dark"] .dn-thumb{transform:translateX(16px)}
+  .bell-btn{width:32px;height:32px}
+  .ctrl-btn{height:32px;padding:0 8px;font-size:.74rem}
+  .head-cta{height:32px;padding:0 10px;font-size:.73rem}
+  .nav-menu-btn{width:36px;height:36px;border-radius:10px}
+  .main-nav{position:fixed;top:64px;left:12px;right:12px;width:auto}
+  .main-nav a{min-height:48px;font-size:1.02rem}
   .a11y-inner{padding:8px 14px;justify-content:center}
   .a11y-lbl{display:none}
   .hero{min-height:460px}
@@ -1943,13 +2003,6 @@ section[id]{scroll-margin-top:116px}
 <header class="site-header" id="siteHeader">
   <div class="wrap head-inner">
     <a class="brand script" href="./"><img src="assets/logo.svg" alt="" width="32" height="32"><span data-i18n="brand">ก้าวรวมใจ</span></a>
-    <nav class="main-nav" aria-label="เมนูหลัก">
-      <a class="is-active" href="#heroSec" data-nav="heroSec" data-i18n="nav_home">หน้าแรก</a>
-      <a href="#story" data-nav="story" data-i18n="nav_why">ทำไมต้องเดิน</a>
-      <a href="#features" data-nav="features" data-i18n="nav_parts">3 ส่วนหลัก</a>
-      <a href="#steps" data-nav="steps" data-i18n="nav_steps">วิธีใช้ 3 ขั้น</a>
-      <a href="credits.html" data-i18n="nav_credits">เครดิต</a>
-    </nav>
     <div class="head-right">
       <button type="button" class="dn-switch" id="themeBtn" role="switch" aria-checked="false" aria-label="สลับโหมดกลางวันและกลางคืน" title="สลับโหมดสว่าง / โหมดมืด">
         <span class="dn-sky" aria-hidden="true">
@@ -1978,6 +2031,20 @@ section[id]{scroll-margin-top:116px}
 
       <button type="button" class="ctrl-btn" id="langBtn" aria-label="สลับภาษา">EN</button>
       <a class="head-cta" href="app.html#/step" data-i18n="try_app">เข้าใช้งานแอป →</a>
+
+      <div class="nav-menu-wrap">
+        <button type="button" class="nav-menu-btn" id="navMenuBtn" aria-expanded="false" aria-controls="mainNav" aria-label="เปิดเมนูนำทาง">
+          <svg class="ic-bars" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+          <svg class="ic-x" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+        </button>
+        <nav class="main-nav" id="mainNav" aria-label="เมนูหลัก">
+          <a class="is-active" href="#heroSec" data-nav="heroSec" data-i18n="nav_home">หน้าแรก</a>
+          <a href="#story" data-nav="story" data-i18n="nav_why">ทำไมต้องเดิน</a>
+          <a href="#features" data-nav="features" data-i18n="nav_parts">3 ส่วนหลัก</a>
+          <a href="#steps" data-nav="steps" data-i18n="nav_steps">วิธีใช้ 3 ขั้น</a>
+          <a href="credits.html" data-i18n="nav_credits">เครดิต</a>
+        </nav>
+      </div>
     </div>
   </div>
 
@@ -3053,6 +3120,36 @@ document.addEventListener('keydown', (e) => {
     bellBtn.focus();
   }
 });
+
+/* ---------- 3-Line Hamburger Dropdown Menu ---------- */
+const navMenuBtn = document.getElementById('navMenuBtn');
+const mainNavEl = document.getElementById('mainNav');
+function setNavMenu(open) {
+  if (!navMenuBtn || !mainNavEl) return;
+  mainNavEl.classList.toggle('open', open);
+  navMenuBtn.setAttribute('aria-expanded', String(open));
+}
+if (navMenuBtn && mainNavEl) {
+  navMenuBtn.onclick = (e) => {
+    e.stopPropagation();
+    const next = !mainNavEl.classList.contains('open');
+    if (next && notifPop.classList.contains('open')) {
+      notifPop.classList.remove('open');
+      bellBtn.setAttribute('aria-expanded', 'false');
+    }
+    setNavMenu(next);
+  };
+  mainNavEl.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setNavMenu(false)));
+  document.addEventListener('click', (e) => {
+    if (mainNavEl.classList.contains('open') && !e.target.closest('.nav-menu-wrap')) setNavMenu(false);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && mainNavEl.classList.contains('open')) {
+      setNavMenu(false);
+      navMenuBtn.focus();
+    }
+  });
+}
 
 const backTop = document.getElementById('backTop');
 const header = document.getElementById('siteHeader');
