@@ -129,73 +129,152 @@ h1,h2,h3,h4{text-wrap:balance}
 .skip{position:absolute;left:12px;top:-80px;z-index:99;background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-weight:700}
 .skip:focus{top:12px}
 
-/* ---------- Header + Scroll Progress ---------- */
+/* ---------- Clean High-Contrast Top Navigation Bar (No Glassmorphism) ---------- */
 .site-header{
   position:sticky;
   top:0;
   z-index:40;
-  background:var(--header-bg);
-  backdrop-filter:blur(14px);
-  -webkit-backdrop-filter:blur(14px);
-  border-bottom:1px solid var(--line);
-  transition:box-shadow .24s var(--ease-out),background .24s var(--ease-out);
+  background:var(--surface);
+  border-bottom:1.5px solid var(--line);
+  transition:box-shadow .22s var(--ease-out),background .22s var(--ease-out);
 }
-.site-header.scrolled{box-shadow:0 10px 28px -16px rgba(16,32,24,.24)}
-.scroll-prog{position:absolute;left:0;right:0;bottom:-1px;height:3px;pointer-events:none}
+.site-header.scrolled{box-shadow:0 10px 26px -18px rgba(16,32,24,.28)}
+section[id]{scroll-margin-top:114px}
+.scroll-prog{position:absolute;left:0;right:0;bottom:-1.5px;height:3px;pointer-events:none}
 .scroll-prog i{display:block;height:100%;width:100%;background:var(--mint);transform-origin:0 50%;transform:scaleX(0);transition:transform .08s linear}
-.head-inner{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:66px}
+.head-inner{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  min-height:74px;
+}
 .brand{
   display:inline-flex;
   align-items:center;
-  gap:9px;
-  font-size:1.34rem;
+  gap:10px;
+  min-height:48px;
+  font-size:1.38rem;
   color:var(--ink);
   line-height:1;
   white-space:nowrap;
   flex-shrink:0;
 }
-.brand img{width:32px;height:32px;flex-shrink:0;transition:transform .28s var(--ease-out)}
-.brand:hover img{transform:rotate(-8deg) scale(1.06)}
-.main-nav{display:flex;align-items:center;gap:18px;font-family:var(--font-ui);font-size:.86rem;font-weight:600;color:var(--sub)}
-.main-nav a{padding:6px 0;white-space:nowrap;transition:color .14s var(--ease-out)}
-.main-nav a:hover{color:var(--mint-d)}
-.head-right{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.brand img{width:36px;height:36px;flex-shrink:0;transition:transform .26s var(--ease-out)}
+.brand:hover img{transform:rotate(-6deg) scale(1.05)}
+.head-right{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-left:auto;
+}
+.main-nav{
+  display:flex;
+  align-items:center;
+  gap:4px;
+  font-family:var(--font-ui);
+}
+.nav-link{
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
+  padding:0 14px;
+  border-radius:12px;
+  border:1.5px solid transparent;
+  font-size:.96rem;
+  font-weight:600;
+  color:var(--sub);
+  white-space:nowrap;
+  transition:background .16s var(--ease-out),color .16s var(--ease-out),border-color .16s var(--ease-out);
+}
+.nav-link:hover{background:var(--surface-2);color:var(--ink)}
+.nav-link.is-active{
+  background:var(--mint-soft);
+  color:var(--mint-d);
+  border-color:#B2DBC9;
+  font-weight:700;
+}
+:root[data-theme="dark"] .nav-link.is-active{border-color:#2D6952}
+.head-cta{
+  min-height:46px;
+  padding:0 22px;
+  border-radius:14px;
+  background:var(--mint);
+  color:#fff;
+  font-family:var(--font-ui);
+  font-size:.96rem;
+  font-weight:700;
+  white-space:nowrap;
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  box-shadow:0 8px 18px -8px rgba(12,24,18,.32);
+  transition:background .16s var(--ease-out),transform .14s var(--ease-out);
+}
+.head-cta:hover{background:#15563E;transform:translateY(-1px)}
+.head-cta:active{transform:scale(.98)}
+
+/* Accessible Mobile Hamburger Button (46x46 touch target) */
+.menu-btn{
+  display:none;
+  width:46px;
+  height:46px;
+  border-radius:12px;
+  border:1.5px solid var(--line);
+  background:var(--surface);
+  color:var(--ink);
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+  transition:background .15s,border-color .15s,color .15s;
+}
+.menu-btn:hover,.menu-btn[aria-expanded="true"]{background:var(--mint-soft);border-color:var(--mint);color:var(--mint-d)}
+.menu-btn .ic-close{display:none}
+.menu-btn[aria-expanded="true"] .ic-bars{display:none}
+.menu-btn[aria-expanded="true"] .ic-close{display:block}
+
+/* Mobile Slide-Down Drawer (Solid High-Contrast, No Glassmorphism) */
+.mobile-drawer{
+  display:none;
+  background:var(--surface);
+  border-top:1.5px solid var(--line);
+  padding:14px 18px 18px;
+}
+.mobile-drawer.open{display:block}
+.mob-nav{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.mob-nav .nav-link{min-height:48px;font-size:1.04rem;padding:0 16px;justify-content:flex-start}
+.mob-cta{
+  width:100%;
+  min-height:50px;
+  justify-content:center;
+  margin-bottom:14px;
+}
+.mob-tools{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  padding-top:12px;
+  border-top:1px solid var(--line);
+}
+
 .ctrl-btn{
-  height:36px;
-  padding:0 11px;
+  min-height:38px;
+  padding:0 12px;
   border-radius:999px;
-  border:1px solid var(--line);
+  border:1.5px solid var(--line);
   background:var(--surface);
   font-family:var(--font-ui);
-  font-size:.8rem;
+  font-size:.84rem;
   font-weight:600;
   color:var(--ink);
   white-space:nowrap;
   display:inline-flex;
   align-items:center;
-  gap:5px;
+  gap:6px;
   transition:background .14s var(--ease-out),border-color .14s var(--ease-out),transform .12s var(--ease-out);
 }
 .ctrl-btn:hover,.ctrl-btn.on{background:var(--mint-soft);border-color:var(--mint);color:var(--mint-d)}
 .ctrl-btn:active{transform:scale(.96)}
-.head-cta{
-  height:38px;
-  padding:0 16px;
-  border-radius:999px;
-  background:var(--mint);
-  color:#fff;
-  font-family:var(--font-ui);
-  font-size:.82rem;
-  font-weight:700;
-  white-space:nowrap;
-  display:inline-flex;
-  align-items:center;
-  gap:5px;
-  box-shadow:0 8px 18px -8px rgba(12,24,18,.34);
-  transition:background .14s var(--ease-out),transform .12s var(--ease-out);
-}
-.head-cta:hover{background:#15563E}
-.head-cta:active{transform:scale(.97)}
 
 /* #10 Day / Night Mode Switch */
 .dn-switch{
@@ -374,90 +453,200 @@ h1,h2,h3,h4{text-wrap:balance}
 .notif-time{display:block;font-size:.72rem;color:var(--sub);margin-top:2px}
 
 .a11y-strip{background:var(--surface-2);border-bottom:1px solid var(--line)}
-.a11y-inner{display:flex;align-items:center;justify-content:flex-end;gap:8px;padding:7px 22px;max-width:1120px;margin:0 auto;flex-wrap:wrap}
-.a11y-group{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.a11y-lbl{font-family:var(--font-ui);font-size:.76rem;font-weight:700;color:var(--sub);margin-right:2px}
+.a11y-inner{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 22px;max-width:1120px;margin:0 auto;flex-wrap:wrap}
+.a11y-group{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.a11y-lbl{font-family:var(--font-ui);font-size:.82rem;font-weight:700;color:var(--sub);margin-right:2px}
 
-/* ---------- Section 1: Atmospheric Living Meadow Hero ---------- */
+/* ---------- Section 1: Clean High-Contrast 2-Column Hero Banner ---------- */
 .hero{
-  position:relative;
-  min-height:520px;
-  display:flex;
+  background:linear-gradient(180deg,#EEF6F1 0%,var(--bg) 100%);
+  border-bottom:1px solid var(--line);
+  padding:48px 0 56px;
+}
+:root[data-theme="dark"] .hero{
+  background:linear-gradient(180deg,#141E1A 0%,var(--bg) 100%);
+}
+.hero-grid{
+  display:grid;
+  grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);
+  gap:38px;
   align-items:center;
-  justify-content:center;
-  text-align:center;
-  color:#fff;
-  overflow:hidden;
-  background:#2E5141;
 }
-.hero-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.hero-scrim{
-  position:absolute;
-  inset:0;
-  background:linear-gradient(180deg,rgba(14,32,26,.34) 0%,rgba(14,32,24,.46) 55%,rgba(10,28,18,.72) 100%);
-}
-:root[data-theme="dark"] .hero-scrim{
-  background:linear-gradient(180deg,rgba(10,18,16,.52) 0%,rgba(10,20,16,.66) 60%,rgba(14,22,18,.86) 100%);
-}
-.hero-body{position:relative;z-index:2;width:100%;max-width:780px;padding:58px 20px 54px}
-.hero-script{font-size:clamp(1.02rem,2.2vw,1.26rem);color:#EBF8F1;margin:0 0 8px;text-shadow:0 2px 10px rgba(0,0,0,.3)}
+.hero-left{display:flex;flex-direction:column;gap:16px;min-width:0}
 .hero h1{
   margin:0;
   font-family:var(--font-head);
-  font-size:clamp(1.75rem,3.4vw,2.6rem);
+  font-size:clamp(2rem,3.4vw,2.85rem);
   font-weight:700;
-  letter-spacing:.01em;
-  line-height:1.26;
-  text-shadow:0 4px 20px rgba(0,0,0,.32);
+  letter-spacing:-.01em;
+  line-height:1.24;
+  color:var(--ink);
 }
-.hero-rule{display:flex;align-items:center;justify-content:center;gap:14px;margin:16px auto 12px;max-width:300px}
-.hero-rule::before,.hero-rule::after{content:"";flex:1;height:1px;background:rgba(255,255,255,.55)}
-.hero-sub{margin:0 auto 26px;max-width:520px;font-size:.98rem;color:#F5FAF7;text-shadow:0 2px 8px rgba(0,0,0,.28)}
-.hero-ctas{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-bottom:32px}
-.hero-btn{
-  height:48px;
-  padding:0 24px;
-  border-radius:999px;
-  font-family:var(--font-ui);
-  font-size:.94rem;
-  font-weight:700;
-  display:inline-flex;
-  align-items:center;
-  gap:8px;
-  transition:transform .16s var(--ease-out),background .16s;
+.hero h1 em{font-style:normal;color:var(--mint-d)}
+.hero-sub{
+  margin:0;
+  max-width:52ch;
+  font-size:1.06rem;
+  line-height:1.72;
+  color:var(--sub);
 }
-.hero-btn:active{transform:scale(.97)}
-.hero-btn.primary{background:#fff;color:#144935;box-shadow:0 14px 28px -10px rgba(0,0,0,.38)}
-.hero-btn.primary:hover{background:#ECF8F2;transform:translateY(-2px)}
-.hero-btn.ghost{background:rgba(14,32,24,.48);color:#fff;border:1.5px solid rgba(255,255,255,.68);backdrop-filter:blur(8px)}
-.hero-btn.ghost:hover{background:rgba(29,111,81,.78);transform:translateY(-2px)}
 
-.hero-icons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;max-width:540px;margin:0 auto}
-.hi-item{
+/* 3 Large Accessible Quick Action Cards (Clean Micro-Interactions) */
+.qa-grid{
   display:flex;
   flex-direction:column;
-  align-items:center;
-  gap:6px;
-  font-family:var(--font-ui);
-  font-size:.82rem;
-  font-weight:600;
-  color:#fff;
-  text-shadow:0 2px 8px rgba(0,0,0,.34);
-  cursor:pointer;
+  gap:12px;
+  margin-top:8px;
 }
-.hi-ic{
-  width:46px;
-  height:46px;
-  border-radius:16px;
-  border:1.5px solid rgba(255,255,255,.65);
-  background:rgba(16,36,28,.38);
-  backdrop-filter:blur(8px);
+.qa-card{
+  display:block;
+  text-decoration:none;
+  color:inherit;
+}
+.qa-inner{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  min-height:74px;
+  padding:14px 18px;
+  border-radius:18px;
+  background:var(--surface);
+  border:1.5px solid var(--line);
+  box-shadow:0 6px 18px -12px rgba(17,38,29,.16);
+  transition:transform .2s var(--ease-out),border-color .18s var(--ease-out),box-shadow .2s var(--ease-out),background .18s;
+}
+.qa-card:hover .qa-inner{
+  transform:translateY(-3px);
+  border-color:var(--mint);
+  box-shadow:0 16px 30px -16px rgba(17,38,29,.26);
+}
+.qa-card:active .qa-inner{transform:translateY(-1px)}
+.qa-ic{
+  width:48px;
+  height:48px;
+  border-radius:14px;
+  background:var(--mint-soft);
+  color:var(--mint-d);
   display:flex;
   align-items:center;
   justify-content:center;
-  transition:transform .22s var(--ease-out),background .18s var(--ease-out);
+  flex:none;
+  transition:background .18s,color .18s;
 }
-.hi-item:hover .hi-ic{transform:translateY(-3px);background:rgba(29,111,81,.78)}
+.qa-card:hover .qa-ic{background:var(--mint);color:#fff}
+.qa-ic.warm{background:#FBF0D1;color:#6E4B04}
+:root[data-theme="dark"] .qa-ic.warm{background:#3A2E12;color:#F3D062}
+.qa-card:hover .qa-ic.warm{background:var(--mint);color:#fff}
+.qa-ic.teal{background:#E1F1F4;color:#14505B}
+:root[data-theme="dark"] .qa-ic.teal{background:#16343A;color:#82D4E4}
+.qa-card:hover .qa-ic.teal{background:var(--mint);color:#fff}
+.qa-txt{flex:1;min-width:0}
+.qa-txt b{
+  display:block;
+  font-family:var(--font-ui);
+  font-size:1.04rem;
+  font-weight:700;
+  color:var(--ink);
+  line-height:1.3;
+}
+.qa-txt span{
+  display:block;
+  font-size:.88rem;
+  color:var(--sub);
+  line-height:1.45;
+  margin-top:2px;
+}
+.qa-arrow{
+  flex:none;
+  color:var(--mint-d);
+  transition:transform .2s var(--ease-out);
+}
+.qa-card:hover .qa-arrow{transform:translateX(4px)}
+
+/* Right Column: Clean High-Contrast Feature & Visual Card (Zero Nested Cards) */
+.hero-card{
+  background:var(--surface);
+  border:1.5px solid var(--line);
+  border-radius:28px;
+  overflow:hidden;
+  box-shadow:var(--shadow);
+  display:flex;
+  flex-direction:column;
+}
+.hc-stage{
+  background:var(--surface-2);
+  padding:26px 22px 0;
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+  gap:14px;
+  border-bottom:1px solid var(--line);
+}
+.hc-mascot{
+  height:186px;
+  width:auto;
+  object-fit:contain;
+  filter:drop-shadow(0 12px 16px rgba(17,38,29,.18));
+  transition:transform .28s var(--ease-out);
+}
+.hero-card:hover .hc-mascot{transform:translateY(-4px)}
+.hc-phone{
+  width:134px;
+  height:208px;
+  object-fit:cover;
+  object-position:top;
+  border-radius:20px 20px 0 0;
+  border:5px solid var(--surface);
+  border-bottom:0;
+  box-shadow:0 16px 32px -12px rgba(17,38,29,.26);
+}
+.hc-body{padding:22px 24px 24px;display:flex;flex-direction:column;gap:14px}
+.hc-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.hc-list li{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-family:var(--font-ui);
+  font-size:.94rem;
+  font-weight:600;
+  color:var(--ink);
+}
+.hc-chk{
+  width:24px;
+  height:24px;
+  border-radius:50%;
+  background:var(--mint-soft);
+  color:var(--mint-d);
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  flex:none;
+}
+.hc-actions{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  padding-top:12px;
+  border-top:1px solid var(--line);
+}
+.hero-btn{
+  min-height:48px;
+  padding:0 16px;
+  border-radius:14px;
+  font-family:var(--font-ui);
+  font-size:.92rem;
+  font-weight:700;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  transition:transform .16s var(--ease-out),background .16s,border-color .16s;
+}
+.hero-btn:active{transform:scale(.98)}
+.hero-btn.primary{background:var(--mint);color:#fff}
+.hero-btn.primary:hover{background:#15563E;transform:translateY(-1px)}
+.hero-btn.ghost{background:var(--surface-2);color:var(--ink);border:1.5px solid var(--line)}
+.hero-btn.ghost:hover{background:var(--mint-soft);border-color:var(--mint);color:var(--mint-d)}
 
 /* ---------- Section 2: Sculpted Botanical Center Arch + 01–04 ---------- */
 .story-sec{padding:76px 0 80px;background:var(--bg)}
@@ -1866,8 +2055,10 @@ h1,h2,h3,h4{text-wrap:balance}
 }
 
 /* ---------- Mobile Zero-Overflow Breakpoints ---------- */
-@media (max-width:960px){
-  .main-nav{display:none}
+@media (max-width:980px){
+  .main-nav,.a11y-strip{display:none}
+  .menu-btn{display:inline-flex}
+  .hero-grid{grid-template-columns:1fr;gap:28px}
   .story-grid{grid-template-columns:1fr;gap:24px}
   .story-col{padding-top:0;gap:20px}
   .story-col.left,.story-col.right{text-align:center}
@@ -1884,19 +2075,16 @@ h1,h2,h3,h4{text-wrap:balance}
 }
 @media (max-width:560px){
   .wrap{padding:0 16px}
-  .brand{font-size:1.12rem;gap:6px}
-  .brand img{width:28px;height:28px}
-  .head-right{gap:5px}
-  .dn-switch{width:48px;height:30px}
-  .dn-thumb{width:22px;height:22px}
-  :root[data-theme="dark"] .dn-thumb{transform:translateX(18px)}
-  .bell-btn{width:34px;height:34px}
-  .ctrl-btn{height:34px;padding:0 9px;font-size:.76rem}
-  .head-cta{height:34px;padding:0 11px;font-size:.75rem}
-  .a11y-inner{padding:8px 14px;justify-content:center}
-  .a11y-lbl{display:none}
-  .hero{min-height:460px}
-  .hero-icons{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .head-inner{min-height:66px;gap:8px}
+  .brand{font-size:1.18rem;gap:7px}
+  .brand img{width:30px;height:30px}
+  .head-right{gap:8px}
+  .head-cta{min-height:44px;padding:0 14px;font-size:.86rem}
+  .hero{padding:32px 0 42px}
+  .qa-inner{padding:12px 14px;min-height:68px}
+  .hc-mascot{height:142px}
+  .hc-phone{width:110px;height:172px}
+  .hc-actions{grid-template-columns:1fr}
   .cv-mascot{height:112px}
   .cv-phone{width:96px;height:146px}
   .stamp-circle{width:58px;height:58px;right:8px;top:4px}
@@ -1922,45 +2110,25 @@ h1,h2,h3,h4{text-wrap:balance}
 
 <header class="site-header" id="siteHeader">
   <div class="wrap head-inner">
-    <a class="brand script" href="./"><img src="assets/logo.svg" alt="" width="32" height="32"><span data-i18n="brand">ก้าวรวมใจ</span></a>
-    <nav class="main-nav" aria-label="เมนูหลัก">
-      <a href="#main" data-i18n="nav_home">หน้าแรก</a>
-      <a href="#story" data-i18n="nav_why">ทำไมต้องเดิน</a>
-      <a href="#features" data-i18n="nav_parts">3 ส่วนหลัก</a>
-      <a href="#steps" data-i18n="nav_steps">วิธีใช้ 3 ขั้น</a>
-      <a href="credits.html" data-i18n="nav_credits">เครดิต</a>
-    </nav>
+    <a class="brand script" href="./"><img src="assets/logo.svg" alt="" width="36" height="36"><span data-i18n="brand">ก้าวรวมใจ</span></a>
+
     <div class="head-right">
-      <button type="button" class="dn-switch" id="themeBtn" role="switch" aria-checked="false" aria-label="สลับโหมดกลางวันและกลางคืน" title="สลับโหมดสว่าง / โหมดมืด">
-        <span class="dn-sky" aria-hidden="true">
-          <span class="dn-cloud"></span>
-          <svg class="dn-stars" width="16" height="14" viewBox="0 0 16 14" fill="#F8E7A2"><circle cx="3" cy="4" r="1.2"/><circle cx="11" cy="2.5" r="1"/><circle cx="8" cy="9.5" r="1.3"/><circle cx="14" cy="8" r=".9"/></svg>
-        </span>
-        <span class="dn-thumb" aria-hidden="true">
-          <svg class="ic-sun" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
-          <svg class="ic-moon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-        </span>
+      <nav class="main-nav" aria-label="เมนูหลัก">
+        <a class="nav-link is-active" href="#heroSec" data-nav="heroSec" data-i18n="nav_home">หน้าแรก</a>
+        <a class="nav-link" href="#story" data-nav="story" data-i18n="nav_why">ทำไมต้องเดิน</a>
+        <a class="nav-link" href="#features" data-nav="features" data-i18n="nav_parts">3 ส่วนหลัก</a>
+        <a class="nav-link" href="#steps" data-nav="steps" data-i18n="nav_steps">วิธีใช้ 3 ขั้น</a>
+        <a class="nav-link" href="credits.html" data-i18n="nav_credits">เครดิต</a>
+      </nav>
+      <a class="head-cta" href="app.html#/step" data-i18n="start_now">เริ่มต้นใช้งาน →</a>
+      <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mobileDrawer" aria-label="เปิดเมนูนำทาง">
+        <svg class="ic-bars" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        <svg class="ic-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
       </button>
-
-      <div class="notif-wrap">
-        <button type="button" class="bell-btn" id="bellBtn" aria-expanded="false" aria-controls="notifPop" aria-label="การแจ้งเตือนก๊วนบ้านสวน">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-          <span class="bell-badge tnum" id="bellBadge">3</span>
-        </button>
-        <div class="notif-pop" id="notifPop" role="region" aria-label="อัปเดตล่าสุด">
-          <div class="notif-head">
-            <b data-i18n="notif_title">ความเคลื่อนไหวก๊วนบ้านสวน</b>
-            <button type="button" class="notif-mark" id="notifMarkAll" data-i18n="notif_read">อ่านทั้งหมด</button>
-          </div>
-          <ul class="notif-list" id="notifList"></ul>
-        </div>
-      </div>
-
-      <button type="button" class="ctrl-btn" id="langBtn" aria-label="สลับภาษา">EN</button>
-      <a class="head-cta" href="app.html#/step" data-i18n="try_app">เข้าใช้งานแอป →</a>
     </div>
   </div>
 
+  <!-- Clean Elder-Friendly Accessibility Utility Bar (Desktop) -->
   <div class="a11y-strip">
     <div class="a11y-inner">
       <div class="a11y-group">
@@ -1969,44 +2137,117 @@ h1,h2,h3,h4{text-wrap:balance}
         <button type="button" class="ctrl-btn" id="motionBtn" aria-label="เปิดหรือลดการเคลื่อนไหว"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v3M12 18v3M4.2 7.5l2.6 1.5M17.2 15l2.6 1.5M4.2 16.5l2.6-1.5M17.2 9l2.6-1.5"/><circle cx="12" cy="12" r="3"/></svg> <span id="motionVal">โมชั่นปกติ</span></button>
         <button type="button" class="ctrl-btn" id="speakBtn" aria-label="ฟังเสียงอ่านหน้านี้"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg> <span data-i18n="speak">ฟังเสียงอ่าน</span></button>
       </div>
+      <div class="a11y-group">
+        <button type="button" class="dn-switch" id="themeBtn" role="switch" aria-checked="false" aria-label="สลับโหมดกลางวันและกลางคืน" title="สลับโหมดสว่าง / โหมดมืด">
+          <span class="dn-sky" aria-hidden="true">
+            <span class="dn-cloud"></span>
+            <svg class="dn-stars" width="16" height="14" viewBox="0 0 16 14" fill="#F8E7A2"><circle cx="3" cy="4" r="1.2"/><circle cx="11" cy="2.5" r="1"/><circle cx="8" cy="9.5" r="1.3"/><circle cx="14" cy="8" r=".9"/></svg>
+          </span>
+          <span class="dn-thumb" aria-hidden="true">
+            <svg class="ic-sun" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+            <svg class="ic-moon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </span>
+        </button>
+        <div class="notif-wrap">
+          <button type="button" class="bell-btn" id="bellBtn" aria-expanded="false" aria-controls="notifPop" aria-label="การแจ้งเตือนก๊วนบ้านสวน">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            <span class="bell-badge tnum" id="bellBadge">3</span>
+          </button>
+          <div class="notif-pop" id="notifPop" role="region" aria-label="อัปเดตล่าสุด">
+            <div class="notif-head">
+              <b data-i18n="notif_title">ความเคลื่อนไหวก๊วนบ้านสวน</b>
+              <button type="button" class="notif-mark" id="notifMarkAll" data-i18n="notif_read">อ่านทั้งหมด</button>
+            </div>
+            <ul class="notif-list" id="notifList"></ul>
+          </div>
+        </div>
+        <button type="button" class="ctrl-btn" id="langBtn" aria-label="สลับภาษา">EN</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Hamburger Menu Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer">
+    <nav class="mob-nav" aria-label="เมนูมือถือ">
+      <a class="nav-link is-active" href="#heroSec" data-nav="heroSec" data-i18n="nav_home">หน้าแรก</a>
+      <a class="nav-link" href="#story" data-nav="story" data-i18n="nav_why">ทำไมต้องเดิน</a>
+      <a class="nav-link" href="#features" data-nav="features" data-i18n="nav_parts">3 ส่วนหลัก</a>
+      <a class="nav-link" href="#steps" data-nav="steps" data-i18n="nav_steps">วิธีใช้ 3 ขั้น</a>
+      <a class="nav-link" href="credits.html" data-i18n="nav_credits">เครดิต</a>
+    </nav>
+    <a class="head-cta mob-cta" href="app.html#/step" data-i18n="start_now">เริ่มต้นใช้งาน →</a>
+    <div class="mob-tools">
+      <button type="button" class="ctrl-btn" data-proxy="sizeBtn">ก <span data-sync="sizeVal">ปกติ</span></button>
+      <button type="button" class="ctrl-btn" data-proxy="speakBtn" data-i18n="speak">ฟังเสียงอ่าน</button>
+      <button type="button" class="ctrl-btn" data-proxy="themeBtn" data-i18n="theme_toggle">โหมดมืด/สว่าง</button>
+      <button type="button" class="ctrl-btn" data-proxy="langBtn" data-sync="langVal">EN</button>
     </div>
   </div>
   <div class="scroll-prog" aria-hidden="true"><i id="scrollBar"></i></div>
 </header>
 
 <main id="main">
-  <!-- Section 1: Hero -->
+  <!-- Section 1: Clean High-Contrast 2-Column Hero Banner -->
   <section class="hero" id="heroSec">
-    <canvas class="hero-canvas" id="heroCanvas"></canvas>
-    <div class="hero-scrim" aria-hidden="true"></div>
-    <div class="hero-body">
-      <p class="hero-script script" data-i18n="hero_kicker">เดินจริง · ตัวละครโต · ชวนเพื่อนเดินเป็นก๊วน</p>
-      <h1 data-i18n="hero_h1">ก้าวรวมใจ เพื่อสุขภาพผู้สูงอายุทุกวัน</h1>
-      <div class="hero-rule" aria-hidden="true">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21V9M12 13c-3.5-4.5-7-3-7 0s3.5 4 7 0zm0-2c3.5-4.5 7-3 7 0s-3.5 4-7 0z"/></svg>
+    <div class="wrap hero-grid">
+      <div class="hero-left">
+        <h1 data-i18n="hero_h1">ก้าวรวมใจ เพื่อสุขภาพผู้สูงอายุทุกวัน</h1>
+        <p class="hero-sub" data-i18n="hero_sub">ตัวหนีบนับก้าวและแอปดูแลสุขภาพกาย ใจ และสังคม อ่านง่าย ปุ่มใหญ่ ปลอดภัยสำหรับผู้สูงอายุ เลือกเส้นทางเริ่มต้นที่เหมาะกับคุณได้ทันที</p>
+
+        <!-- 3 Large Quick Action Cards -->
+        <div class="qa-grid" aria-label="ทางลัดเริ่มต้นใช้งาน">
+          <a class="qa-card" href="app.html#/check">
+            <span class="qa-inner">
+              <span class="qa-ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></span>
+              <span class="qa-txt">
+                <b data-i18n="qa1_t">ประเมินความพร้อมก่อนเดิน (PAR-Q+)</b>
+                <span data-i18n="qa1_d">เช็กความปลอดภัยและรับแผนการเดินที่พอดีกับร่างกาย</span>
+              </span>
+              <svg class="qa-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </span>
+          </a>
+
+          <a class="qa-card" href="app.html#/guides">
+            <span class="qa-inner">
+              <span class="qa-ic warm" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 4 20 12 6 20 6 4"/></svg></span>
+              <span class="qa-txt">
+                <b data-i18n="qa2_t">ทดสอบสมรรถภาพพื้นฐาน 5 ท่า &amp; คลัง 32 ท่า 3D</b>
+                <span data-i18n="qa2_d">ดูคลิปแอนิเมชัน 3 มิติหมุนได้ 360° พร้อมรูปภาพและเสียงอ่าน</span>
+              </span>
+              <svg class="qa-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </span>
+          </a>
+
+          <a class="qa-card" href="#steps">
+            <span class="qa-inner">
+              <span class="qa-ic teal" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
+              <span class="qa-txt">
+                <b data-i18n="qa3_t">ดูวิธีใช้งาน 3 ขั้นตอน</b>
+                <span data-i18n="qa3_d">เริ่มเดินวันละ 15 นาที ตัวละครโต และชวนเพื่อนบ้านเป็นก๊วน</span>
+              </span>
+              <svg class="qa-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </span>
+          </a>
+        </div>
       </div>
-      <p class="hero-sub" data-i18n="hero_sub">ตัวหนีบนับก้าวและแอปดูแลสุขภาพเพื่อผู้สูงอายุ อ่านง่าย ปุ่มใหญ่</p>
-      <div class="hero-ctas">
-        <a class="hero-btn primary" href="app.html#/step" data-i18n="hero_cta_app">ลองใช้แอปเลย →</a>
-        <button type="button" class="hero-btn ghost" id="quickDemoBtn" data-i18n="hero_cta_demo">▶ ดูตัวอย่างป๊อปอัพ</button>
-      </div>
-      <div class="hero-icons">
-        <button type="button" class="hi-item" data-modal="walk">
-          <span class="hi-ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="13" cy="5" r="2"/><path d="M9 20l2-6 3 2v4M7 13l3-4 4 1 3 3"/></svg></span>
-          <span data-i18n="hi_1">ลองจับเวลาเดิน</span>
-        </button>
-        <button type="button" class="hi-item" data-modal="buddy">
-          <span class="hi-ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3l2.4 5 5.6.8-4 3.9 1 5.6-5-2.7-5 2.7 1-5.6-4-3.9 5.6-.8z"/></svg></span>
-          <span data-i18n="hi_2">ตัวละคร 3D โตได้</span>
-        </button>
-        <button type="button" class="hi-item" data-modal="guides">
-          <span class="hi-ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><polygon points="6 4 20 12 6 20 6 4"/></svg></span>
-          <span data-i18n="hi_3">คลัง 32 ท่า 3D</span>
-        </button>
-        <button type="button" class="hi-item" data-modal="club">
-          <span class="hi-ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 19c1-3 3-4.5 6-4.5s5 1.5 6 4.5M15 19c.6-2 2-3.2 4-3.5"/></svg></span>
-          <span data-i18n="hi_4">ก๊วนเพื่อนบ้าน</span>
-        </button>
+
+      <!-- Right Column: Clean Interactive Highlight Card -->
+      <div class="hero-card">
+        <div class="hc-stage">
+          <img class="hc-mascot" src="assets/character/greet.png" alt="ตัวละครก้าวรวมใจทักทาย">
+          <img class="hc-phone" src="img/app-step.webp" alt="หน้าจอแอปภารกิจเดิน 15 นาที">
+        </div>
+        <div class="hc-body">
+          <ul class="hc-list">
+            <li><span class="hc-chk" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span data-i18n="hc_1">เดินต่อเนื่องวันละ 15 นาที นับก้าวแม่นยำและปลอดภัย</span></li>
+            <li><span class="hc-chk" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span data-i18n="hc_2">ตัวละคร 3 มิติโตตามการเดิน พร้อมคลัง 32 ท่าบริหาร</span></li>
+            <li><span class="hc-chk" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span data-i18n="hc_3">ก๊วนปิดเฉพาะเพื่อนบ้านที่รู้จัก ปลอดภัยไร้มิจฉาชีพ</span></li>
+          </ul>
+          <div class="hc-actions">
+            <a class="hero-btn primary" href="app.html#/step" data-i18n="hero_cta_app">ลองใช้แอปเลย →</a>
+            <button type="button" class="hero-btn ghost" id="quickDemoBtn" data-i18n="hero_cta_demo">▶ ลองจับเวลาเดิน</button>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -2325,7 +2566,13 @@ h1,h2,h3,h4{text-wrap:balance}
 const I18N = {
   th: {
     brand: 'ก้าวรวมใจ', nav_home: 'หน้าแรก', nav_why: 'ทำไมต้องเดิน', nav_play: 'ลองวางแผน', nav_parts: '3 ส่วนหลัก', nav_steps: 'วิธีใช้ 3 ขั้น', nav_credits: 'เครดิต',
-    theme_dark: 'โหมดมืด', theme_light: 'โหมดสว่าง', try_app: 'เข้าใช้งานแอป →', a11y_tools: 'เครื่องมือช่วยอ่าน:', speak: 'ฟังเสียงอ่าน', stop_speak: 'หยุดอ่าน',
+    theme_dark: 'โหมดมืด', theme_light: 'โหมดสว่าง', theme_toggle: 'โหมดมืด/สว่าง', try_app: 'เข้าใช้งานแอป →', start_now: 'เริ่มต้นใช้งาน →', a11y_tools: 'เครื่องมือช่วยอ่าน:', speak: 'ฟังเสียงอ่าน', stop_speak: 'หยุดอ่าน',
+    qa1_t: 'ประเมินความพร้อมก่อนเดิน (PAR-Q+)', qa1_d: 'เช็กความปลอดภัยและรับแผนการเดินที่พอดีกับร่างกาย',
+    qa2_t: 'ทดสอบสมรรถภาพพื้นฐาน 5 ท่า & คลัง 32 ท่า 3D', qa2_d: 'ดูคลิปแอนิเมชัน 3 มิติหมุนได้ 360° พร้อมรูปภาพและเสียงอ่าน',
+    qa3_t: 'ดูวิธีใช้งาน 3 ขั้นตอน', qa3_d: 'เริ่มเดินวันละ 15 นาที ตัวละครโต และชวนเพื่อนบ้านเป็นก๊วน',
+    hc_1: 'เดินต่อเนื่องวันละ 15 นาที นับก้าวแม่นยำและปลอดภัย',
+    hc_2: 'ตัวละคร 3 มิติโตตามการเดิน พร้อมคลัง 32 ท่าบริหาร',
+    hc_3: 'ก๊วนปิดเฉพาะเพื่อนบ้านที่รู้จัก ปลอดภัยไร้มิจฉาชีพ',
     motion_on: 'โมชั่นปกติ', motion_off: 'ลดการเคลื่อนไหว', fab_walk: 'ลองเดินเลย', open_real: 'เปิดแอปตัวเต็ม →',
     notif_title: 'ความเคลื่อนไหวก๊วนบ้านสวน', notif_read: 'อ่านทั้งหมด',
     sb_h2: 'ทดลองวางแผนเดิน & ดูสถิติก๊วนบ้านสวน', sb_lead: 'ลองเลื่อนตั้งเป้าหมายการเดินของคุณและดูผลลัพธ์ทันที พร้อมกราฟกิจกรรมจริงของก๊วนเพื่อนบ้าน (ข้อมูลตัวอย่าง)',
@@ -2391,7 +2638,13 @@ const I18N = {
   },
   en: {
     brand: 'Kaoruamjai', nav_home: 'Home', nav_why: 'Why Walk', nav_play: 'Planner', nav_parts: '3 Pillars', nav_steps: '3 Steps', nav_credits: 'Credits',
-    theme_dark: 'Dark', theme_light: 'Light', try_app: 'Open App →', a11y_tools: 'Reading Tools:', speak: 'Read Aloud', stop_speak: 'Stop',
+    theme_dark: 'Dark', theme_light: 'Light', theme_toggle: 'Light / Dark', try_app: 'Open App →', start_now: 'Get Started →', a11y_tools: 'Reading Tools:', speak: 'Read Aloud', stop_speak: 'Stop',
+    qa1_t: 'Walk Readiness Check (PAR-Q+)', qa1_d: 'Quick safety screening and a daily walk plan tailored to you',
+    qa2_t: '5-Move Fitness Test & 32 3D Exercises', qa2_d: 'Interactive 360° 3D exercise clips with voice guidance',
+    qa3_t: 'See How It Works in 3 Steps', qa3_d: 'Walk 15 mins daily, grow your buddy, and join trusted neighbors',
+    hc_1: '15-minute daily walks with accurate, honest step tracking',
+    hc_2: '3D companion grows with you + 32 guided senior exercises',
+    hc_3: 'Invite-only neighborhood clubs — completely scam-safe',
     motion_on: 'Motion On', motion_off: 'Reduced Motion', fab_walk: 'Try Walk', open_real: 'Open Full App →',
     notif_title: 'Baan Suan Club Alerts', notif_read: 'Mark all read',
     sb_h2: 'Try Your Walk Plan & Live Club Stats', sb_lead: 'Adjust your daily walk goal for live readiness feedback and explore our sample neighborhood walking dashboard.',
@@ -2484,6 +2737,7 @@ toastEl.onclick = () => { clearTimeout(toastTimer); toastEl.classList.remove('on
 
 function drawHeroMeadow(phase = 0) {
   const c = document.getElementById('heroCanvas');
+  if (!c) return;
   const ctx = c.getContext('2d');
   const rect = c.parentElement.getBoundingClientRect();
   const dpr = Math.min(2, window.devicePixelRatio || 1);
@@ -2934,6 +3188,8 @@ function applyAll() {
 
   document.getElementById('langBtn').textContent = lang === 'th' ? 'EN' : 'ไทย';
   document.getElementById('sizeVal').textContent = dict.sizes[sizeIdx];
+  document.querySelectorAll('[data-sync="sizeVal"]').forEach((el) => { el.textContent = dict.sizes[sizeIdx]; });
+  document.querySelectorAll('[data-sync="langVal"]').forEach((el) => { el.textContent = lang === 'th' ? 'EN' : 'ไทย'; });
   document.getElementById('sizeBtn').classList.toggle('on', sizeIdx > 0);
   document.getElementById('motionVal').textContent = reducedMotion ? dict.motion_off : dict.motion_on;
   document.getElementById('motionBtn').classList.toggle('on', reducedMotion);
@@ -3034,17 +3290,56 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
+/* ---------- Accessible Mobile Hamburger Menu + Scroll-Spy Active Nav ---------- */
+const menuBtn = document.getElementById('menuBtn');
+const mobileDrawer = document.getElementById('mobileDrawer');
+function setDrawer(open) {
+  if (!menuBtn || !mobileDrawer) return;
+  mobileDrawer.classList.toggle('open', open);
+  menuBtn.setAttribute('aria-expanded', String(open));
+}
+if (menuBtn && mobileDrawer) {
+  menuBtn.onclick = () => setDrawer(!mobileDrawer.classList.contains('open'));
+  mobileDrawer.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setDrawer(false)));
+  mobileDrawer.querySelectorAll('[data-proxy]').forEach((btn) => {
+    btn.onclick = () => document.getElementById(btn.dataset.proxy)?.click();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && mobileDrawer.classList.contains('open')) {
+      setDrawer(false);
+      menuBtn.focus();
+    }
+  });
+}
+
 const backTop = document.getElementById('backTop');
 const header = document.getElementById('siteHeader');
 const scrollBar = document.getElementById('scrollBar');
-window.addEventListener('scroll', () => {
+const navSectionIds = ['heroSec', 'story', 'features', 'steps'];
+const navLinks = [...document.querySelectorAll('.nav-link[data-nav]')];
+function updateScrollAndNav() {
   const y = window.scrollY;
   const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-  scrollBar.style.transform = `scaleX(${Math.min(1, y / max)})`;
+  if (scrollBar) scrollBar.style.transform = `scaleX(${Math.min(1, y / max)})`;
   header.classList.toggle('scrolled', y > 12);
   backTop.classList.toggle('on', y > 360);
-}, { passive: true });
+
+  const probe = y + 160;
+  let activeId = navSectionIds[0];
+  for (const id of navSectionIds) {
+    const sec = document.getElementById(id);
+    if (sec && probe >= sec.offsetTop) activeId = id;
+  }
+  navLinks.forEach((a) => {
+    const on = a.dataset.nav === activeId;
+    a.classList.toggle('is-active', on);
+    if (on) a.setAttribute('aria-current', 'location');
+    else a.removeAttribute('aria-current');
+  });
+}
+window.addEventListener('scroll', updateScrollAndNav, { passive: true });
 backTop.onclick = () => window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
+updateScrollAndNav();
 
 if ('IntersectionObserver' in window) {
   new IntersectionObserver((entries) => {
