@@ -129,7 +129,7 @@ h1,h2,h3,h4{text-wrap:balance}
 .skip{position:absolute;left:12px;top:-80px;z-index:99;background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-weight:700}
 .skip:focus{top:12px}
 
-/* ---------- Header + Scroll Progress ---------- */
+/* ---------- Header + Video-Inspired 5-Segment Chapter Progress Bar ---------- */
 .site-header{
   position:sticky;
   top:0;
@@ -140,15 +140,15 @@ h1,h2,h3,h4{text-wrap:balance}
   border-bottom:1px solid var(--line);
   transition:box-shadow .24s var(--ease-out),background .24s var(--ease-out);
 }
-.site-header.scrolled{box-shadow:0 10px 28px -16px rgba(16,32,24,.24)}
-.scroll-prog{position:absolute;left:0;right:0;bottom:-1px;height:3px;pointer-events:none}
-.scroll-prog i{display:block;height:100%;width:100%;background:var(--mint);transform-origin:0 50%;transform:scaleX(0);transition:transform .08s linear}
-.head-inner{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:66px}
+.site-header.scrolled{box-shadow:0 12px 30px -18px rgba(16,32,24,.26)}
+section[id]{scroll-margin-top:116px}
+.head-inner{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:60px}
+.brand-group{display:flex;align-items:center;gap:10px;min-width:0;flex-shrink:0}
 .brand{
   display:inline-flex;
   align-items:center;
   gap:9px;
-  font-size:1.34rem;
+  font-size:1.32rem;
   color:var(--ink);
   line-height:1;
   white-space:nowrap;
@@ -156,18 +156,40 @@ h1,h2,h3,h4{text-wrap:balance}
 }
 .brand img{width:32px;height:32px;flex-shrink:0;transition:transform .28s var(--ease-out)}
 .brand:hover img{transform:rotate(-8deg) scale(1.06)}
-.main-nav{display:flex;align-items:center;gap:18px;font-family:var(--font-ui);font-size:.86rem;font-weight:600;color:var(--sub)}
-.main-nav a{padding:6px 0;white-space:nowrap;transition:color .14s var(--ease-out)}
-.main-nav a:hover{color:var(--mint-d)}
+.brand-pills{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+}
+.bpill{
+  display:inline-flex;
+  align-items:center;
+  height:26px;
+  padding:0 10px;
+  border-radius:999px;
+  font-family:var(--font-ui);
+  font-size:.74rem;
+  font-weight:700;
+  white-space:nowrap;
+}
+.bpill.mint{background:var(--mint);color:#fff}
+.bpill.warm{
+  background:var(--butter);
+  color:var(--butter-ink);
+  transition:filter .15s;
+}
+.bpill.warm:hover{filter:brightness(.95)}
 .head-right{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.a11y-wrap{position:relative;display:flex;align-items:center;gap:6px}
+.a11y-pop{display:flex;align-items:center;gap:6px}
 .ctrl-btn{
-  height:36px;
-  padding:0 11px;
+  height:34px;
+  padding:0 10px;
   border-radius:999px;
   border:1px solid var(--line);
   background:var(--surface);
   font-family:var(--font-ui);
-  font-size:.8rem;
+  font-size:.78rem;
   font-weight:600;
   color:var(--ink);
   white-space:nowrap;
@@ -176,16 +198,18 @@ h1,h2,h3,h4{text-wrap:balance}
   gap:5px;
   transition:background .14s var(--ease-out),border-color .14s var(--ease-out),transform .12s var(--ease-out);
 }
+.ctrl-btn.a11y-toggle{display:none}
+.lbl-short{display:none}
 .ctrl-btn:hover,.ctrl-btn.on{background:var(--mint-soft);border-color:var(--mint);color:var(--mint-d)}
 .ctrl-btn:active{transform:scale(.96)}
 .head-cta{
-  height:38px;
-  padding:0 16px;
+  height:36px;
+  padding:0 15px;
   border-radius:999px;
   background:var(--mint);
   color:#fff;
   font-family:var(--font-ui);
-  font-size:.82rem;
+  font-size:.8rem;
   font-weight:700;
   white-space:nowrap;
   display:inline-flex;
@@ -196,6 +220,66 @@ h1,h2,h3,h4{text-wrap:balance}
 }
 .head-cta:hover{background:#15563E}
 .head-cta:active{transform:scale(.97)}
+
+/* 5-Segment Interactive Chapter Progress Bar (inspired by video top bar) */
+.chapter-bar{
+  border-top:1px solid var(--line);
+  background:var(--surface-2);
+}
+.chapter-nav{
+  max-width:1120px;
+  margin:0 auto;
+  padding:8px 22px 9px;
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:10px;
+}
+.chap-item{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:6px;
+  padding:2px 4px 3px;
+  border-radius:10px;
+  text-align:center;
+  min-width:0;
+  transition:background .16s var(--ease-out);
+}
+.chap-item:hover{background:var(--mint-soft)}
+.chap-track{
+  width:100%;
+  height:4px;
+  border-radius:999px;
+  background:var(--line);
+  overflow:hidden;
+}
+.chap-fill{
+  display:block;
+  width:100%;
+  height:100%;
+  border-radius:999px;
+  background:linear-gradient(90deg,var(--mint) 0%,#39A179 100%);
+  transform-origin:0 50%;
+  transform:scaleX(0);
+  transition:transform .12s linear;
+}
+:root[data-theme="dark"] .chap-fill{
+  background:linear-gradient(90deg,#47B88B 0%,#E0BB4C 100%);
+}
+.chap-lbl{
+  font-family:var(--font-ui);
+  font-size:.8rem;
+  font-weight:600;
+  color:var(--sub);
+  line-height:1.2;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  max-width:100%;
+  transition:color .18s var(--ease-out);
+}
+.chap-item.is-done .chap-lbl{color:var(--ink)}
+.chap-item.is-active .chap-lbl{color:var(--mint-d);font-weight:700}
 
 /* #10 Day / Night Mode Switch */
 .dn-switch{
@@ -1867,7 +1951,33 @@ h1,h2,h3,h4{text-wrap:balance}
 
 /* ---------- Mobile Zero-Overflow Breakpoints ---------- */
 @media (max-width:960px){
-  .main-nav{display:none}
+  .brand-pills{display:none}
+  .ctrl-btn.a11y-toggle{display:inline-flex}
+  .a11y-pop{
+    position:absolute;
+    top:calc(100% + 10px);
+    right:0;
+    flex-direction:column;
+    align-items:stretch;
+    min-width:190px;
+    padding:10px;
+    border-radius:18px;
+    background:var(--surface);
+    border:1.5px solid var(--line);
+    box-shadow:var(--shadow-lg);
+    z-index:60;
+    opacity:0;
+    transform:translateY(-8px) scale(.97);
+    pointer-events:none;
+    transition:opacity .18s var(--ease-in),transform .18s var(--ease-in);
+  }
+  .a11y-pop.open{
+    opacity:1;
+    transform:translateY(0) scale(1);
+    pointer-events:auto;
+    transition:opacity .22s var(--ease-out),transform .24s var(--ease-out);
+  }
+  .a11y-pop .ctrl-btn{width:100%;justify-content:flex-start;height:38px;padding:0 12px}
   .story-grid{grid-template-columns:1fr;gap:24px}
   .story-col{padding-top:0;gap:20px}
   .story-col.left,.story-col.right{text-align:center}
@@ -1883,18 +1993,21 @@ h1,h2,h3,h4{text-wrap:balance}
   .foot-cols{grid-template-columns:1fr 1fr}
 }
 @media (max-width:560px){
-  .wrap{padding:0 16px}
-  .brand{font-size:1.12rem;gap:6px}
-  .brand img{width:28px;height:28px}
-  .head-right{gap:5px}
-  .dn-switch{width:48px;height:30px}
+  .wrap{padding:0 14px}
+  .head-inner{min-height:54px;gap:6px}
+  .brand{font-size:1.04rem;gap:6px}
+  .brand img{width:26px;height:26px}
+  .head-right{gap:4px}
+  .dn-switch{width:44px;height:28px;padding:2px}
   .dn-thumb{width:22px;height:22px}
-  :root[data-theme="dark"] .dn-thumb{transform:translateX(18px)}
-  .bell-btn{width:34px;height:34px}
-  .ctrl-btn{height:34px;padding:0 9px;font-size:.76rem}
-  .head-cta{height:34px;padding:0 11px;font-size:.75rem}
-  .a11y-inner{padding:8px 14px;justify-content:center}
-  .a11y-lbl{display:none}
+  :root[data-theme="dark"] .dn-thumb{transform:translateX(16px)}
+  .bell-btn{width:32px;height:32px}
+  .ctrl-btn{height:30px;padding:0 7px;font-size:.74rem}
+  .head-cta{height:32px;padding:0 10px;font-size:.74rem}
+  .lbl-full{display:none}
+  .lbl-short{display:inline}
+  .chapter-nav{padding:7px 12px 8px;gap:6px}
+  .chap-lbl{font-size:.73rem}
   .hero{min-height:460px}
   .hero-icons{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
   .cv-mascot{height:112px}
@@ -1922,15 +2035,24 @@ h1,h2,h3,h4{text-wrap:balance}
 
 <header class="site-header" id="siteHeader">
   <div class="wrap head-inner">
-    <a class="brand script" href="./"><img src="assets/logo.svg" alt="" width="32" height="32"><span data-i18n="brand">ก้าวรวมใจ</span></a>
-    <nav class="main-nav" aria-label="เมนูหลัก">
-      <a href="#main" data-i18n="nav_home">หน้าแรก</a>
-      <a href="#story" data-i18n="nav_why">ทำไมต้องเดิน</a>
-      <a href="#features" data-i18n="nav_parts">3 ส่วนหลัก</a>
-      <a href="#steps" data-i18n="nav_steps">วิธีใช้ 3 ขั้น</a>
-      <a href="credits.html" data-i18n="nav_credits">เครดิต</a>
-    </nav>
+    <div class="brand-group">
+      <a class="brand script" href="./"><img src="assets/logo.svg" alt="" width="32" height="32"><span data-i18n="brand">ก้าวรวมใจ</span></a>
+      <div class="brand-pills">
+        <span class="bpill mint" data-i18n="pill_3d">กาย · ใจ · สังคม</span>
+        <a class="bpill warm" href="credits.html" data-i18n="nav_credits">เครดิต</a>
+      </div>
+    </div>
+
     <div class="head-right">
+      <div class="a11y-wrap">
+        <button type="button" class="ctrl-btn a11y-toggle" id="a11yToggle" aria-expanded="false" aria-controls="a11yPop" aria-label="เครื่องมือช่วยอ่าน">ก+</button>
+        <div class="a11y-pop" id="a11yPop">
+          <button type="button" class="ctrl-btn" id="sizeBtn" aria-label="ปรับขนาดตัวอักษร">ก <span id="sizeVal">ปกติ</span></button>
+          <button type="button" class="ctrl-btn" id="motionBtn" aria-label="เปิดหรือลดการเคลื่อนไหว"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v3M12 18v3M4.2 7.5l2.6 1.5M17.2 15l2.6 1.5M4.2 16.5l2.6-1.5M17.2 9l2.6-1.5"/><circle cx="12" cy="12" r="3"/></svg> <span id="motionVal">โมชั่นปกติ</span></button>
+          <button type="button" class="ctrl-btn" id="speakBtn" aria-label="ฟังเสียงอ่านหน้านี้"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg> <span data-i18n="speak">ฟังเสียงอ่าน</span></button>
+        </div>
+      </div>
+
       <button type="button" class="dn-switch" id="themeBtn" role="switch" aria-checked="false" aria-label="สลับโหมดกลางวันและกลางคืน" title="สลับโหมดสว่าง / โหมดมืด">
         <span class="dn-sky" aria-hidden="true">
           <span class="dn-cloud"></span>
@@ -1957,21 +2079,35 @@ h1,h2,h3,h4{text-wrap:balance}
       </div>
 
       <button type="button" class="ctrl-btn" id="langBtn" aria-label="สลับภาษา">EN</button>
-      <a class="head-cta" href="app.html#/step" data-i18n="try_app">เข้าใช้งานแอป →</a>
+      <a class="head-cta" href="app.html#/step"><span class="lbl-full" data-i18n="try_app">เข้าใช้งานแอป →</span><span class="lbl-short" data-i18n="try_app_s">เข้าแอป →</span></a>
     </div>
   </div>
 
-  <div class="a11y-strip">
-    <div class="a11y-inner">
-      <div class="a11y-group">
-        <span class="a11y-lbl" data-i18n="a11y_tools">เครื่องมือช่วยอ่าน:</span>
-        <button type="button" class="ctrl-btn" id="sizeBtn" aria-label="ปรับขนาดตัวอักษร">ก <span id="sizeVal">ปกติ</span></button>
-        <button type="button" class="ctrl-btn" id="motionBtn" aria-label="เปิดหรือลดการเคลื่อนไหว"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v3M12 18v3M4.2 7.5l2.6 1.5M17.2 15l2.6 1.5M4.2 16.5l2.6-1.5M17.2 9l2.6-1.5"/><circle cx="12" cy="12" r="3"/></svg> <span id="motionVal">โมชั่นปกติ</span></button>
-        <button type="button" class="ctrl-btn" id="speakBtn" aria-label="ฟังเสียงอ่านหน้านี้"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg> <span data-i18n="speak">ฟังเสียงอ่าน</span></button>
-      </div>
-    </div>
+  <!-- 5-Segment Interactive Chapter Progress Navigation Bar -->
+  <div class="chapter-bar">
+    <nav class="chapter-nav" id="chapterNav" aria-label="แถบนำทางและความคืบหน้าการอ่าน">
+      <a class="chap-item is-active" href="#heroSec" data-chap="heroSec">
+        <span class="chap-track" aria-hidden="true"><i class="chap-fill"></i></span>
+        <span class="chap-lbl"><span class="lbl-full" data-i18n="nav_home">หน้าแรก</span><span class="lbl-short" data-i18n="nav_home">หน้าแรก</span></span>
+      </a>
+      <a class="chap-item" href="#story" data-chap="story">
+        <span class="chap-track" aria-hidden="true"><i class="chap-fill"></i></span>
+        <span class="chap-lbl"><span class="lbl-full" data-i18n="nav_why">ทำไมต้องเดิน</span><span class="lbl-short" data-i18n="nav_why_s">ทำไมเดิน</span></span>
+      </a>
+      <a class="chap-item" href="#features" data-chap="features">
+        <span class="chap-track" aria-hidden="true"><i class="chap-fill"></i></span>
+        <span class="chap-lbl"><span class="lbl-full" data-i18n="nav_parts">3 ส่วนหลัก</span><span class="lbl-short" data-i18n="nav_parts_s">3 ส่วน</span></span>
+      </a>
+      <a class="chap-item" href="#steps" data-chap="steps">
+        <span class="chap-track" aria-hidden="true"><i class="chap-fill"></i></span>
+        <span class="chap-lbl"><span class="lbl-full" data-i18n="nav_steps">วิธีใช้ 3 ขั้น</span><span class="lbl-short" data-i18n="nav_steps_s">3 ขั้นตอน</span></span>
+      </a>
+      <a class="chap-item" href="#team" data-chap="team">
+        <span class="chap-track" aria-hidden="true"><i class="chap-fill"></i></span>
+        <span class="chap-lbl"><span class="lbl-full" data-i18n="nav_club">ก๊วนบ้านสวน</span><span class="lbl-short" data-i18n="nav_club_s">ก๊วนเพื่อน</span></span>
+      </a>
+    </nav>
   </div>
-  <div class="scroll-prog" aria-hidden="true"><i id="scrollBar"></i></div>
 </header>
 
 <main id="main">
@@ -2324,8 +2460,8 @@ h1,h2,h3,h4{text-wrap:balance}
 <script>
 const I18N = {
   th: {
-    brand: 'ก้าวรวมใจ', nav_home: 'หน้าแรก', nav_why: 'ทำไมต้องเดิน', nav_play: 'ลองวางแผน', nav_parts: '3 ส่วนหลัก', nav_steps: 'วิธีใช้ 3 ขั้น', nav_credits: 'เครดิต',
-    theme_dark: 'โหมดมืด', theme_light: 'โหมดสว่าง', try_app: 'เข้าใช้งานแอป →', a11y_tools: 'เครื่องมือช่วยอ่าน:', speak: 'ฟังเสียงอ่าน', stop_speak: 'หยุดอ่าน',
+    brand: 'ก้าวรวมใจ', pill_3d: 'กาย · ใจ · สังคม', nav_home: 'หน้าแรก', nav_why: 'ทำไมต้องเดิน', nav_why_s: 'ทำไมเดิน', nav_play: 'ลองวางแผน', nav_parts: '3 ส่วนหลัก', nav_parts_s: '3 ส่วน', nav_steps: 'วิธีใช้ 3 ขั้น', nav_steps_s: '3 ขั้นตอน', nav_club: 'ก๊วนบ้านสวน', nav_club_s: 'ก๊วนเพื่อน', nav_credits: 'เครดิต',
+    theme_dark: 'โหมดมืด', theme_light: 'โหมดสว่าง', try_app: 'เข้าใช้งานแอป →', try_app_s: 'เข้าแอป →', a11y_tools: 'เครื่องมือช่วยอ่าน:', speak: 'ฟังเสียงอ่าน', stop_speak: 'หยุดอ่าน',
     motion_on: 'โมชั่นปกติ', motion_off: 'ลดการเคลื่อนไหว', fab_walk: 'ลองเดินเลย', open_real: 'เปิดแอปตัวเต็ม →',
     notif_title: 'ความเคลื่อนไหวก๊วนบ้านสวน', notif_read: 'อ่านทั้งหมด',
     sb_h2: 'ทดลองวางแผนเดิน & ดูสถิติก๊วนบ้านสวน', sb_lead: 'ลองเลื่อนตั้งเป้าหมายการเดินของคุณและดูผลลัพธ์ทันที พร้อมกราฟกิจกรรมจริงของก๊วนเพื่อนบ้าน (ข้อมูลตัวอย่าง)',
@@ -2390,8 +2526,8 @@ const I18N = {
     speech: 'ก้าวรวมใจ เพื่อสุขภาพผู้สูงอายุทุกวัน เดินจริง ตัวละครโต ชวนเพื่อนเดินเป็นก๊วน พร้อมคลัง 32 ท่าบริหารแบบคลิป 3 มิติและรูปภาพขั้นตอน',
   },
   en: {
-    brand: 'Kaoruamjai', nav_home: 'Home', nav_why: 'Why Walk', nav_play: 'Planner', nav_parts: '3 Pillars', nav_steps: '3 Steps', nav_credits: 'Credits',
-    theme_dark: 'Dark', theme_light: 'Light', try_app: 'Open App →', a11y_tools: 'Reading Tools:', speak: 'Read Aloud', stop_speak: 'Stop',
+    brand: 'Kaoruamjai', pill_3d: 'Body · Mind · Club', nav_home: 'Home', nav_why: 'Why Walk', nav_why_s: 'Why', nav_play: 'Planner', nav_parts: '3 Pillars', nav_parts_s: 'Pillars', nav_steps: '3 Steps', nav_steps_s: 'Steps', nav_club: 'Club', nav_club_s: 'Club', nav_credits: 'Credits',
+    theme_dark: 'Dark', theme_light: 'Light', try_app: 'Open App →', try_app_s: 'App →', a11y_tools: 'Reading Tools:', speak: 'Read Aloud', stop_speak: 'Stop',
     motion_on: 'Motion On', motion_off: 'Reduced Motion', fab_walk: 'Try Walk', open_real: 'Open Full App →',
     notif_title: 'Baan Suan Club Alerts', notif_read: 'Mark all read',
     sb_h2: 'Try Your Walk Plan & Live Club Stats', sb_lead: 'Adjust your daily walk goal for live readiness feedback and explore our sample neighborhood walking dashboard.',
@@ -3034,16 +3170,65 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
+const a11yToggle = document.getElementById('a11yToggle');
+const a11yPop = document.getElementById('a11yPop');
+if (a11yToggle && a11yPop) {
+  a11yToggle.onclick = (e) => {
+    e.stopPropagation();
+    const isOpen = a11yPop.classList.toggle('open');
+    a11yToggle.setAttribute('aria-expanded', String(isOpen));
+    a11yToggle.classList.toggle('on', isOpen);
+  };
+  document.addEventListener('click', (e) => {
+    if (a11yPop.classList.contains('open') && !e.target.closest('.a11y-wrap')) {
+      a11yPop.classList.remove('open');
+      a11yToggle.setAttribute('aria-expanded', 'false');
+      a11yToggle.classList.remove('on');
+    }
+  });
+}
+
 const backTop = document.getElementById('backTop');
 const header = document.getElementById('siteHeader');
-const scrollBar = document.getElementById('scrollBar');
-window.addEventListener('scroll', () => {
+const chapItems = [...document.querySelectorAll('.chap-item')];
+function updateChapterProgress() {
   const y = window.scrollY;
-  const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-  scrollBar.style.transform = `scaleX(${Math.min(1, y / max)})`;
+  const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+  const probeY = y + Math.min(220, window.innerHeight * 0.28);
+  const starts = chapItems.map((item) => {
+    const sec = document.getElementById(item.dataset.chap);
+    return sec ? sec.offsetTop : 0;
+  });
+  const docBottom = document.documentElement.scrollHeight;
+  let activeIdx = 0;
+
+  chapItems.forEach((item, i) => {
+    const start = i === 0 ? 0 : starts[i];
+    const end = i < starts.length - 1 ? starts[i + 1] : docBottom;
+    const span = Math.max(1, end - start);
+    let prog = 0;
+    if (y >= maxScroll - 8) {
+      prog = 1;
+      activeIdx = chapItems.length - 1;
+    } else if (probeY >= end) {
+      prog = 1;
+    } else if (probeY > start) {
+      prog = Math.max(0.08, Math.min(1, (probeY - start) / span));
+      activeIdx = i;
+    } else if (i === 0) {
+      prog = Math.max(0.18, Math.min(1, probeY / span));
+      activeIdx = 0;
+    }
+    const fill = item.querySelector('.chap-fill');
+    if (fill) fill.style.transform = `scaleX(${prog.toFixed(3)})`;
+    item.classList.toggle('is-done', prog >= 0.999 && i < activeIdx);
+    item.classList.toggle('is-active', i === activeIdx);
+  });
+
   header.classList.toggle('scrolled', y > 12);
   backTop.classList.toggle('on', y > 360);
-}, { passive: true });
+}
+window.addEventListener('scroll', updateChapterProgress, { passive: true });
 backTop.onclick = () => window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
 
 if ('IntersectionObserver' in window) {
@@ -3053,9 +3238,10 @@ if ('IntersectionObserver' in window) {
   }).observe(document.getElementById('heroSec'));
 }
 document.addEventListener('visibilitychange', syncMeadowLoop);
-window.addEventListener('resize', () => { drawHeroMeadow(cloudPhase); positionCatIndicator(); });
+window.addEventListener('resize', () => { drawHeroMeadow(cloudPhase); positionCatIndicator(); updateChapterProgress(); });
 
 applyAll();
+updateChapterProgress();
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   navigator.serviceWorker.register('sw.js').catch(() => {});
 }
