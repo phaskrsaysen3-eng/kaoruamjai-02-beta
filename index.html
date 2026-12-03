@@ -1707,45 +1707,153 @@ section[id]{scroll-margin-top:124px}
   .foot-cols{grid-template-columns:1fr 1fr}
 }
 @media (max-width:560px){
-  .wrap{padding:0 14px}
-  .head-inner{min-height:60px;gap:4px}
-  .brand{font-size:1rem;gap:5px}
-  .brand img{width:26px;height:26px}
-  .head-right{gap:4px}
-  .dn-switch{width:42px;height:28px;padding:2px}
-  .dn-thumb{width:22px;height:22px}
-  :root[data-theme="dark"] .dn-thumb{transform:translateX(14px)}
-  .bell-btn{width:34px;height:34px}
-  .ctrl-btn{min-height:34px;padding:0 8px;font-size:.76rem}
-  .head-cta{min-height:36px;padding:0 9px;font-size:.74rem}
-  .nav-menu-btn{width:36px;height:36px;border-radius:10px}
-  .main-nav{position:fixed;top:64px;left:12px;right:12px;width:auto}
-  .main-nav a{min-height:48px;font-size:1.02rem}
-  .a11y-inner{padding:8px 16px;justify-content:center}
+  body{line-height:1.68}
+  .wrap{padding:0 16px}
+  .head-inner{min-height:58px;gap:8px}
+  .brand{font-size:1.14rem;gap:7px}
+  .brand img{width:28px;height:28px}
+  .head-right{gap:6px}
+  .head-cta{display:none}
+  .dn-switch{width:48px;height:30px;padding:2px}
+  .dn-thumb{width:24px;height:24px}
+  :root[data-theme="dark"] .dn-thumb{transform:translateX(18px)}
+  .bell-btn{width:38px;height:38px}
+  .ctrl-btn{min-height:36px;padding:0 11px;font-size:.8rem}
+  .nav-menu-btn{width:40px;height:40px;border-radius:11px}
+  .main-nav{position:fixed;top:62px;left:14px;right:14px;width:auto}
+  .main-nav a{min-height:46px;font-size:.98rem}
+  .a11y-inner{padding:6px 14px;justify-content:center}
+  .a11y-group{gap:6px;justify-content:center}
   .a11y-lbl{display:none}
-  .hero{min-height:480px;padding:42px 16px 40px}
-  .hero h1{font-size:1.88rem}
-  .hero-sub{font-size:1.02rem}
-  .hero-ctas{flex-direction:column}
-  .hero-btn{width:100%}
-  .hero-icons{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-  .cv-mascot{height:112px}
-  .cv-phone{width:124px;height:192px}
-  .stamp-circle{width:64px;height:64px;right:8px;top:4px}
-  .feat-item{padding:18px 18px}
-  .promo-half{padding:26px 22px;border-radius:24px;flex-direction:column;align-items:flex-start}
-  .promo-char{height:132px;align-self:flex-end;margin-top:-12px}
-  .prod-grid{grid-template-columns:1fr}
-  .box-left .phone-big{width:152px;height:246px}
-  .box-left .char-side{height:132px;margin-left:-18px}
-  .price-seal{width:68px;height:68px;left:4px;top:6px}
-  .box-actions .box-cta,.box-actions .copy-btn{width:100%;justify-content:center}
-  .lab-tab{width:100%;justify-content:center}
-  .lab-stage{padding:24px 18px;border-radius:24px}
-  .lab-btn{width:100%}
-  .send-btn{width:100%}
-  .foot-cols{grid-template-columns:1fr}
-  .mini-gal{grid-template-columns:repeat(4,54px)}
+
+  /* Compact, balanced Mobile Hero */
+  .hero{min-height:0;padding:34px 16px 32px}
+  .hero-script{font-size:.92rem;margin-bottom:6px}
+  .hero h1{font-size:1.68rem;line-height:1.28}
+  .hero-rule{margin:12px auto 12px;max-width:200px}
+  .hero-sub{font-size:.95rem;line-height:1.65;max-width:34ch;margin-bottom:20px}
+  .hero-ctas{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:22px}
+  .hero-btn{min-height:48px;padding:0 12px;font-size:.88rem;gap:6px;white-space:nowrap}
+  .hero-icons{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+  .hi-item{gap:6px;font-size:.76rem;line-height:1.25}
+  .hi-ic{width:44px;height:44px;border-radius:14px}
+  .hi-ic svg{width:19px;height:19px}
+
+  /* Section typography rhythm */
+  .sec-script{font-size:1.52rem;margin-bottom:6px}
+  .sec-lead{font-size:.92rem;line-height:1.62;margin-bottom:24px;max-width:36ch}
+
+  /* Section 2: Story + 01–04 Cards */
+  .story-sec{padding:44px 0 36px}
+  .center-visual{gap:8px;margin-bottom:16px}
+  .cv-mascot{height:98px}
+  .cv-phone{width:116px;height:180px;border-radius:20px;border-width:4px}
+  .stamp-circle{width:58px;height:58px;right:6px;top:2px}
+  .stamp-circle b{font-size:.88rem}
+  .stamp-circle span{font-size:.62rem}
+  .story-grid{gap:14px}
+  .story-col{gap:12px}
+  .feat-item{padding:16px 18px;border-radius:18px}
+  .feat-num{font-size:1.65rem;margin-bottom:4px}
+  .feat-item h3{font-size:1.05rem;margin-bottom:4px}
+  .feat-item p{font-size:.92rem;line-height:1.64}
+  .story-emblem{padding:28px 20px 24px;border-radius:24px}
+  .story-emblem h3{font-size:1.15rem;margin-bottom:10px}
+  .story-emblem p{font-size:.92rem;line-height:1.66;margin-bottom:10px}
+  .ribbon-art{width:76px;margin-top:8px}
+
+  /* Section 3: Compact horizontal Dual Promo Cards */
+  .dual-sec{padding:4px 0 24px}
+  .dual-banners{gap:14px}
+  .promo-half{min-height:0;padding:20px 18px;border-radius:22px;gap:12px}
+  .promo-half.yellow .script,.promo-half.teal h3{font-size:1.34rem;margin-bottom:6px}
+  .promo-copy p{font-size:.88rem;line-height:1.56;margin-bottom:14px}
+  .promo-pill-btn{min-height:44px;padding:0 16px;font-size:.86rem}
+  .promo-char{height:106px;max-width:34%}
+
+  /* Section 4: Crisp 2x2 Product Grid */
+  .products-sec{padding:36px 0 44px}
+  .cat-tabs{margin-bottom:22px;padding:4px;gap:3px}
+  .cat-tab{min-height:38px;padding:0 12px;font-size:.82rem}
+  .prod-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .prod-inner{padding:14px 12px 14px;border-radius:20px}
+  .prod-badge{top:10px;left:10px;padding:3px 9px;font-size:.72rem}
+  .prod-art{height:112px;margin-bottom:10px}
+  .prod-art img{max-height:102px}
+  .prod-art img.phone-mini{height:102px;width:66px;border-radius:12px;border-width:2px}
+  .prod-benefit{padding:4px 9px;font-size:.74rem;margin-bottom:7px}
+  .prod-card h3{font-size:.98rem;line-height:1.3;margin-bottom:3px}
+  .prod-meta{font-size:.78rem;margin-bottom:12px}
+  .prod-foot{min-height:42px;padding:0 10px;font-size:.8rem}
+
+  /* Section 5: 3-Step Showcase */
+  .box-sec{padding:10px 0 44px}
+  .box-left{margin-bottom:-18px}
+  .box-left .phone-big{width:132px;height:214px;border-radius:22px;border-width:4px}
+  .box-left .char-side{height:116px;margin-left:-16px}
+  .price-seal{width:62px;height:62px;left:4px;top:6px}
+  .price-seal small{font-size:.64rem}
+  .price-seal b{font-size:.88rem}
+  .box-panel{padding:34px 20px 24px;border-radius:24px;min-height:0}
+  .box-panel .script{font-size:1.5rem;margin-bottom:14px}
+  .box-steps{gap:10px;font-size:.92rem;margin-bottom:18px}
+  .box-steps b{width:26px;height:26px;font-size:.82rem}
+  .box-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .box-actions .box-cta:first-child{grid-column:1 / -1}
+  .box-actions .box-cta,.box-actions .copy-btn{width:100%;min-height:44px;padding:0 12px;font-size:.84rem;justify-content:center}
+
+  /* Section 6: Compact Segmented Wellness Playground */
+  .lab-sec{padding:24px 0 48px}
+  .lab-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:16px}
+  .lab-tab{min-height:44px;padding:6px 6px;font-size:.78rem;line-height:1.2;text-align:center;justify-content:center}
+  .lab-tab svg{display:none}
+  .lab-stage{padding:22px 16px;border-radius:22px}
+  .lab-pane.active{gap:18px}
+  .breath-visual{padding:6px 0}
+  .breath-orb-wrap{width:168px;height:168px}
+  .breath-orb{width:124px;height:124px;padding:12px}
+  .breath-sec{font-size:2.1rem}
+  .breath-phase{font-size:.82rem}
+  .lab-info h3{font-size:1.26rem;margin-bottom:6px}
+  .lab-info p{font-size:.9rem;line-height:1.62;margin-bottom:14px}
+  .lab-steps-row{gap:8px;padding:10px 0;margin-bottom:16px}
+  .lab-step-pill b{font-size:1.05rem}
+  .lab-step-pill span{font-size:.78rem}
+  .lab-cta-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .lab-btn{width:100%;min-height:44px;padding:0 12px;font-size:.86rem}
+  .goal-ring-box,.goal-ring-svg{width:164px;height:164px}
+  .goal-mascot{height:84px}
+  .goal-badge-val{font-size:.92rem}
+  .goal-presets{gap:8px;margin-bottom:14px}
+  .goal-preset{min-height:52px;padding:8px 4px;border-radius:14px}
+  .goal-preset b{font-size:.98rem}
+  .goal-preset span{font-size:.74rem}
+  .goal-metrics{gap:12px;padding:10px 0;margin-bottom:16px}
+  .goal-metric b{font-size:1.25rem}
+  .prep-mascot{height:124px}
+  .prep-item{min-height:50px;padding:10px 12px;font-size:.9rem;gap:10px;border-radius:14px}
+
+  /* Section 7 & Footer */
+  .quote-band{padding:40px 18px}
+  .quote-av{width:64px;height:64px}
+  .quote-band .script{font-size:1.28rem}
+  .quote-role{font-size:.84rem;margin-bottom:10px}
+  .quote-txt{font-size:.95rem;line-height:1.7;margin-bottom:18px}
+  .site-foot{padding:40px 0 32px}
+  .foot-grid{gap:26px}
+  .dark-brand-card{padding:24px 18px;border-radius:20px}
+  .dark-brand-card .script{font-size:1.45rem}
+  .dark-brand-card p{font-size:.86rem}
+  .sub-bar input{height:44px;font-size:.9rem}
+  .send-btn{width:100%;min-height:44px;font-size:.9rem}
+  .foot-cols{grid-template-columns:1fr 1fr;gap:16px}
+  .foot-cols h4,.foot-cols a{font-size:.86rem}
+  .mini-gal{grid-template-columns:repeat(4,48px)}
+  .mini-gal img{width:48px;height:48px}
+  .copy-line{margin-top:22px;font-size:.78rem}
+  .fab-stack{right:12px;bottom:14px;gap:8px}
+  .fab-walk{min-height:44px;padding:0 15px;font-size:.84rem}
+  .back-top{width:40px;height:40px;font-size:1rem}
 }
 </style>
 <script src="js/boot.js"></script>
