@@ -455,42 +455,72 @@ section[id]{scroll-margin-top:116px}
 .a11y-group{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .a11y-lbl{font-family:var(--font-ui);font-size:.76rem;font-weight:700;color:var(--sub);margin-right:2px}
 
-/* ---------- Section 1: Atmospheric Living Meadow Hero ---------- */
+/* ---------- Section 1: Warm 3D Morning Park Hero ---------- */
 .hero{
   position:relative;
-  min-height:520px;
+  min-height:540px;
   display:flex;
   align-items:center;
   justify-content:center;
   text-align:center;
   color:#fff;
   overflow:hidden;
-  background:#2E5141;
+  background:#5BA8CE;
 }
-.hero-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero-bg-art{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center 52%;
+  display:block;
+  pointer-events:none;
+  transition:filter .3s var(--ease-out);
+}
+:root[data-theme="dark"] .hero-bg-art{
+  filter:brightness(.62) saturate(.88);
+}
+.hero-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;z-index:1}
 .hero-scrim{
   position:absolute;
   inset:0;
-  background:linear-gradient(180deg,rgba(14,32,26,.34) 0%,rgba(14,32,24,.46) 55%,rgba(10,28,18,.72) 100%);
+  z-index:1;
+  background:linear-gradient(180deg,rgba(14,42,31,.08) 0%,rgba(14,42,31,.16) 65%,rgba(12,34,24,.34) 100%);
+  pointer-events:none;
 }
 :root[data-theme="dark"] .hero-scrim{
-  background:linear-gradient(180deg,rgba(10,18,16,.52) 0%,rgba(10,20,16,.66) 60%,rgba(14,22,18,.86) 100%);
+  background:linear-gradient(180deg,rgba(10,18,16,.28) 0%,rgba(10,20,16,.44) 65%,rgba(12,20,16,.66) 100%);
 }
-.hero-body{position:relative;z-index:2;width:100%;max-width:780px;padding:58px 20px 54px}
-.hero-script{font-size:clamp(1.02rem,2.2vw,1.26rem);color:#EBF8F1;margin:0 0 8px;text-shadow:0 2px 10px rgba(0,0,0,.3)}
+.hero-body{position:relative;z-index:2;width:100%;max-width:680px;padding:44px 18px}
+.hero-glass{
+  background-color:#133629;
+  background:rgba(15,43,32,.62);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,.28);
+  border-radius:30px;
+  padding:32px 26px 28px;
+  box-shadow:0 24px 52px -18px rgba(10,28,20,.44);
+}
+:root[data-theme="dark"] .hero-glass{
+  background:rgba(14,26,21,.72);
+  border-color:rgba(255,255,255,.18);
+}
+.hero-script{font-size:clamp(1.02rem,2.1vw,1.22rem);color:#F3FBF6;margin:0 0 8px;text-shadow:0 2px 8px rgba(0,0,0,.28)}
 .hero h1{
   margin:0;
   font-family:var(--font-head);
-  font-size:clamp(1.75rem,3.4vw,2.6rem);
+  font-size:clamp(1.7rem,3.1vw,2.42rem);
   font-weight:700;
-  letter-spacing:.01em;
+  letter-spacing:.005em;
   line-height:1.26;
-  text-shadow:0 4px 20px rgba(0,0,0,.32);
+  text-shadow:0 3px 14px rgba(0,0,0,.28);
 }
-.hero-rule{display:flex;align-items:center;justify-content:center;gap:14px;margin:16px auto 12px;max-width:300px}
+.hero-rule{display:flex;align-items:center;justify-content:center;gap:14px;margin:14px auto 12px;max-width:260px}
 .hero-rule::before,.hero-rule::after{content:"";flex:1;height:1px;background:rgba(255,255,255,.55)}
-.hero-sub{margin:0 auto 26px;max-width:520px;font-size:.98rem;color:#F5FAF7;text-shadow:0 2px 8px rgba(0,0,0,.28)}
-.hero-ctas{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-bottom:32px}
+.hero-sub{margin:0 auto 22px;max-width:500px;font-size:.98rem;color:#F5FAF7;text-shadow:0 1px 6px rgba(0,0,0,.25)}
+.hero-ctas{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-bottom:26px}
 .hero-btn{
   height:48px;
   padding:0 24px;
@@ -504,12 +534,12 @@ section[id]{scroll-margin-top:116px}
   transition:transform .16s var(--ease-out),background .16s;
 }
 .hero-btn:active{transform:scale(.97)}
-.hero-btn.primary{background:#fff;color:#144935;box-shadow:0 14px 28px -10px rgba(0,0,0,.38)}
+.hero-btn.primary{background:#fff;color:#144935;box-shadow:0 12px 24px -10px rgba(0,0,0,.32)}
 .hero-btn.primary:hover{background:#ECF8F2;transform:translateY(-2px)}
-.hero-btn.ghost{background:rgba(14,32,24,.48);color:#fff;border:1.5px solid rgba(255,255,255,.68);backdrop-filter:blur(8px)}
-.hero-btn.ghost:hover{background:rgba(29,111,81,.78);transform:translateY(-2px)}
+.hero-btn.ghost{background:rgba(14,32,24,.56);color:#fff;border:1.5px solid rgba(255,255,255,.72)}
+.hero-btn.ghost:hover{background:rgba(29,111,81,.86);transform:translateY(-2px)}
 
-.hero-icons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;max-width:540px;margin:0 auto}
+.hero-icons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:520px;margin:0 auto}
 .hi-item{
   display:flex;
   flex-direction:column;
@@ -519,22 +549,21 @@ section[id]{scroll-margin-top:116px}
   font-size:.82rem;
   font-weight:600;
   color:#fff;
-  text-shadow:0 2px 8px rgba(0,0,0,.34);
+  text-shadow:0 1px 6px rgba(0,0,0,.3);
   cursor:pointer;
 }
 .hi-ic{
   width:46px;
   height:46px;
   border-radius:16px;
-  border:1.5px solid rgba(255,255,255,.65);
-  background:rgba(16,36,28,.38);
-  backdrop-filter:blur(8px);
+  border:1.5px solid rgba(255,255,255,.62);
+  background:rgba(16,40,30,.46);
   display:flex;
   align-items:center;
   justify-content:center;
   transition:transform .22s var(--ease-out),background .18s var(--ease-out);
 }
-.hi-item:hover .hi-ic{transform:translateY(-3px);background:rgba(29,111,81,.78)}
+.hi-item:hover .hi-ic{transform:translateY(-3px);background:rgba(29,111,81,.86)}
 
 /* ---------- Section 2: Sculpted Botanical Center Arch + 01–04 ---------- */
 .story-sec{padding:76px 0 80px;background:var(--bg)}
@@ -2062,38 +2091,41 @@ section[id]{scroll-margin-top:116px}
 </header>
 
 <main id="main">
-  <!-- Section 1: Hero -->
+  <!-- Section 1: Warm 3D Morning Park Hero -->
   <section class="hero" id="heroSec">
-    <canvas class="hero-canvas" id="heroCanvas"></canvas>
+    <img class="hero-bg-art" src="img/hero-morning-park.jpg" alt="" aria-hidden="true">
+    <canvas class="hero-canvas" id="heroCanvas" aria-hidden="true"></canvas>
     <div class="hero-scrim" aria-hidden="true"></div>
     <div class="hero-body">
-      <p class="hero-script script" data-i18n="hero_kicker">เดินจริง · ตัวละครโต · ชวนเพื่อนเดินเป็นก๊วน</p>
-      <h1 data-i18n="hero_h1">ก้าวรวมใจ เพื่อสุขภาพผู้สูงอายุทุกวัน</h1>
-      <div class="hero-rule" aria-hidden="true">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21V9M12 13c-3.5-4.5-7-3-7 0s3.5 4 7 0zm0-2c3.5-4.5 7-3 7 0s-3.5 4-7 0z"/></svg>
-      </div>
-      <p class="hero-sub" data-i18n="hero_sub">ตัวหนีบนับก้าวและแอปดูแลสุขภาพเพื่อผู้สูงอายุ อ่านง่าย ปุ่มใหญ่</p>
-      <div class="hero-ctas">
-        <a class="hero-btn primary" href="app.html#/step" data-i18n="hero_cta_app">ลองใช้แอปเลย →</a>
-        <button type="button" class="hero-btn ghost" id="quickDemoBtn" data-i18n="hero_cta_demo">▶ ดูตัวอย่างป๊อปอัพ</button>
-      </div>
-      <div class="hero-icons">
-        <button type="button" class="hi-item" data-modal="walk">
-          <span class="hi-ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="13" cy="5" r="2"/><path d="M9 20l2-6 3 2v4M7 13l3-4 4 1 3 3"/></svg></span>
-          <span data-i18n="hi_1">ลองจับเวลาเดิน</span>
-        </button>
-        <button type="button" class="hi-item" data-modal="buddy">
-          <span class="hi-ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3l2.4 5 5.6.8-4 3.9 1 5.6-5-2.7-5 2.7 1-5.6-4-3.9 5.6-.8z"/></svg></span>
-          <span data-i18n="hi_2">ตัวละคร 3D โตได้</span>
-        </button>
-        <button type="button" class="hi-item" data-modal="guides">
-          <span class="hi-ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><polygon points="6 4 20 12 6 20 6 4"/></svg></span>
-          <span data-i18n="hi_3">คลัง 32 ท่า 3D</span>
-        </button>
-        <button type="button" class="hi-item" data-modal="club">
-          <span class="hi-ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 19c1-3 3-4.5 6-4.5s5 1.5 6 4.5M15 19c.6-2 2-3.2 4-3.5"/></svg></span>
-          <span data-i18n="hi_4">ก๊วนเพื่อนบ้าน</span>
-        </button>
+      <div class="hero-glass">
+        <p class="hero-script script" data-i18n="hero_kicker">เดินจริง · ตัวละครโต · ชวนเพื่อนเดินเป็นก๊วน</p>
+        <h1 data-i18n="hero_h1">ก้าวรวมใจ เพื่อสุขภาพผู้สูงอายุทุกวัน</h1>
+        <div class="hero-rule" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21V9M12 13c-3.5-4.5-7-3-7 0s3.5 4 7 0zm0-2c3.5-4.5 7-3 7 0s-3.5 4-7 0z"/></svg>
+        </div>
+        <p class="hero-sub" data-i18n="hero_sub">แอปดูแลสุขภาพและชวนเดินสำหรับผู้สูงอายุ อ่านง่าย ปุ่มใหญ่ ใช้งานสะดวก</p>
+        <div class="hero-ctas">
+          <a class="hero-btn primary" href="app.html#/step" data-i18n="hero_cta_app">ลองใช้แอปเลย →</a>
+          <button type="button" class="hero-btn ghost" id="quickDemoBtn" data-i18n="hero_cta_demo">▶ ดูตัวอย่างป๊อปอัพ</button>
+        </div>
+        <div class="hero-icons">
+          <button type="button" class="hi-item" data-modal="walk">
+            <span class="hi-ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="13" cy="5" r="2"/><path d="M9 20l2-6 3 2v4M7 13l3-4 4 1 3 3"/></svg></span>
+            <span data-i18n="hi_1">ลองจับเวลาเดิน</span>
+          </button>
+          <button type="button" class="hi-item" data-modal="buddy">
+            <span class="hi-ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3l2.4 5 5.6.8-4 3.9 1 5.6-5-2.7-5 2.7 1-5.6-4-3.9 5.6-.8z"/></svg></span>
+            <span data-i18n="hi_2">ตัวละคร 3D โตได้</span>
+          </button>
+          <button type="button" class="hi-item" data-modal="guides">
+            <span class="hi-ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><polygon points="6 4 20 12 6 20 6 4"/></svg></span>
+            <span data-i18n="hi_3">คลัง 32 ท่า 3D</span>
+          </button>
+          <button type="button" class="hi-item" data-modal="club">
+            <span class="hi-ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 19c1-3 3-4.5 6-4.5s5 1.5 6 4.5M15 19c.6-2 2-3.2 4-3.5"/></svg></span>
+            <span data-i18n="hi_4">ก๊วนเพื่อนบ้าน</span>
+          </button>
+        </div>
       </div>
     </div>
   </section>
@@ -2438,7 +2470,7 @@ const I18N = {
       { txt: 'คลัง 32 ท่าบริหารแบบคลิป 3D + รูปภาพ พร้อมใช้งานแล้ว', time: 'วันนี้', unread: true },
     ],
     hero_kicker: 'เดินจริง · ตัวละครโต · ชวนเพื่อนเดินเป็นก๊วน', hero_h1: 'ก้าวรวมใจ เพื่อสุขภาพผู้สูงอายุทุกวัน',
-    hero_sub: 'ตัวหนีบนับก้าวและแอปดูแลสุขภาพเพื่อผู้สูงอายุ อ่านง่าย ปุ่มใหญ่',
+    hero_sub: 'แอปดูแลสุขภาพและชวนเดินสำหรับผู้สูงอายุ อ่านง่าย ปุ่มใหญ่ ใช้งานสะดวก',
     hero_cta_app: 'ลองใช้แอปเลย →', hero_cta_demo: '▶ ดูตัวอย่างป๊อปอัพ',
     hi_1: 'ลองจับเวลาเดิน', hi_2: 'ตัวละคร 3D โตได้', hi_3: 'คลัง 32 ท่า 3D', hi_4: 'ก๊วนเพื่อนบ้าน',
     story_h2: 'ทำไมต้องเดินด้วยกันทุกวัน', story_lead: 'ออกแบบจากข้อมูลจริงของผู้สูงอายุไทย เชื่อมสุขภาพกาย ใจ และสังคมอย่างปลอดภัย',
@@ -2504,7 +2536,7 @@ const I18N = {
       { txt: 'All 32 guided 3D + illustrated exercises are ready to explore', time: 'Today', unread: true },
     ],
     hero_kicker: 'Real Steps · Growing 3D Buddy · Neighborhood Club', hero_h1: 'Kaoruamjai — Everyday Senior Wellness',
-    hero_sub: 'Elder-friendly step clip & holistic health app designed for clarity and daily joy.',
+    hero_sub: 'Elder-friendly walking & holistic health app — clear text, big buttons, effortless daily joy.',
     hero_cta_app: 'Try the App Now →', hero_cta_demo: '▶ Interactive Demo',
     hi_1: 'Walk Timer', hi_2: '3D Growing Buddy', hi_3: '32 3D Exercises', hi_4: 'Trusted Neighbors',
     story_h2: 'Why Walk Together Every Day', story_lead: 'Grounded in real senior health data to connect Body, Mind, and Community safely.',
@@ -2571,6 +2603,7 @@ toastEl.onclick = () => { clearTimeout(toastTimer); toastEl.classList.remove('on
 
 function drawHeroMeadow(phase = 0) {
   const c = document.getElementById('heroCanvas');
+  if (!c) return;
   const ctx = c.getContext('2d');
   const rect = c.parentElement.getBoundingClientRect();
   const dpr = Math.min(2, window.devicePixelRatio || 1);
@@ -2581,72 +2614,44 @@ function drawHeroMeadow(phase = 0) {
     c.height = H * dpr;
   }
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, W, H);
 
   const isDark = theme === 'dark';
-  const sky = ctx.createLinearGradient(0, 0, 0, H * 0.68);
-  sky.addColorStop(0, isDark ? '#1A2D33' : '#8DB1B8');
-  sky.addColorStop(0.55, isDark ? '#243C3F' : '#B2CCC7');
-  sky.addColorStop(1, isDark ? '#2E463F' : '#D5E1D2');
-  ctx.fillStyle = sky;
+
+  // Soft golden morning sunlight glow radiating gently from center horizon
+  const sunGlow = ctx.createRadialGradient(W * 0.5, H * 0.55, 10, W * 0.5, H * 0.55, Math.max(W, H) * 0.52);
+  sunGlow.addColorStop(0, isDark ? 'rgba(255,214,130,.12)' : 'rgba(255,244,196,.34)');
+  sunGlow.addColorStop(0.55, isDark ? 'rgba(255,214,130,.04)' : 'rgba(255,235,165,.12)');
+  sunGlow.addColorStop(1, 'rgba(255,235,165,0)');
+  ctx.fillStyle = sunGlow;
   ctx.fillRect(0, 0, W, H);
 
-  ctx.fillStyle = isDark ? 'rgba(255,255,255,.07)' : 'rgba(255,255,255,.32)';
-  for (let i = 0; i < 5; i++) {
-    const cx = ((W * (0.1 + i * 0.22) + phase * (10 + i * 3)) % (W + 220)) - 110;
+  // Fluffy drifting clouds across upper morning sky
+  ctx.fillStyle = isDark ? 'rgba(255,255,255,.10)' : 'rgba(255,255,255,.46)';
+  for (let i = 0; i < 4; i++) {
+    const cx = ((W * (0.12 + i * 0.27) + phase * (12 + i * 3.5)) % (W + 240)) - 120;
+    const cy = H * (0.14 + (i % 2) * 0.1);
     ctx.beginPath();
-    ctx.ellipse(cx, H * (0.2 + (i % 3) * 0.08), 92, 22, 0, 0, Math.PI * 2);
+    ctx.arc(cx - 24, cy + 4, 18, 0, Math.PI * 2);
+    ctx.arc(cx, cy - 4, 24, 0, Math.PI * 2);
+    ctx.arc(cx + 26, cy + 3, 17, 0, Math.PI * 2);
     ctx.fill();
   }
 
-  ctx.fillStyle = isDark ? '#274231' : '#739A74';
-  ctx.beginPath();
-  ctx.moveTo(0, H * 0.62);
-  ctx.quadraticCurveTo(W * 0.35, H * 0.52, W * 0.72, H * 0.61);
-  ctx.quadraticCurveTo(W * 0.88, H * 0.64, W, H * 0.58);
-  ctx.lineTo(W, H);
-  ctx.lineTo(0, H);
-  ctx.closePath();
-  ctx.fill();
-
-  const tx = W * 0.72;
-  const ty = H * 0.60;
-  const sway = Math.sin(phase * 1.1) * 2.5;
-  ctx.strokeStyle = isDark ? '#24201A' : '#3B362C';
-  ctx.lineWidth = Math.max(9, W * 0.012);
+  // Gentle soaring morning birds
+  ctx.strokeStyle = isDark ? 'rgba(255,255,255,.32)' : 'rgba(28,74,92,.42)';
+  ctx.lineWidth = 1.8;
   ctx.lineCap = 'round';
-  ctx.beginPath();
-  ctx.moveTo(tx, ty + 20);
-  ctx.quadraticCurveTo(tx + 4, ty - 70, tx - 4 + sway * 0.4, ty - 140);
-  ctx.stroke();
-
-  const s = W > 700 ? 1.05 : 0.62;
-  const leaves = [
-    [-85, -160, 48, isDark ? '#1D3E23' : '#356632'],
-    [-38, -192, 58, isDark ? '#224829' : '#3D7637'],
-    [22, -200, 62, isDark ? '#28522E' : '#46823D'],
-    [82, -168, 52, isDark ? '#1F4225' : '#366832'],
-    [-16, -150, 58, isDark ? '#2C5C33' : '#4E8F43'],
-    [52, -145, 50, isDark ? '#254F2B' : '#43803A'],
-  ];
-  for (const [dx, dy, r, col] of leaves) {
-    ctx.fillStyle = col;
+  for (let b = 0; b < 3; b++) {
+    const bx = ((W * (0.2 + b * 0.24) + phase * (18 + b * 4)) % (W + 140)) - 70;
+    const by = H * (0.16 + b * 0.045) + Math.sin(phase * 2.4 + b * 1.7) * 5;
+    const wing = Math.sin(phase * 4.5 + b * 1.9) * 3.5;
     ctx.beginPath();
-    ctx.arc(tx + dx * s + sway, ty + dy * 0.88, r * s, 0, Math.PI * 2);
-    ctx.fill();
+    ctx.moveTo(bx - 8, by + wing);
+    ctx.quadraticCurveTo(bx - 3, by - 4, bx, by);
+    ctx.quadraticCurveTo(bx + 3, by - 4, bx + 8, by + wing);
+    ctx.stroke();
   }
-
-  const grass = ctx.createLinearGradient(0, H * 0.54, 0, H);
-  grass.addColorStop(0, isDark ? '#294A23' : '#659642');
-  grass.addColorStop(0.5, isDark ? '#1D3719' : '#4A792F');
-  grass.addColorStop(1, isDark ? '#132612' : '#294F1E');
-  ctx.fillStyle = grass;
-  ctx.beginPath();
-  ctx.moveTo(0, H * 0.56);
-  ctx.quadraticCurveTo(W * 0.42, H * 0.51, W, H * 0.62);
-  ctx.lineTo(W, H);
-  ctx.lineTo(0, H);
-  ctx.closePath();
-  ctx.fill();
 }
 
 function tickMeadow() {
