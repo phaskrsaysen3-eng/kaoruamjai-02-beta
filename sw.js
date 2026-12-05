@@ -1,9 +1,9 @@
 // ก้าวรวมใจ — service worker: ใช้เครือข่ายก่อนเสมอ (ได้ไฟล์ใหม่ล่าสุด) ถ้าเน็ตหลุดค่อยใช้สำเนาในเครื่อง
 // ไม่แคช /api/ เพราะข้อมูลการเดินและคำของานอดิเรกต้องเรียกเซิร์ฟเวอร์จริงเท่านั้น
-const CACHE = 'kaoruamjai-v39';
+const CACHE = 'kaoruamjai-v41';
 const SHELL = [
   './', 'app.html', 'credits.html', '404.html', 'manifest.webmanifest', 'favicon.ico',
-  'css/app.css', 'css/site.css',
+  'css/app.css', 'css/site.css', 'css/tokens.css', 'css/base.css', 'css/home.css',
   'js/boot.js', 'js/nomodule.js', 'js/app.js', 'js/site.js', 'js/pwa.js', 'js/store.js', 'js/ui.js', 'js/health.js', 'js/extras.js', 'js/questions.js',
   'js/character3d.js', 'js/exercise-3d.js', 'js/exercise-illustrations.js', 'js/exercise-guide-ui.js', 'js/vendor/three.module.min.js',
   'js/core/gait.js', 'js/core/score.js', 'js/core/sign.js', 'js/core/progress.js', 'js/core/assess.js', 'js/core/stats.js',
