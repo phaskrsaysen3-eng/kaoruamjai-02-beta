@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#1B5E3A">
-<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0B140E">
+<meta name="color-scheme" content="dark light">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="ก้าวรวมใจ">
@@ -27,10 +27,18 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;600;700&family=Prompt:wght@600;700&display=swap" rel="stylesheet">
-<script>document.documentElement.classList.add('js');</script>
-<link rel="stylesheet" href="css/tokens.css">
-<link rel="stylesheet" href="css/base.css">
-<link rel="stylesheet" href="css/home.css">
+<script>
+document.documentElement.classList.add('js');
+try {
+  if (localStorage.getItem('kj_theme') === 'light') document.documentElement.setAttribute('data-theme', 'light');
+  else document.documentElement.setAttribute('data-theme', 'dark');
+} catch (e) {
+  document.documentElement.setAttribute('data-theme', 'dark');
+}
+</script>
+<link rel="stylesheet" href="css/tokens.css?v=50">
+<link rel="stylesheet" href="css/base.css?v=50">
+<link rel="stylesheet" href="css/home.css?v=50">
 <script src="js/boot.js"></script>
 </head>
 <body>
@@ -42,8 +50,9 @@
       <img src="assets/logo.svg" alt="" width="32" height="32">
       <span data-i18n="brand">ก้าวรวมใจ</span>
     </a>
+
     <div class="head-right">
-      <button type="button" class="dn-switch" id="themeBtn" role="switch" aria-checked="false" aria-label="สลับโหมดกลางวันและกลางคืน" title="สลับโหมดสว่างและโหมดมืด">
+      <button type="button" class="dn-switch" id="themeBtn" role="switch" aria-checked="true" aria-label="สลับโหมดกลางวันและกลางคืน" title="สลับโหมดมืดและโหมดสว่าง">
         <span class="dn-sky" aria-hidden="true">
           <span class="dn-cloud"></span>
           <svg class="dn-stars" aria-hidden="true" width="16" height="14" viewBox="0 0 16 14" fill="currentColor"><circle cx="3" cy="4" r="1.2"/><circle cx="11" cy="2.5" r="1"/><circle cx="8" cy="9.5" r="1.3"/><circle cx="14" cy="8" r=".9"/></svg>
@@ -153,41 +162,57 @@
       <p class="sec-lead" data-i18n="story_lead">ออกแบบจากข้อมูลจริงของผู้สูงอายุไทย เชื่อมสุขภาพกาย ใจ และสังคมอย่างปลอดภัย</p>
 
       <div class="center-visual" data-reveal>
-        <img class="cv-mascot" src="assets/character/greet.png" width="167" height="251" alt="ตัวละครก้าวรวมใจทักทาย">
-        <img class="cv-phone" src="img/app-step.png" width="390" height="844" alt="หน้าแอปภารกิจเดิน 15 นาที">
-        <img class="cv-mascot" src="assets/character/happy.png" width="162" height="257" alt="ตัวละครก้าวรวมใจดีใจ">
-        <div class="stamp-circle" aria-hidden="true"><b data-i18n="stamp_top">32 ท่า</b><span data-i18n="stamp_sub">3D และภาพ</span></div>
+        <img class="cv-mascot mascot-bob" src="assets/character/greet.png" width="167" height="251" alt="ตัวละครก้าวรวมใจทักทาย">
+        <div class="cv-phone-stage">
+          <img class="cv-phone" src="img/app-step.png" width="390" height="844" alt="หน้าแอปภารกิจเดิน 15 นาที">
+          <div class="stamp-circle" aria-hidden="true"><b data-i18n="stamp_top">32 ท่า</b><span data-i18n="stamp_sub">3D และภาพ</span></div>
+        </div>
+        <img class="cv-mascot mascot-bob delay-b" src="assets/character/happy.png" width="162" height="257" alt="ตัวละครก้าวรวมใจดีใจ">
       </div>
 
       <div class="story-grid">
         <div class="story-col left">
           <article class="feat-item sheen-surface" data-reveal style="--i:0">
-            <div class="feat-num n1 tnum">01</div>
+            <div class="feat-head-row">
+              <div class="feat-num n1 tnum">01</div>
+              <span class="feat-kpi tnum" data-count-to="37.9" data-count-decimals="1" data-count-suffix="%">37.9%</span>
+            </div>
             <h3 data-i18n="f1_h">เพียง 37.9% ที่เดินสม่ำเสมอ</h3>
             <p data-i18n="f1_p">ผู้สูงอายุไทยเพียง 37.9% ออกกำลังกายประจำ (สนง.สถิติฯ 2567) เป้าหมายวันละ 15 นาทีช่วยให้เริ่มได้จริง</p>
           </article>
           <article class="feat-item sheen-surface" data-reveal style="--i:1">
-            <div class="feat-num n2 tnum">02</div>
+            <div class="feat-head-row">
+              <div class="feat-num n2 tnum">02</div>
+              <span class="feat-kpi tnum" data-i18n="kpi_2">1 ใน 3</span>
+            </div>
             <h3 data-i18n="f2_h">สูงสุด 1 ใน 3 โดดเดี่ยวทางสังคม</h3>
             <p data-i18n="f2_p">องค์การอนามัยโลก (WHO 2568) ชี้ว่าการเดินกับเพื่อนบ้านช่วยลดความเหงาและเพิ่มความสม่ำเสมอได้ดีขึ้น</p>
           </article>
         </div>
 
         <aside class="story-emblem" data-reveal style="--i:1">
-          <h3 data-i18n="rib_h">ก้าวรวมใจ 3 มิติสุขภาพ</h3>
-          <p data-i18n="rib_p1">ระบบดูแลสุขภาพผู้สูงอายุ 3 มิติ กาย ใจ และสังคม ที่เปลี่ยนการเดินธรรมดาในหมู่บ้านให้สนุกและอบอุ่น</p>
-          <p data-i18n="rib_p2">คัดกรองความพร้อมด้วยเกณฑ์ Par-Q+ และแบบประเมิน Steadi ปรับท่าตามสภาพร่างกายจริง พร้อมระบบพักฟื้นอัตโนมัติ</p>
-          <img class="ribbon-art" src="assets/character/main.png" width="299" height="509" alt="ตัวละครก้าวรวมใจ">
+          <div class="emblem-copy">
+            <h3 data-i18n="rib_h">ก้าวรวมใจ 3 มิติสุขภาพ</h3>
+            <p data-i18n="rib_p1">ระบบดูแลสุขภาพผู้สูงอายุ 3 มิติ กาย ใจ และสังคม ที่เปลี่ยนการเดินธรรมดาในหมู่บ้านให้สนุกและอบอุ่น</p>
+            <p data-i18n="rib_p2">คัดกรองความพร้อมด้วยเกณฑ์ Par-Q+ และแบบประเมิน Steadi ปรับท่าตามสภาพร่างกายจริง พร้อมระบบพักฟื้นอัตโนมัติ</p>
+          </div>
+          <img class="ribbon-art mascot-bob" src="assets/character/main.png" width="299" height="509" alt="ตัวละครก้าวรวมใจ">
         </aside>
 
         <div class="story-col right">
           <article class="feat-item sheen-surface" data-reveal style="--i:2">
-            <div class="feat-num n3 tnum">03</div>
+            <div class="feat-head-row">
+              <div class="feat-num n3 tnum">03</div>
+              <span class="feat-kpi tnum" data-count-to="121921">121,921</span>
+            </div>
             <h3 data-i18n="f3_h">ก๊วนปิด ปลอดภัยจากมิจฉาชีพ</h3>
             <p data-i18n="f3_p">จากคดีหลอกลวงออนไลน์ 121,921 คดีใน 4 เดือน ก้าวรวมใจจึงเป็นก๊วนปิดเฉพาะเพื่อนบ้านที่รู้จักกันเท่านั้น</p>
           </article>
           <article class="feat-item sheen-surface" data-reveal style="--i:3">
-            <div class="feat-num n4 tnum">04</div>
+            <div class="feat-head-row">
+              <div class="feat-num n4 tnum">04</div>
+              <span class="feat-kpi tnum" data-i18n="kpi_4">32 ท่า</span>
+            </div>
             <h3 data-i18n="f4_h">คลัง 32 ท่าบริหาร 2 โหมด</h3>
             <p data-i18n="f4_p">มีครบทั้งคลิป 3 มิติหมุนได้ 360° และรูปภาพพร้อมคำบรรยายทีละขั้น ปรับช้าลง 0.5× เพื่อทำตามอย่างมั่นใจ</p>
           </article>
@@ -210,7 +235,7 @@
             <p data-i18n="b1_p">เดินครบ 15 นาที ตัวละครโตขึ้นทีละขั้น หมุนดูรอบตัว 360° และสลับโหมด 2D หรือ 3D ได้ทันที</p>
             <button type="button" class="promo-pill-btn" data-modal="buddy" data-i18n="b1_cta">เปิดป๊อปอัพตัวละคร</button>
           </div>
-          <img class="promo-char" src="assets/character/happy.png" width="162" height="257" alt="ตัวละคร 3D">
+          <img class="promo-char mascot-bob" src="assets/character/happy.png" width="162" height="257" alt="ตัวละคร 3D">
         </div>
 
         <div class="promo-half teal sheen-surface" data-reveal style="--i:1">
@@ -223,7 +248,7 @@
             <p data-i18n="b2_p">อบอุ่นร่างกาย เสริมแรง ทรงตัว และท่านั่งพักฟื้น ดูได้ทั้งคลิป 3D และรูปภาพพร้อมเสียงอ่าน</p>
             <button type="button" class="promo-pill-btn" data-modal="guides" data-i18n="b2_cta">ดูตัวอย่างคลัง 32 ท่า</button>
           </div>
-          <img class="promo-char" src="assets/character/run.png" width="152" height="221" alt="ออกกำลังกาย 32 ท่า">
+          <img class="promo-char mascot-bob delay-b" src="assets/character/run.png" width="152" height="221" alt="ออกกำลังกาย 32 ท่า">
         </div>
       </div>
     </div>
@@ -273,6 +298,13 @@
             <span class="prod-benefit" data-i18n="c3_tag">ก๊วนปิดปลอดภัย</span>
             <h3 data-i18n="c3_h">ก๊วนเพื่อนบ้านสวน</h3>
             <div class="prod-meta" data-i18n="c3_m">สมาชิก 5 คน อันดับ 1 ตำบล</div>
+            <div class="club-av-stack" aria-hidden="true">
+              <img src="assets/character/head_happy.png" width="32" height="32" alt="">
+              <img src="assets/character/head_greet.png" width="32" height="32" alt="">
+              <img src="assets/character/head_cute.png" width="32" height="32" alt="">
+              <img src="assets/character/head_main.png" width="32" height="32" alt="">
+              <span class="club-av-more tnum">+1</span>
+            </div>
             <span class="prod-foot" data-i18n="c3_b">ส่งกำลังใจให้ก๊วน</span>
           </div>
         </article>
@@ -298,7 +330,7 @@
         <div class="box-left">
           <div class="price-seal"><small data-i18n="seal_s">ใช้งานทันที</small><b data-i18n="seal_b">ฟรี 100%</b></div>
           <img class="phone-big" src="img/app-me.webp" width="390" height="844" alt="หน้าจอแอปตัวละครก้าวรวมใจ">
-          <img class="char-side" src="assets/character/greet.png" width="167" height="251" alt="ตัวละครก้าวรวมใจ">
+          <img class="char-side mascot-bob" src="assets/character/greet.png" width="167" height="251" alt="ตัวละครก้าวรวมใจ">
         </div>
         <div class="box-panel">
           <h2 class="script" data-i18n="st_h">เริ่มต้นดูแลสุขภาพง่ายใน 3 ขั้นตอน</h2>
@@ -327,19 +359,22 @@
       <h2 class="sec-script script" data-i18n="lab_h2">ลองเล่นเครื่องมือดูแลสุขภาพวันนี้</h2>
       <p class="sec-lead" data-i18n="lab_lead">แตะสลับโหมดด้านล่างเพื่อลองฝึกหายใจ คำนวณก้าวเดิน และเช็กความพร้อมก่อนออกเดินได้ทันที</p>
 
-      <div class="lab-tabs" role="tablist" aria-label="เครื่องมือดูแลสุขภาพ">
-        <button type="button" class="lab-tab active" role="tab" aria-selected="true" data-lab="breath">
-          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg>
-          <span data-i18n="lab_t1">ฝึกหายใจ 4-4-4</span>
-        </button>
-        <button type="button" class="lab-tab" role="tab" aria-selected="false" data-lab="goal">
-          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="13" cy="5" r="2"/><path d="M9 20l2-6 3 2v4M7 13l3-4 4 1 3 3"/></svg>
-          <span data-i18n="lab_t2">คำนวณเป้าเดิน</span>
-        </button>
-        <button type="button" class="lab-tab" role="tab" aria-selected="false" data-lab="prep">
-          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-          <span data-i18n="lab_t3">เช็กพร้อมก่อนเดิน</span>
-        </button>
+      <div class="lab-tabs-wrap">
+        <div class="lab-tabs" id="labTabs" role="tablist" aria-label="เครื่องมือดูแลสุขภาพ">
+          <span class="lab-indicator" id="labIndicator" aria-hidden="true"></span>
+          <button type="button" class="lab-tab active" role="tab" aria-selected="true" data-lab="breath">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg>
+            <span data-i18n="lab_t1">ฝึกหายใจ 4-4-4</span>
+          </button>
+          <button type="button" class="lab-tab" role="tab" aria-selected="false" data-lab="goal">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="13" cy="5" r="2"/><path d="M9 20l2-6 3 2v4M7 13l3-4 4 1 3 3"/></svg>
+            <span data-i18n="lab_t2">คำนวณเป้าเดิน</span>
+          </button>
+          <button type="button" class="lab-tab" role="tab" aria-selected="false" data-lab="prep">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            <span data-i18n="lab_t3">เช็กพร้อมก่อนเดิน</span>
+          </button>
+        </div>
       </div>
 
       <div class="lab-stage" data-reveal>
@@ -438,7 +473,7 @@
               </button>
             </div>
             <div class="lab-cta-row">
-              <button type="button" class="lab-btn" data-modal="walk" data-i18n="pr_cta">ทดลองจับเวลาเดินเลย</button>
+              <button type="button" class="lab-btn" id="prepWalkCta" data-modal="walk" data-i18n="pr_cta">ทดลองจับเวลาเดินเลย</button>
             </div>
           </div>
         </div>
@@ -577,6 +612,7 @@ const I18N = {
     hi_1: 'ลองจับเวลาเดิน', hi_2: 'ตัวละคร 3D โตได้', hi_3: 'คลัง 32 ท่า 3D', hi_4: 'ก๊วนเพื่อนบ้าน',
     story_h2: 'ทำไมต้องเดินด้วยกันทุกวัน', story_lead: 'ออกแบบจากข้อมูลจริงของผู้สูงอายุไทย เชื่อมสุขภาพกาย ใจ และสังคมอย่างปลอดภัย',
     stamp_top: '32 ท่า', stamp_sub: '3D และภาพ',
+    kpi_2: '1 ใน 3', kpi_4: '32 ท่า',
     f1_h: 'เพียง 37.9% ที่เดินสม่ำเสมอ', f1_p: 'ผู้สูงอายุไทยเพียง 37.9% ออกกำลังกายประจำ (สนง.สถิติฯ 2567) เป้าหมายวันละ 15 นาทีช่วยให้เริ่มได้จริง',
     f2_h: 'สูงสุด 1 ใน 3 โดดเดี่ยวทางสังคม', f2_p: 'องค์การอนามัยโลก (WHO 2568) ชี้ว่าการเดินกับเพื่อนบ้านช่วยลดความเหงาและเพิ่มความสม่ำเสมอได้ดีขึ้น',
     rib_h: 'ก้าวรวมใจ 3 มิติสุขภาพ', rib_p1: 'ระบบดูแลสุขภาพผู้สูงอายุ 3 มิติ กาย ใจ และสังคม ที่เปลี่ยนการเดินธรรมดาในหมู่บ้านให้สนุกและอบอุ่น',
@@ -637,6 +673,7 @@ const I18N = {
     hi_1: 'Walk Timer', hi_2: '3D Growing Buddy', hi_3: '32 3D Exercises', hi_4: 'Trusted Neighbors',
     story_h2: 'Why Walk Together Every Day', story_lead: 'Grounded in real senior health data to connect Body, Mind, and Community safely.',
     stamp_top: '32 Moves', stamp_sub: '3D and Guides',
+    kpi_2: '1 in 3', kpi_4: '32 Moves',
     f1_h: 'Only 37.9% Exercise Regularly', f1_p: 'Thailand NSO (2024) reports just 37.9% of older adults exercise consistently. A gentle 15-minute daily walk builds lasting habits.',
     f2_h: 'Up to 1 in 3 Feel Isolated', f2_p: 'WHO (2025) highlights that walking with trusted neighbors eases loneliness and keeps seniors active far longer.',
     rib_h: 'Kaoruamjai 3 Pillars', rib_p1: 'A holistic Body, Mind, and Social wellness companion turning morning neighborhood walks into a warm daily ritual.',
@@ -679,7 +716,7 @@ const I18N = {
 };
 
 let lang = localStorage.getItem('kj_lang') === 'en' ? 'en' : 'th';
-let theme = localStorage.getItem('kj_theme') === 'dark' ? 'dark' : 'light';
+let theme = localStorage.getItem('kj_theme') === 'light' ? 'light' : 'dark';
 let sizeIdx = Number(localStorage.getItem('kj_size') || 0) % 3;
 let reducedMotion = localStorage.getItem('kj_motion') === 'reduced' || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 let quoteIdx = 0;
@@ -688,25 +725,50 @@ let toastTimer = null;
 let walkInterval = null;
 let walkSec = 0;
 
-/* ---------- Scroll Reveal Choreography (Trigger Gently Once User Scrolls) ---------- */
+/* ---------- Calm Kinetic Scroll Reveal + Stat Count-Up ---------- */
 const revealEls = [...document.querySelectorAll('[data-reveal]')];
+const countEls = [...document.querySelectorAll('[data-count-to]')];
 let revealArmed = false;
+
+function runCountUp(el) {
+  if (reducedMotion || el.dataset.counted === '1') return;
+  el.dataset.counted = '1';
+  const to = Number(el.dataset.countTo || 0);
+  const dec = Number(el.dataset.countDecimals || 0);
+  const suf = el.dataset.countSuffix || '';
+  const t0 = performance.now();
+  const dur = 640;
+  function frame(now) {
+    const p = Math.min(1, (now - t0) / dur);
+    const eased = 1 - Math.pow(1 - p, 3);
+    const val = to * eased;
+    el.textContent = (dec > 0 ? val.toFixed(dec) : Math.round(val).toLocaleString()) + suf;
+    if (p < 1) requestAnimationFrame(frame);
+    else el.textContent = (dec > 0 ? to.toFixed(dec) : to.toLocaleString()) + suf;
+  }
+  requestAnimationFrame(frame);
+}
+
 function armReveal() {
   if (revealArmed || window.scrollY < 24) return;
   revealArmed = true;
   if (!('IntersectionObserver' in window)) return;
   const io = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
-      if (entry.isIntersecting) {
+      if (!entry.isIntersecting) return;
+      if (entry.target.hasAttribute('data-count-to')) {
+        runCountUp(entry.target);
+      } else {
         entry.target.classList.add('is-in');
-        io.unobserve(entry.target);
       }
+      io.unobserve(entry.target);
     });
-  }, { rootMargin: '0px 0px -6% 0px', threshold: 0.06 });
+  }, { rootMargin: '0px 0px -6% 0px', threshold: 0.08 });
   revealEls.forEach((el) => {
     const rect = el.getBoundingClientRect();
     if (rect.top > window.innerHeight * 0.72) io.observe(el);
   });
+  countEls.forEach((el) => io.observe(el));
 }
 window.addEventListener('scroll', armReveal, { passive: true });
 
@@ -911,16 +973,23 @@ document.addEventListener('click', (e) => {
   }
 });
 
-/* ---------- GPU-Only Sliding Pill Indicator ---------- */
+/* ---------- Maven Clip-Path Sliding Pill Indicator (Zero Corner Distortion) ---------- */
+function syncGlidePill(trackId, indId, tabSelector) {
+  const track = document.getElementById(trackId);
+  const ind = document.getElementById(indId);
+  const active = track?.querySelector(`${tabSelector}.active`);
+  const first = track?.querySelector(tabSelector);
+  if (!track || !ind || !active || !first) return;
+  const wrapped = track.scrollHeight > first.offsetHeight + 18;
+  track.classList.toggle('has-glide', !wrapped);
+  if (wrapped) return;
+  const left = Math.max(4, active.offsetLeft);
+  const right = Math.max(4, track.clientWidth - (active.offsetLeft + active.offsetWidth));
+  ind.style.clipPath = `inset(4px ${right}px 4px ${left}px round 999px)`;
+}
 function positionCatIndicator() {
-  const tabs = document.getElementById('catTabs');
-  const ind = document.getElementById('catIndicator');
-  const active = tabs?.querySelector('.cat-tab.active');
-  if (!tabs || !ind || !active) return;
-  const first = tabs.querySelector('.cat-tab');
-  const wrapped = tabs.scrollHeight > first.offsetHeight + 18;
-  ind.style.opacity = wrapped ? '0' : '1';
-  ind.style.transform = `translateX(${active.offsetLeft}px) scaleX(${active.offsetWidth})`;
+  syncGlidePill('catTabs', 'catIndicator', '.cat-tab');
+  syncGlidePill('labTabs', 'labIndicator', '.lab-tab');
 }
 
 let copyTimer = null;
@@ -961,6 +1030,7 @@ labTabs.forEach((tab) => {
       t.setAttribute('aria-selected', String(on));
     });
     Object.entries(labPanes).forEach(([k, el]) => { if (el) el.classList.toggle('active', k === key); });
+    positionCatIndicator();
   };
 });
 
@@ -1025,14 +1095,15 @@ function toggleBreathing() {
 document.getElementById('breathToggleBtn')?.addEventListener('click', toggleBreathing);
 document.getElementById('breathOrbBtn')?.addEventListener('click', toggleBreathing);
 
-// 2. Walk Goal Simulator with Smooth Rolling Number Counter
+// 2. Pilo Walk Goal Simulator with Smooth Rolling Step & XP Counters
 let activeGoalMin = 15;
 let lastRenderedSteps = 1500;
+let lastRenderedXp = 120;
 let stepRaf = null;
 const GOAL_DATA = {
-  10: { offset: 264, img: 'assets/character/greet.png', stepsNum: 1000, xp: '+80 XP', th: '10 นาที เริ่มต้นสบายๆ', en: '10 min, Gentle Start' },
-  15: { offset: 158, img: 'assets/character/happy.png', stepsNum: 1500, xp: '+120 XP', th: '15 นาที พอดีสำหรับทุกวัน', en: '15 min, Ideal Daily Goal' },
-  20: { offset: 48, img: 'assets/character/run.png', stepsNum: 2000, xp: '+170 XP', th: '20 นาที ฟิตสดชื่นเต็มที่', en: '20 min, Full Energy Boost' },
+  10: { offset: 264, img: 'assets/character/greet.png', stepsNum: 1000, xpNum: 80, th: '10 นาที เริ่มต้นสบายๆ', en: '10 min, Gentle Start' },
+  15: { offset: 158, img: 'assets/character/happy.png', stepsNum: 1500, xpNum: 120, th: '15 นาที พอดีสำหรับทุกวัน', en: '15 min, Ideal Daily Goal' },
+  20: { offset: 48, img: 'assets/character/run.png', stepsNum: 2000, xpNum: 170, th: '20 นาที ฟิตสดชื่นเต็มที่', en: '20 min, Full Energy Boost' },
 };
 function renderGoalEstimator(animate = false) {
   const d = GOAL_DATA[activeGoalMin] || GOAL_DATA[15];
@@ -1045,13 +1116,14 @@ function renderGoalEstimator(animate = false) {
   fg.style.strokeDashoffset = String(d.offset);
   img.src = d.img;
   badge.textContent = lang === 'en' ? d.en : d.th;
-  xp.textContent = d.xp;
 
   const unit = lang === 'en' ? ' steps' : ' ก้าว';
   cancelAnimationFrame(stepRaf);
   if (!animate || reducedMotion) {
     lastRenderedSteps = d.stepsNum;
+    lastRenderedXp = d.xpNum;
     st.textContent = `~${d.stepsNum.toLocaleString()}${unit}`;
+    xp.textContent = `+${d.xpNum} XP`;
     return;
   }
   img.classList.remove('hop');
@@ -1059,17 +1131,21 @@ function renderGoalEstimator(animate = false) {
   img.classList.add('hop');
   setTimeout(() => img.classList.remove('hop'), 280);
 
-  const from = lastRenderedSteps;
-  const to = d.stepsNum;
+  const fromSteps = lastRenderedSteps;
+  const toSteps = d.stepsNum;
+  const fromXp = lastRenderedXp;
+  const toXp = d.xpNum;
   const t0 = performance.now();
-  const dur = 360;
+  const dur = 380;
   function tick(now) {
     const p = Math.min(1, (now - t0) / dur);
     const eased = 1 - Math.pow(1 - p, 3);
-    const val = Math.round(from + (to - from) * eased);
-    st.textContent = `~${val.toLocaleString()}${unit}`;
+    const sVal = Math.round(fromSteps + (toSteps - fromSteps) * eased);
+    const xVal = Math.round(fromXp + (toXp - fromXp) * eased);
+    st.textContent = `~${sVal.toLocaleString()}${unit}`;
+    xp.textContent = `+${xVal} XP`;
     if (p < 1) stepRaf = requestAnimationFrame(tick);
-    else lastRenderedSteps = to;
+    else { lastRenderedSteps = toSteps; lastRenderedXp = toXp; }
   }
   stepRaf = requestAnimationFrame(tick);
 }
@@ -1089,11 +1165,13 @@ function renderPrepChecklist() {
   const img = document.getElementById('prepMascot');
   const meter = document.getElementById('prepMeter');
   const bar = document.getElementById('prepMeterBar');
+  const cta = document.getElementById('prepWalkCta');
   if (!st || !img) return;
   const ready = checkedCount === 3;
   st.classList.toggle('ready', ready);
   if (meter) meter.classList.toggle('ready', ready);
   if (bar) bar.style.transform = `scaleX(${checkedCount / 3})`;
+  if (cta) cta.classList.toggle('is-ready', ready);
   st.textContent = ready
     ? (lang === 'en' ? 'Ready to Walk (3/3)' : 'พร้อมออกเดินแล้ว ครบ 3/3 ข้อ')
     : (lang === 'en' ? `Progress: ${checkedCount} / 3` : `ติ๊กแล้ว ${checkedCount} / 3 ข้อ`);
@@ -1181,11 +1259,15 @@ document.getElementById('feedbackForm').onsubmit = (e) => {
 function applyAll() {
   const dict = I18N[lang];
   document.documentElement.lang = lang;
-  if (theme === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
-  else document.documentElement.removeAttribute('data-theme');
+  document.documentElement.setAttribute('data-theme', theme);
 
-  if (reducedMotion) document.documentElement.setAttribute('data-motion', 'reduced');
-  else document.documentElement.removeAttribute('data-motion');
+  if (reducedMotion) {
+    document.documentElement.setAttribute('data-motion', 'reduced');
+    document.body.setAttribute('data-motion', 'reduced');
+  } else {
+    document.documentElement.removeAttribute('data-motion');
+    document.body.removeAttribute('data-motion');
+  }
 
   const sizeKey = ['', 'l', 'xl'][sizeIdx];
   if (sizeKey) document.documentElement.setAttribute('data-size', sizeKey);
@@ -1297,8 +1379,16 @@ document.querySelectorAll('.cat-tab').forEach((btn) => {
     });
     positionCatIndicator();
     const cat = btn.dataset.cat;
+    let visIdx = 0;
     document.querySelectorAll('.prod-card').forEach((c) => {
-      c.classList.toggle('is-hidden', !(cat === 'all' || c.dataset.c === cat));
+      const hide = !(cat === 'all' || c.dataset.c === cat);
+      c.classList.toggle('is-hidden', hide);
+      c.classList.remove('is-entering');
+      if (!hide && !reducedMotion) {
+        c.style.setProperty('--fi', String(visIdx++));
+        void c.offsetWidth;
+        c.classList.add('is-entering');
+      }
     });
   };
 });
@@ -1332,7 +1422,7 @@ if (navMenuBtn && mainNavEl) {
   };
   mainNavEl.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setNavMenu(false)));
   document.addEventListener('click', (e) => {
-    if (mainNavEl.classList.contains('open') && !e.target.closest('.nav-menu-wrap')) setNavMenu(false);
+    if (mainNavEl.classList.contains('open') && !e.target.closest('#mainNav') && !e.target.closest('#navMenuBtn')) setNavMenu(false);
   });
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && mainNavEl.classList.contains('open')) {
@@ -1352,7 +1442,7 @@ function syncScrollNav() {
   const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
   scrollBar.style.transform = `scaleX(${Math.min(1, y / max)})`;
   header.classList.toggle('scrolled', y > 12);
-  backTop.classList.toggle('on', y > 360);
+  backTop.classList.toggle('on', y > 400);
   const probe = y + 160;
   let cur = navIds[0];
   for (const id of navIds) {
