@@ -26,131 +26,140 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;600;700&family=Prompt:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Prompt:wght@500;600;700&display=swap" rel="stylesheet">
 <script>
 document.documentElement.classList.add('js');
 try {
-  if (localStorage.getItem('kj_theme') === 'light') document.documentElement.setAttribute('data-theme', 'light');
+  const qpTheme = new URLSearchParams(location.search).get('theme');
+  if (qpTheme === 'light' || qpTheme === 'dark') document.documentElement.setAttribute('data-theme', qpTheme);
+  else if (localStorage.getItem('kj_theme') === 'light') document.documentElement.setAttribute('data-theme', 'light');
   else document.documentElement.setAttribute('data-theme', 'dark');
 } catch (e) {
   document.documentElement.setAttribute('data-theme', 'dark');
 }
 </script>
-<link rel="stylesheet" href="css/tokens.css?v=50">
-<link rel="stylesheet" href="css/base.css?v=50">
-<link rel="stylesheet" href="css/home.css?v=50">
+<link rel="stylesheet" href="css/tokens.css?v=61">
+<link rel="stylesheet" href="css/base.css?v=61">
+<link rel="stylesheet" href="css/home.css?v=61">
 <script src="js/boot.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">ข้ามไปเนื้อหา</a>
 
 <header class="site-header" id="siteHeader">
-  <div class="wrap head-inner">
-    <a class="brand script" href="./" aria-label="หน้าแรก ก้าวรวมใจ">
-      <img src="assets/logo.svg" alt="" width="32" height="32">
-      <span data-i18n="brand">ก้าวรวมใจ</span>
-    </a>
+  <div class="wrap head-shell">
+    <div class="head-inner">
+      <a class="brand script" href="./" aria-label="หน้าแรก ก้าวรวมใจ">
+        <img src="assets/logo.svg" alt="" width="30" height="30">
+        <span data-i18n="brand">ก้าวรวมใจ</span>
+      </a>
 
-    <div class="head-right">
-      <button type="button" class="dn-switch" id="themeBtn" role="switch" aria-checked="true" aria-label="สลับโหมดกลางวันและกลางคืน" title="สลับโหมดมืดและโหมดสว่าง">
-        <span class="dn-sky" aria-hidden="true">
-          <span class="dn-cloud"></span>
-          <svg class="dn-stars" aria-hidden="true" width="16" height="14" viewBox="0 0 16 14" fill="currentColor"><circle cx="3" cy="4" r="1.2"/><circle cx="11" cy="2.5" r="1"/><circle cx="8" cy="9.5" r="1.3"/><circle cx="14" cy="8" r=".9"/></svg>
-        </span>
-        <span class="dn-thumb" aria-hidden="true">
-          <svg class="ic-sun" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
-          <svg class="ic-moon" aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-        </span>
-      </button>
+      <div class="head-inline-nav" aria-label="เมนูด่วน">
+        <a href="#heroSec" aria-current="page" data-i18n="nav_home">หน้าแรก</a>
+        <a href="app.html#/step" data-i18n="nav_app">แอป</a>
+        <a href="credits.html" data-i18n="nav_credits">เครดิต</a>
+      </div>
 
-      <div class="notif-wrap">
-        <button type="button" class="bell-btn" id="bellBtn" aria-expanded="false" aria-controls="notifPop" aria-label="การแจ้งเตือนก๊วนบ้านสวน">
-          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-          <span class="bell-badge tnum" id="bellBadge">3</span>
-        </button>
-        <div class="notif-pop" id="notifPop" role="region" aria-label="อัปเดตล่าสุด">
-          <div class="notif-head">
-            <b data-i18n="notif_title">ความเคลื่อนไหวก๊วนบ้านสวน</b>
-            <button type="button" class="notif-mark" id="notifMarkAll" data-i18n="notif_read">อ่านทั้งหมด</button>
-          </div>
-          <ul class="notif-list" id="notifList"></ul>
+      <div class="head-right">
+        <div class="nav-menu-wrap">
+          <button type="button" class="nav-menu-btn" id="navMenuBtn" aria-expanded="false" aria-controls="mainNav" aria-label="เปิดเมนูนำทาง">
+            <svg class="ic-bars" aria-hidden="true" width="22" height="18" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="2" y1="4" x2="22" y2="4"/><line x1="2" y1="10" x2="22" y2="10"/><line x1="2" y1="16" x2="22" y2="16"/></svg>
+            <svg class="ic-x" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+          </button>
         </div>
       </div>
-
-      <button type="button" class="ctrl-btn" id="langBtn" aria-label="สลับภาษา">EN</button>
-      <a class="head-cta" href="app.html#/step" data-i18n="try_app">เข้าใช้งานแอป</a>
-
-      <div class="nav-menu-wrap">
-        <button type="button" class="nav-menu-btn" id="navMenuBtn" aria-expanded="false" aria-controls="mainNav" aria-label="เปิดเมนูนำทาง">
-          <svg class="ic-bars" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
-          <svg class="ic-x" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
-        </button>
-        <nav class="main-nav" id="mainNav" aria-label="เมนูหลัก">
-          <a class="is-active" href="#heroSec" data-nav="heroSec" data-i18n="nav_home">หน้าแรก</a>
-          <a href="#story" data-nav="story" data-i18n="nav_why">ทำไมต้องเดิน</a>
-          <a href="#features" data-nav="features" data-i18n="nav_parts">3 ส่วนหลัก</a>
-          <a href="#steps" data-nav="steps" data-i18n="nav_steps">วิธีใช้ 3 ขั้น</a>
-          <a href="credits.html" data-i18n="nav_credits">เครดิต</a>
-        </nav>
-      </div>
     </div>
-  </div>
 
-  <div class="a11y-strip">
-    <div class="wrap a11y-inner">
-      <div class="a11y-group">
-        <span class="a11y-lbl" data-i18n="a11y_tools">เครื่องมือช่วยอ่าน:</span>
-        <button type="button" class="ctrl-btn" id="sizeBtn" aria-label="ปรับขนาดตัวอักษร">ก <span id="sizeVal">ปกติ</span></button>
-        <button type="button" class="ctrl-btn" id="motionBtn" aria-label="เปิดหรือลดการเคลื่อนไหว">
-          <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v3M12 18v3M4.2 7.5l2.6 1.5M17.2 15l2.6 1.5M4.2 16.5l2.6-1.5M17.2 9l2.6-1.5"/><circle cx="12" cy="12" r="3"/></svg>
-          <span id="motionVal">โมชั่นปกติ</span>
-        </button>
-        <button type="button" class="ctrl-btn" id="speakBtn" aria-label="ฟังเสียงอ่านหน้านี้">
-          <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
-          <span data-i18n="speak">ฟังเสียงอ่าน</span>
-        </button>
+    <nav class="main-nav" id="mainNav" aria-label="เมนูหลัก">
+      <a class="is-active" href="#heroSec" data-nav="heroSec" data-i18n="nav_home">หน้าแรก</a>
+      <a href="#story" data-nav="story" data-i18n="nav_why">ทำไมต้องเดิน</a>
+      <a href="#features" data-nav="features" data-i18n="nav_parts">3 ส่วนหลัก</a>
+      <a href="#steps" data-nav="steps" data-i18n="nav_steps">วิธีใช้ 3 ขั้น</a>
+      <a href="credits.html" data-i18n="nav_credits">เครดิต</a>
+
+      <div class="nav-tools-group">
+        <div class="nav-tools-row">
+          <button type="button" class="dn-switch" id="themeBtn" role="switch" aria-checked="true" aria-label="สลับโหมดกลางวันและกลางคืน" title="สลับโหมดมืดและโหมดสว่าง">
+            <span class="dn-sky" aria-hidden="true">
+              <span class="dn-cloud"></span>
+              <svg class="dn-stars" aria-hidden="true" width="16" height="14" viewBox="0 0 16 14" fill="currentColor"><circle cx="3" cy="4" r="1.2"/><circle cx="11" cy="2.5" r="1"/><circle cx="8" cy="9.5" r="1.3"/><circle cx="14" cy="8" r=".9"/></svg>
+            </span>
+            <span class="dn-thumb" aria-hidden="true">
+              <svg class="ic-sun" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+              <svg class="ic-moon" aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            </span>
+          </button>
+
+          <div class="notif-wrap">
+            <button type="button" class="bell-btn" id="bellBtn" aria-expanded="false" aria-controls="notifPop" aria-label="การแจ้งเตือนก๊วนบ้านสวน">
+              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+              <span class="bell-badge tnum" id="bellBadge">3</span>
+            </button>
+          </div>
+
+          <button type="button" class="ctrl-btn" id="langBtn" aria-label="สลับภาษา">EN</button>
+        </div>
+
+        <div class="nav-a11y-row">
+          <span class="a11y-lbl" data-i18n="a11y_tools">เครื่องมือช่วยอ่าน:</span>
+          <div class="a11y-group">
+            <button type="button" class="ctrl-btn" id="sizeBtn" aria-label="ปรับขนาดตัวอักษร">ก <span id="sizeVal">ปกติ</span></button>
+            <button type="button" class="ctrl-btn" id="motionBtn" aria-label="เปิดหรือลดการเคลื่อนไหว">
+              <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v3M12 18v3M4.2 7.5l2.6 1.5M17.2 15l2.6 1.5M4.2 16.5l2.6-1.5M17.2 9l2.6-1.5"/><circle cx="12" cy="12" r="3"/></svg>
+              <span id="motionVal">โมชั่นปกติ</span>
+            </button>
+            <button type="button" class="ctrl-btn" id="speakBtn" aria-label="ฟังเสียงอ่านหน้านี้">
+              <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+              <span data-i18n="speak">ฟังเสียงอ่าน</span>
+            </button>
+          </div>
+        </div>
+
+        <a class="head-cta" href="app.html#/step" data-i18n="try_app">เข้าใช้งานแอป</a>
       </div>
+    </nav>
+
+    <div class="notif-pop" id="notifPop" role="region" aria-label="อัปเดตล่าสุด">
+      <div class="notif-head">
+        <b data-i18n="notif_title">ความเคลื่อนไหวก๊วนบ้านสวน</b>
+        <button type="button" class="notif-mark" id="notifMarkAll" data-i18n="notif_read">อ่านทั้งหมด</button>
+      </div>
+      <ul class="notif-list" id="notifList"></ul>
     </div>
   </div>
   <div class="scroll-prog" aria-hidden="true"><i id="scrollBar"></i></div>
 </header>
 
 <main id="main">
-  <!-- Section 1: Centered Full-Bleed Senior Walking Hero (Exact 8215143 Layout) -->
+  <!-- Section 1: Canva Split Editorial Hero (Peeking Chibi Mascot + Tilted 5-Card Kaoruamjai Collage) -->
   <section class="hero" id="heroSec">
-    <img class="hero-bg-photo" src="img/hero-seniors-walk.jpg" width="1408" height="768" fetchpriority="high" alt="" aria-hidden="true">
-    <div class="hero-scrim" aria-hidden="true"></div>
-    <div class="hero-body">
-      <h1 data-i18n="hero_h1">ก้าวรวมใจ เพื่อสุขภาพผู้สูงอายุทุกวัน</h1>
-      <p class="hero-kicker" data-i18n="hero_kicker">เดินจริง ตัวละครโต ชวนเพื่อนเดินเป็นก๊วน</p>
-      <div class="hero-rule" aria-hidden="true">
-        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 21V9M12 13c-3.5-4.5-7-3-7 0s3.5 4 7 0zm0-2c3.5-4.5 7-3 7 0s-3.5 4-7 0z"/></svg>
+    <div class="wrap hero-shell">
+      <div class="hero-body">
+        <div class="hero-wordmark">
+          <img class="hero-peek" src="assets/character/peek.png" width="633" height="613" fetchpriority="high" alt="ตัวละครก้าวรวมใจโบกมือทักทาย">
+          <h1 data-i18n="hero_h1">ก้าวรวมใจ</h1>
+          <img class="hero-peek-hand" src="assets/character/peek-hand.png" width="633" height="613" alt="" aria-hidden="true">
+        </div>
+        <p class="hero-kicker" data-i18n="hero_kicker">เพื่อสุขภาพผู้สูงอายุทุกวัน</p>
+        <p class="hero-sub" data-i18n="hero_sub">แอปนับก้าวและดูแลสุขภาพสำหรับผู้สูงอายุ อ่านง่าย ปุ่มใหญ่ แค่พกมือถือก็เดินได้ทันที</p>
+        <div class="hero-ctas">
+          <a class="hero-btn primary" href="app.html#/step" data-i18n="hero_cta_app">เริ่มต้นการใช้งาน</a>
+          <button type="button" class="hero-btn secondary" id="quickDemoBtn" data-i18n="hero_cta_demo">เรียนรู้เพิ่มเติม</button>
+        </div>
       </div>
-      <p class="hero-sub" data-i18n="hero_sub">แอปนับก้าวและดูแลสุขภาพสำหรับผู้สูงอายุ อ่านง่าย ปุ่มใหญ่ แค่พกมือถือก็เดินได้ทันที</p>
-      <div class="hero-ctas">
-        <a class="hero-btn primary" href="app.html#/step" data-i18n="hero_cta_app">ลองใช้แอปเลย</a>
-        <button type="button" class="hero-btn secondary" id="quickDemoBtn">
-          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
-          <span data-i18n="hero_cta_demo">ดูตัวอย่างป๊อปอัพ</span>
-        </button>
-      </div>
-      <div class="hero-icons">
-        <button type="button" class="hi-item" data-modal="walk">
-          <span class="hi-ic" aria-hidden="true"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="13" cy="5" r="2"/><path d="M9 20l2-6 3 2v4M7 13l3-4 4 1 3 3"/></svg></span>
-          <span data-i18n="hi_1">ลองจับเวลาเดิน</span>
-        </button>
-        <button type="button" class="hi-item" data-modal="buddy">
-          <span class="hi-ic" aria-hidden="true"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 3l2.4 5 5.6.8-4 3.9 1 5.6-5-2.7-5 2.7 1-5.6-4-3.9 5.6-.8z"/></svg></span>
-          <span data-i18n="hi_2">ตัวละคร 3D โตได้</span>
-        </button>
-        <button type="button" class="hi-item" data-modal="guides">
-          <span class="hi-ic" aria-hidden="true"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><polygon points="6 4 20 12 6 20 6 4"/></svg></span>
-          <span data-i18n="hi_3">คลัง 32 ท่า 3D</span>
-        </button>
-        <button type="button" class="hi-item" data-modal="club">
-          <span class="hi-ic" aria-hidden="true"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 19c1-3 3-4.5 6-4.5s5 1.5 6 4.5M15 19c.6-2 2-3.2 4-3.5"/></svg></span>
-          <span data-i18n="hi_4">ก๊วนเพื่อนบ้าน</span>
-        </button>
+
+      <div class="hero-collage" aria-label="ภาพตัวอย่างแอปและกิจกรรมก้าวรวมใจ">
+        <div class="collage-grid">
+          <div class="collage-col col-a">
+            <figure class="collage-tile pos-bottom"><img src="img/hero-card-couple.jpg" width="540" height="720" fetchpriority="high" alt="ผู้สูงอายุเดินออกกำลังกายคู่กันยามเช้า"></figure>
+            <figure class="collage-tile is-screen"><img src="img/app-step.png" width="390" height="844" fetchpriority="high" alt="หน้าแอปภารกิจเดิน 15 นาที"></figure>
+            <figure class="collage-tile pos-top"><img src="img/hero-card-solo.jpg" width="540" height="720" alt="คุณป้ายิ้มสดใสเดินออกกำลังกายในสวน"></figure>
+          </div>
+          <div class="collage-col col-b">
+            <figure class="collage-tile is-screen"><img src="img/app-me.webp" width="390" height="844" alt="หน้าตัวละคร 3D โตได้"></figure>
+            <figure class="collage-tile pos-top"><img src="img/hero-card-club.jpg" width="540" height="720" alt="ก๊วนเพื่อนบ้านเดินด้วยกันในสวนสาธารณะ"></figure>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -158,6 +167,26 @@ try {
   <!-- Section 2: Symmetrical Botanical Arch + Elevated 01–04 Cards (Exact 8215143 Layout) -->
   <section class="story-sec" id="story">
     <div class="wrap">
+      <div class="quick-strip">
+        <div class="hero-icons">
+          <button type="button" class="hi-item" data-modal="walk">
+            <span class="hi-ic" aria-hidden="true"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="13" cy="5" r="2"/><path d="M9 20l2-6 3 2v4M7 13l3-4 4 1 3 3"/></svg></span>
+            <span data-i18n="hi_1">ลองจับเวลาเดิน</span>
+          </button>
+          <button type="button" class="hi-item" data-modal="buddy">
+            <span class="hi-ic" aria-hidden="true"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 3l2.4 5 5.6.8-4 3.9 1 5.6-5-2.7-5 2.7 1-5.6-4-3.9 5.6-.8z"/></svg></span>
+            <span data-i18n="hi_2">ตัวละคร 3D โตได้</span>
+          </button>
+          <button type="button" class="hi-item" data-modal="guides">
+            <span class="hi-ic" aria-hidden="true"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><polygon points="6 4 20 12 6 20 6 4"/></svg></span>
+            <span data-i18n="hi_3">คลัง 32 ท่า 3D</span>
+          </button>
+          <button type="button" class="hi-item" data-modal="club">
+            <span class="hi-ic" aria-hidden="true"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 19c1-3 3-4.5 6-4.5s5 1.5 6 4.5M15 19c.6-2 2-3.2 4-3.5"/></svg></span>
+            <span data-i18n="hi_4">ก๊วนเพื่อนบ้าน</span>
+          </button>
+        </div>
+      </div>
       <h2 class="sec-script script" data-i18n="story_h2">ทำไมต้องเดินด้วยกันทุกวัน</h2>
       <p class="sec-lead" data-i18n="story_lead">ออกแบบจากข้อมูลจริงของผู้สูงอายุไทย เชื่อมสุขภาพกาย ใจ และสังคมอย่างปลอดภัย</p>
 
@@ -592,7 +621,7 @@ try {
 <script>
 const I18N = {
   th: {
-    brand: 'ก้าวรวมใจ', nav_home: 'หน้าแรก', nav_why: 'ทำไมต้องเดิน', nav_parts: '3 ส่วนหลัก', nav_steps: 'วิธีใช้ 3 ขั้น', nav_credits: 'เครดิต',
+    brand: 'ก้าวรวมใจ', nav_home: 'หน้าแรก', nav_app: 'แอป', nav_why: 'ทำไมต้องเดิน', nav_parts: '3 ส่วนหลัก', nav_steps: 'วิธีใช้ 3 ขั้น', nav_credits: 'เครดิต',
     try_app: 'เข้าใช้งานแอป', a11y_tools: 'เครื่องมือช่วยอ่าน:', speak: 'ฟังเสียงอ่าน', stop_speak: 'หยุดอ่าน',
     motion_on: 'โมชั่นปกติ', motion_off: 'ลดการเคลื่อนไหว', fab_walk: 'ลองเดินเลย', open_real: 'เปิดแอปตัวเต็ม',
     notif_title: 'ความเคลื่อนไหวก๊วนบ้านสวน', notif_read: 'อ่านทั้งหมด',
@@ -605,10 +634,10 @@ const I18N = {
       { txt: 'ลุงสมชาย นัดเดินรอบสวนหมู่บ้านพรุ่งนี้ 07:00 น.', time: '28 นาทีที่แล้ว', unread: true },
       { txt: 'คลัง 32 ท่าบริหารแบบคลิป 3D และรูปภาพ พร้อมใช้งานแล้ว', time: 'วันนี้', unread: true },
     ],
-    hero_kicker: 'เดินจริง ตัวละครโต ชวนเพื่อนเดินเป็นก๊วน',
-    hero_h1: 'ก้าวรวมใจ เพื่อสุขภาพผู้สูงอายุทุกวัน',
+    hero_kicker: 'เพื่อสุขภาพผู้สูงอายุทุกวัน',
+    hero_h1: 'ก้าวรวมใจ',
     hero_sub: 'แอปนับก้าวและดูแลสุขภาพสำหรับผู้สูงอายุ อ่านง่าย ปุ่มใหญ่ แค่พกมือถือก็เดินได้ทันที',
-    hero_cta_app: 'ลองใช้แอปเลย', hero_cta_demo: 'ดูตัวอย่างป๊อปอัพ',
+    hero_cta_app: 'เริ่มต้นการใช้งาน', hero_cta_demo: 'เรียนรู้เพิ่มเติม',
     hi_1: 'ลองจับเวลาเดิน', hi_2: 'ตัวละคร 3D โตได้', hi_3: 'คลัง 32 ท่า 3D', hi_4: 'ก๊วนเพื่อนบ้าน',
     story_h2: 'ทำไมต้องเดินด้วยกันทุกวัน', story_lead: 'ออกแบบจากข้อมูลจริงของผู้สูงอายุไทย เชื่อมสุขภาพกาย ใจ และสังคมอย่างปลอดภัย',
     stamp_top: '32 ท่า', stamp_sub: '3D และภาพ',
@@ -653,7 +682,7 @@ const I18N = {
     speech: 'ก้าวรวมใจ เพื่อสุขภาพผู้สูงอายุทุกวัน แอปนับก้าวและดูแลสุขภาพสำหรับผู้สูงอายุ อ่านง่าย ปุ่มใหญ่ แค่พกมือถือก็เดินได้ทันที พร้อมตัวละคร 3 มิติโตได้ และคลัง 32 ท่าบริหาร',
   },
   en: {
-    brand: 'Kaoruamjai', nav_home: 'Home', nav_why: 'Why Walk', nav_parts: '3 Pillars', nav_steps: '3 Steps', nav_credits: 'Credits',
+    brand: 'Kaoruamjai', nav_home: 'Home', nav_app: 'App', nav_why: 'Why Walk', nav_parts: '3 Pillars', nav_steps: '3 Steps', nav_credits: 'Credits',
     try_app: 'Open App', a11y_tools: 'Reading Tools:', speak: 'Read Aloud', stop_speak: 'Stop',
     motion_on: 'Motion On', motion_off: 'Reduced Motion', fab_walk: 'Try Walk', open_real: 'Open Full App',
     notif_title: 'Baan Suan Club Alerts', notif_read: 'Mark all read',
@@ -666,10 +695,10 @@ const I18N = {
       { txt: 'Uncle Somchai invited the club for a 7:00 AM park walk', time: '28 min ago', unread: true },
       { txt: 'All 32 guided 3D and illustrated exercises are ready to explore', time: 'Today', unread: true },
     ],
-    hero_kicker: 'Real Steps, Growing 3D Buddy, Neighborhood Club',
-    hero_h1: 'Kaoruamjai: Everyday Senior Wellness',
+    hero_kicker: 'Everyday Senior Wellness',
+    hero_h1: 'Kaoruamjai',
     hero_sub: 'Step-counting and wellness app for older adults with clear text and large buttons. Just carry your phone and start walking.',
-    hero_cta_app: 'Try the App Now', hero_cta_demo: 'Interactive Demo',
+    hero_cta_app: 'Get Started', hero_cta_demo: 'Learn More',
     hi_1: 'Walk Timer', hi_2: '3D Growing Buddy', hi_3: '32 3D Exercises', hi_4: 'Trusted Neighbors',
     story_h2: 'Why Walk Together Every Day', story_lead: 'Grounded in real senior health data to connect Body, Mind, and Community safely.',
     stamp_top: '32 Moves', stamp_sub: '3D and Guides',
@@ -715,8 +744,10 @@ const I18N = {
   },
 };
 
-let lang = localStorage.getItem('kj_lang') === 'en' ? 'en' : 'th';
-let theme = localStorage.getItem('kj_theme') === 'light' ? 'light' : 'dark';
+const urlParams = new URLSearchParams(location.search);
+let lang = (urlParams.get('lang') || localStorage.getItem('kj_lang')) === 'en' ? 'en' : 'th';
+const qpThemeInit = urlParams.get('theme');
+let theme = (qpThemeInit === 'light' || qpThemeInit === 'dark') ? qpThemeInit : (localStorage.getItem('kj_theme') === 'light' ? 'light' : 'dark');
 let sizeIdx = Number(localStorage.getItem('kj_size') || 0) % 3;
 let reducedMotion = localStorage.getItem('kj_motion') === 'reduced' || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 let quoteIdx = 0;
@@ -958,6 +989,7 @@ bellBtn.onclick = (e) => {
   e.stopPropagation();
   const isOpen = notifPop.classList.toggle('open');
   bellBtn.setAttribute('aria-expanded', String(isOpen));
+  if (isOpen && typeof setNavMenu === 'function') setNavMenu(false);
   bellBtn.classList.remove('ringing');
   void bellBtn.offsetWidth;
   bellBtn.classList.add('ringing');
@@ -967,7 +999,7 @@ document.getElementById('notifMarkAll').onclick = () => {
   renderNotifs();
 };
 document.addEventListener('click', (e) => {
-  if (notifPop.classList.contains('open') && !e.target.closest('.notif-wrap')) {
+  if (notifPop.classList.contains('open') && !e.target.closest('#notifPop') && !e.target.closest('#bellBtn')) {
     notifPop.classList.remove('open');
     bellBtn.setAttribute('aria-expanded', 'false');
   }
@@ -1360,7 +1392,10 @@ document.getElementById('speakBtn').onclick = () => {
   window.speechSynthesis.speak(u);
 };
 
-document.getElementById('quickDemoBtn').onclick = (e) => openModal('walk', e.currentTarget);
+document.getElementById('quickDemoBtn').onclick = () => {
+  const target = document.getElementById('story');
+  if (target) target.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
+};
 document.querySelectorAll('[data-modal]').forEach((el) => {
   el.onclick = () => {
     if (el.classList.contains('prod-card')) {
@@ -1432,6 +1467,7 @@ if (navMenuBtn && mainNavEl) {
   });
 }
 
+const fabStack = document.querySelector('.fab-stack');
 const backTop = document.getElementById('backTop');
 const header = document.getElementById('siteHeader');
 const scrollBar = document.getElementById('scrollBar');
@@ -1442,7 +1478,8 @@ function syncScrollNav() {
   const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
   scrollBar.style.transform = `scaleX(${Math.min(1, y / max)})`;
   header.classList.toggle('scrolled', y > 12);
-  backTop.classList.toggle('on', y > 400);
+  if (fabStack) fabStack.classList.toggle('on', y > 360);
+  backTop.classList.toggle('on', y > 360);
   const probe = y + 160;
   let cur = navIds[0];
   for (const id of navIds) {
